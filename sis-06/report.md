@@ -1,8 +1,8 @@
 # SIS #06 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Ali Akhmetov
+**Group:** monday 16:00-19:00
+**Date:** 2026-11-30
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | Club Night Seats: a student club lists its upcoming events and members reserve seats for them (fictional club, fictional names) |
+| The feature (one line) | Reserve 1 to 4 seats for one event: confirm and show the seats left, or refuse an invalid, duplicate or over-capacity request with one clear message and store nothing |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | new (first commit `8f66f16`: only the provided SIS files) |
+| Code-based stack (language, framework) | JavaScript (ES modules), plain HTML and CSS, no framework and no third-party packages; tests with Node's built-in `node:test` |
+| Low-code platform and plan | Google Sheets, free personal Google account (formulas and data validation only, no Apps Script, no add-ons) |
+| Assistant (tool) | Claude Code (desktop app, Code tab): main session, plus a read-only Explore sub-agent for the review |
+| Exact model (with its version, or `not displayed`) | claude-opus-5-5 (main session, build); claude-sonnet-5-5 (the read-only reviewer) |
+| Environment (OS, browser, editor, runtime versions) | Windows 11 Pro 10.0.26200; the Claude desktop app's built-in browser (Chromium) and Microsoft Edge 158; Node v24.19.0; Python 3.13.9 (for `http.server`); git 2.52.0 |
 
 ---
 
@@ -31,6 +31,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
 
+The user is a member of a student club (all names and events here are fictional) who wants to come to a club event, alone or with up to three friends. Today the organiser collects seat requests in a group chat and counts them by hand, so events get overbooked, some people reserve twice, and nobody is told clearly why a request was refused.
+
+The application, Club Night Seats, lists the club's upcoming events with their capacity. The one feature built here is **reserve seats for an event**: the user types a name, picks an event and enters the number of seats, from 1 to 4. The feature checks the request against the rules in section 2.3. It either confirms the request, stores the reservation and shows how many seats are left, or refuses it with one clear message and changes nothing.
+
+In scope: the three sample events, one seeded reservation, the input checks (name, event, seats), the duplicate check (one reservation per name per event), the capacity check, the confirmation and error messages, and the seats-left number for each event.
+
+Out of scope: accounts and login, cancelling or editing a reservation, payments, e-mail or other notifications, waiting lists, more than one club, real student names or contact details, and keeping reservations after a page reload in the code version (a reload returns to the sample data).
+
 ### 2.2 Acceptance criteria
 
 Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
@@ -38,27 +46,29 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | Ainur Test asks for 2 seats at Board Games Night (capacity 10, empty): the page shows "Reserved 2 seats for Ainur Test at Board Games Night. Seats left: 8." and the event's seats left change from 10 to 8 | normal | T1 |
+| AC2 | A request for 4 seats (the maximum) on an event with 5 left is confirmed and the seats left drop to 1 | normal | T2 |
+| AC3 | Seats of 0, 5 or 2.5 show "Choose 1 to 4 seats."; a name that is empty or only spaces shows "Enter a name of 2 to 40 characters."; in both cases the seats left do not change and nothing is stored | invalid input | T3, T4, T5, T6 |
+| AC4 | The same name (spaces around it and letter case ignored) reserving the same event a second time shows "Ainur Test already has a reservation for Board Games Night." and the seats left stay where the first request left them | failure | T7 |
+| AC5 | A request for more seats than are left (2 seats at Chess Workshop, where 1 is left) shows "Only 1 seat left for Chess Workshop." and nothing is stored | failure | T8 |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | `name`: text, trimmed of spaces at both ends, 2 to 40 characters. `event`: an event code from the list, `E1`, `E2` or `E3`. `seats`: a whole number from 1 to 4 (empty, text, `2.5`, `0` and `5` are not allowed) |
+| Outputs | `status`: one of `confirmed`, `invalid_name`, `unknown_event`, `invalid_seats`, `duplicate`, `not_enough_seats`; `message`: the exact sentence below; `seats left`: the chosen event's free seats after the request (empty for `unknown_event`). A confirmed request is stored as a reservation; every other status stores nothing |
+| Rules | Checked in this order, the first one that fails decides. R1 the trimmed name has 2-40 characters, else `invalid_name`. R2 the event code is in the list, else `unknown_event`. R3 seats is a whole number 1-4, else `invalid_seats`. R4 no stored reservation for the same event has the same name (trimmed, case-insensitive), else `duplicate`. R5 seats is not more than the seats left (capacity minus the seats of the stored reservations for that event), else `not_enough_seats`. R6 otherwise `confirmed`: the reservation is stored and the seats left go down by `seats`. Sample data: E1 Board Games Night, capacity 10; E2 Robotics Demo, capacity 5; E3 Chess Workshop, capacity 3; one stored reservation: Dana Seed, E3, 2 seats (so E3 has 1 seat left) |
+| Error feedback | `invalid_name`: "Enter a name of 2 to 40 characters." · `unknown_event`: "Choose an event from the list." · `invalid_seats`: "Choose 1 to 4 seats." · `duplicate`: "<name> already has a reservation for <event title>." · `not_enough_seats`: "Only <n> seat(s) left for <event title>." (1 seat, 2 seats) · `confirmed`: "Reserved <seats> seat(s) for <name> at <event title>. Seats left: <n>." `<name>` is the trimmed name as typed |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | name `Ainur Test`, event `E1`, seats `2` | `confirmed` · "Reserved 2 seats for Ainur Test at Board Games Night. Seats left: 8." · seats left 8 |
+| 2 | name `Bolat Test`, event `E2`, seats `5` | `invalid_seats` · "Choose 1 to 4 seats." · seats left 5, nothing stored |
+| 3 | name `Chen Test`, event `E3`, seats `2` | `not_enough_seats` · "Only 1 seat left for Chess Workshop." · seats left 1, nothing stored |
+| 4 | name ` dana seed ` (spaces, lower case), event `E3`, seats `1` | `duplicate` · "dana seed already has a reservation for Chess Workshop." · seats left 1, nothing stored |
 
 ---
 
@@ -143,14 +153,16 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | Ainur Test · E1 · 2 | `confirmed` · "Reserved 2 seats for Ainur Test at Board Games Night. Seats left: 8." · E1 left 8 | | | | |
+| T2 | boundary (last allowed seats value) | Bolat Test · E2 · 4 | `confirmed` · "Reserved 4 seats for Bolat Test at Robotics Demo. Seats left: 1." · E2 left 1 | | | | |
+| T3 | boundary (one past the last) | Bolat Test · E2 · 5 | `invalid_seats` · "Choose 1 to 4 seats." · E2 left 5, nothing stored | | | | |
+| T4 | boundary (one below the first) | Bolat Test · E2 · 0 | `invalid_seats` · "Choose 1 to 4 seats." · E2 left 5, nothing stored | | | | |
+| T5 | invalid (empty name) | name of three spaces · E1 · 2 | `invalid_name` · "Enter a name of 2 to 40 characters." · E1 left 10, nothing stored | | | | |
+| T6 | invalid (not a whole number) | Erlan Test · E1 · 2.5 | `invalid_seats` · "Choose 1 to 4 seats." · E1 left 10, nothing stored | | | | |
+| T7 | repeated (same request twice) | Ainur Test · E1 · 2, submitted twice in a row | 1st: `confirmed`, E1 left 8. 2nd: `duplicate` · "Ainur Test already has a reservation for Board Games Night." · E1 still 8, one reservation stored | | | | |
+| T8 | error (not enough seats) | Chen Test · E3 · 2 (E3 has 1 left after the seed) | `not_enough_seats` · "Only 1 seat left for Chess Workshop." · E3 left 1, nothing stored | | | | |
+
+Every case starts from the sample data of section 2.3: E1 has 10 seats left, E2 has 5, E3 has 1 after Dana Seed's 2 seats. Code-based: reload the page before each case. Low-code: clear the request rows below the seed row before each case.
 
 ---
 
