@@ -296,22 +296,22 @@ Only change for pasting: the answer's own inner code fence (around its test outp
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Google Sheets (docs.google.com, in the browser), spreadsheet "Smart Campus A-101 (low-code)", sheets `Check` and `Bookings` |
+| Plan (must be a free one: say so) | free personal Google account (no Workspace subscription, no paid add-on, no Apps Script) |
+| Built-in AI used (`no`, or `yes` and for what) | no: the Gemini button in Sheets was not opened. The sheet was typed in by Claude Code driving the browser pane on my instruction (see `AI_USAGE.md`) |
+| Export (what is in `lowcode/`) | `smart-campus-a101-lowcode.xlsx` (File > Download > .xlsx), `bookings.csv` (the Bookings rows) and `formulas.md` (every formula as typed, with the T2 fix) |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | cell `Check!B2`, a time typed as `11:30` (Sheets has no time-picker for a cell) |
+| Duration control | cell `Check!B3`, a number typed as `60`; deliberately no data validation, so rule 1 itself has to handle `0`, `abc`, `-5`, fractions |
+| Room-status control | cell `Check!B4`, a drop-down (Insert > Dropdown) with `no` / `yes`, set to reject other input |
+| Current-time control | cell `Check!B5`, typed `09:00`; nothing in the sheet uses `NOW()`, so the tests do not depend on the clock |
+| Bookings data (where B1 and B2 live) | its own sheet `Bookings`: rows B1 10:00-11:00 and B2 14:00-15:00 (A id, B start, C end, D label, E/F the same times in minutes). The `Check` sheet only reads it; no check writes a row |
+| Availability workflow (the rules, in order) | one nested `IF` in `Check!B8` in README 3.3 order: (1) start, end or now not a number, or duration not whole, <= 0 or end > 1440 min: `invalid_time`; (2) start <= now: `past_time`; (3) duration > 120: `too_long`; (4) B4 = yes: `room_blocked`; (5) `SUMPRODUCT((start<end_i)*(end>start_i))>0`: `overlap`; (6) else `available`. `B7` = TRUE/FALSE from B8, `B9` = message from B8. The sheet recalculates on every edit; there is no button |
+| Expressions or scripts (paste each one) | `E2 =IF(ISNUMBER(B2);ROUND(B2*1440);"")` · `E3 =IF(AND(ISNUMBER(B2);ISNUMBER(B3));ROUND(B2*1440)+B3;"")` · `E4 =IF(ISNUMBER(B5);ROUND(B5*1440);"")` · `E5 =IFERROR(INDEX(FILTER(Bookings!D2:D3;(E2<Bookings!F2:F3)*(E3>Bookings!E2:E3));1);"")` · `B7 =IF(B8="available";"TRUE";"FALSE")` · `B8 =IF(OR(E2="";E3="";E4="");"invalid_time";IF(OR(B3<>INT(B3);B3<=0;E3>1440);"invalid_time";IF(E2<=E4;"past_time";IF(B3>120;"too_long";IF(B4="yes";"room_blocked";IF(SUMPRODUCT((E2<Bookings!F2:F3)*(E3>Bookings!E2:E3))>0;"overlap";"available"))))))` · `B9 =SWITCH(B8;…)` with one sentence per code, in full in `lowcode/formulas.md` · Bookings `E2:F3 =ROUND(B2*1440)` etc. No scripts |
 
 ### 5.3 What the builder cannot implement
 
@@ -320,11 +320,23 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| A real boolean `isAvailable` | In this account's Russian locale a formula boolean shows as ИСТИНА/ЛОЖЬ, so `B7` returns the text `TRUE` / `FALSE`. The value is right, the type is text |
+| A "Check availability" button and a form with a submit step | A plain sheet has no button without Apps Script (which I kept out, to stay low-code). The outputs recalculate as soon as an input cell changes. A Google Form in front would append every request as a new row, which is what T8 must not do, so I did not add one |
+| A time picker for `start` and `now` | Cells take typed text. A malformed time such as `11.30` is not a number, so rule 1 gives `invalid_time` |
+| Using `FILTER` inside `SWITCH` for the overlap message | It returned nothing there (T2 message "Overlaps the booking ."). Moved to the helper cell `E5`; see section 7 debugging |
+| Protecting the bookings from edits | Only I can open the file (Restricted), but Sheets would let me, as the owner, edit `Bookings` by hand. No check writes to it, and T8 shows it unchanged. A protected range is possible but I did not add one |
+| A portable export of the whole logic | The `.xlsx` keeps E5's `FILTER` only as `__xludf.DUMMYFUNCTION(...)` with a cached value, so in Excel the overlap label would not update. Recorded in `lowcode/formulas.md` |
 
 ### 5.4 Incomplete, mocked or simulated
 
 <!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+
+No test result is mocked: every output in section 6 is what the formulas in the sheet calculated, read off the screenshots. What is not real or not complete:
+
+- All data is fictional: Room A-101, B1 and B2 are typed-in rows, not a campus booking system, and `roomBlocked` is a cell I set, not a status feed.
+- `now` is a typed cell set to 09:00, not the clock (on purpose, so the tests are repeatable).
+- There is no student-facing form and no button; the "app" is the spreadsheet itself, opened by its owner.
+- `isAvailable` is the text TRUE/FALSE, not a boolean (section 5.3).
 
 ---
 
