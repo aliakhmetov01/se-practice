@@ -137,14 +137,18 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `app/src/validate.ts`: `parseTime`, `parseDuration`, `validateForm`, `checkAvailabilityForm` | Reads the raw form text: a start and a current time must be exactly `HH:MM`, the duration a plain number; anything it cannot read becomes `invalid_time` (rule 1) with a sentence naming the field. Never touches the bookings |
+| Availability calculation | `app/src/booking.ts`: `decide`, `checkAvailability`, `messageFor`; data `BOOKINGS` (B1, B2, frozen) | The five rules of README 3.3 in order (`invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap`, else `available`), pure, then the three outputs `isAvailable`, `reasonCode`, `message` |
+| UI display | `app/src/App.tsx`: `App` (styles in `app/src/index.css`) | Holds the four inputs, calls `checkAvailabilityForm` on submit and shows Available/Unavailable, `isAvailable`, `reasonCode` and the message as React text; lists B1 and B2; clears the verdict when an input changes |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+cd week-12/app
+npm install            # once; no new packages were added this week
+npm run dev            # Vite dev server (I ran: npx vite --port 5179), open the printed localhost URL
+npm test               # vitest run: 74 tests
+npm run build          # tsc && vite build (delete dist/ afterwards, it is not committed)
 ```
 
 ### 4.3 The implementation prompt and the answer
@@ -153,15 +157,116 @@ What you sent, exactly (the deck's prompt with `[environment]` replaced, and the
 it):
 
 ```text
-(paste here)
+(1) The message sent to a fresh Claude Code sub-agent (general-purpose, claude-opus-5-5), verbatim:
+
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my Claude Code project week-12/app (React 18 + TypeScript, Vite 5, Vitest) at C:\Users\alyok\se-practice\week-12\app. Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
+
+The contract (README section 3 verbatim, then how each build shows it, lab-report.md sections 3.2 and 3.3) and the project rules are in this file - read it in full first:
+C:\Users\alyok\AppData\Local\Temp\claude\…\scratchpad\impl-prompt.txt   [session temp path, shortened here]
+(its first paragraph is this same prompt; everything after "--- The contract" is the attached contract and rules).
+
+Shell notes: Windows, use the Bash tool (Git Bash). Dependencies are already installed in week-12/app/node_modules. A Vite dev server may already be running on port 5179 - do not start or stop servers. Do not run git commit, git add or git checkout.
+
+(2) The attached file held, after the same first paragraph:
+--- The contract (README section 3, verbatim) ---   [README.md section 3.1-3.5, unchanged]
+--- How each build shows it ---                     [lab-report.md 3.2 and 3.3 as committed in 7e940ad]
+--- Project rules ---
+Read week-12/app/AGENTS.md first and follow it (edit src/ only, no new packages, no backend, no secrets; run npm test and npm run build and show their real output). Keep validation, the availability calculation and the UI display in parts I can point at (for example src/validate.ts, src/booking.ts, src/App.tsx), and keep all six reason codes as quoted strings in the source. The page takes a start and a duration (not an end), holds B1 and B2, and shows isAvailable, the reasonCode and the message; it must work at phone width (about 375 px). The Week 11 "Explain availability" feature may stay if it keeps working. Do not delete or weaken existing test assertions; if an existing test no longer fits the new contract, say which and why instead of silently changing it. Do not commit anything. In your answer, list every file you changed with a one-line description of the change, the limitations, and paste the real npm test and npm run build output.
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+## Week 12 availability contract: implemented in week-12/app/src (nothing committed, staged or checked out)
+
+`npm test` and `npm run build` both pass on the real run below: 74 tests, exit 0 for each. I also loaded the page from the already-running dev server on port 5179 at 375 px and it works there.
+
+### Files changed (all in `C:\Users\alyok\se-practice\week-12\app\src`)
+- `booking.ts` (modified): now holds only the booking rules and the fixed data:
+  - `ROOM_NAME`, and `BOOKINGS` = B1 10:00-11:00 and B2 14:00-15:00, frozen.
+  - `decide()` runs the 5 rules in the README 3.3 order. `messageFor()` writes the sentence, `checkAvailability()` returns `{isAvailable, reasonCode, message}`.
+  - All six codes are quoted strings in the source.
+  - The old start/end functions (`canBook`, `availabilityReason`, `checkRequest*`) are kept so the old tests run unchanged. They now call the same `decide()`.
+- `validate.ts` (new): reads the form text. It has `parseTime` (strict `HH:MM`), `parseDuration` (plain number only), `validateForm`, and `checkAvailabilityForm`, which is what the page calls. Text it cannot read gets `invalid_time`. Numbers it can read (`-5`, `1.5`, `0`, `121`, a late end) are left to the rules in `booking.ts`.
+- `App.tsx` (modified): display only.
+  - Inputs: Start (`type="time"`, 11:30), Duration (minutes) (text box, `inputMode="numeric"`, 60), Current time (09:00), Room blocked checkbox. There is no End field and no room picker, so the old fictional Room B-204 is gone.
+  - Output: "Available"/"Unavailable", `isAvailable: …`, `reasonCode: …` and the message, all as React text.
+  - The "Existing bookings" list shows B1 and B2.
+  - Changing any input clears the shown result.
+  - The Week 11 "Explain availability" button still works but is offered only when the code is not `invalid_time`, because those cases have no valid time range to explain.
+- `index.css` (modified): styles for the result box, full-width inputs and button at 480 px or less, and `box-sizing`.
+- `availability.test.ts` (new, 36 tests):
+  - T1–T8 through the form, checking the exact `{isAvailable, reasonCode, message}`.
+  - T8 runs T1–T7, then checks `BOOKINGS` still deep-equals B1/B2 and is frozen.
+  - One test per rule-order pair, for example 23:30 + 121 min gives `invalid_time`, not `too_long`.
+  - Edge values: 1/120/121 min, start = now, touching B1 on both sides, ending exactly at 24:00.
+  - SC6 inputs: empty, spaces, `abc`, `-5`, `1.5`, markup, `1e2`, `60min`, 400 digits.
+  - A check on a copy of the bookings leaves it unchanged.
+  - A grid test compares the code with a separate copy of the README 3.3 rules written inside the test file, and with the old start/end function.
+- `App.test.tsx` (new, 3 tests): checks the page's first render with `react-dom/server` (fields, defaults, B1/B2 listed, no result yet).
+
+No existing test or assertion was changed or deleted; all 35 old tests (`booking.test.ts` 20, `explain.test.ts` 15) still pass. `AGENTS.md`, `package.json` and the config files are untouched, and no packages were added.
+
+### Real output
+~~~
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+ RUN  v2.1.9 C:/Users/alyok/se-practice/week-12/app
+
+ ✓ src/booking.test.ts (20 tests) 9ms
+ ✓ src/explain.test.ts (15 tests) 68ms
+ ✓ src/App.test.tsx (3 tests) 3ms
+ ✓ src/availability.test.ts (36 tests) 179ms
+
+ Test Files  4 passed (4)
+      Tests  74 passed (74)
+   Start at  17:36:04
+   Duration  759ms (transform 171ms, setup 0ms, collect 336ms, tests 259ms, environment 1ms, prepare 760ms)
+
+EXIT=0
+
+> smart-campus-availability@0.0.0 build
+> tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.43 kB │ gzip:  0.29 kB
+dist/assets/index-D_zlzyDj.css    2.01 kB │ gzip:  0.74 kB
+dist/assets/index-um71w-b8.js   153.41 kB │ gzip: 49.52 kB
+✓ built in 689ms
+EXIT=0
+~~~
+The build created `app/dist/`, which git does not ignore, so I deleted it afterwards.
+
+### Checked in the page at 375×812
+- Default input (T1) shows "Available / isAvailable: true / reasonCode: available / Room A-101 is available 11:30-12:30."
+- Bookings list shows B1 10:00-11:00 and B2 14:00-15:00.
+- No horizontal scroll (scrollWidth is 375).
+- Typing `<b>abc</b>` as the duration gives `invalid_time` with "Enter a whole duration from 1 to 120 minutes.", and no `<b>` element appears on the page.
+- No console errors.
+- Not checked in the page: T2–T7 one by one, and clicking the Explain button.
+- I took no screenshots for `evidence/` (`code-desktop.png`, `code-narrow.png`); those still need to be taken.
+
+### Limitations
+- **Behaviour the contract order causes:** an end after 24:00 is `invalid_time`, which beats `too_long`. So 23:30 + 121 min reports `invalid_time`.
+- **Choices I made where the contract is silent:**
+  - An empty or badly formed Start or Current time also gives `invalid_time`, with its own sentence.
+  - Duration text like `1e2`, `+60` or `60min` is rejected as `invalid_time`.
+  - The overlap message names only the first booking hit in list order.
+  - Time inputs must be exactly `HH:MM`. A browser that sends `HH:MM:SS` would get `invalid_time`.
+- **Tests:** no clicks or typing are simulated in the test suite, because there is no DOM test library and adding one needs your approval. The button calls `checkAvailabilityForm`, which is fully tested, but the page itself is only covered by the first-render tests and my manual check above.
+- **Explain feature:** its fallback and mock wording still describe a start and an end ("the end must be after the start"), not a duration.
+- **The old Week 10 functions** (`checkRequest`, `checkRequestWithReason`) stay in `booking.ts` only for their existing test, R2. The page no longer uses them.
+- **`AGENTS.md` is out of date:** it still lists Week 10's AC1–AC6 and describes the project around `canBook`. I left it alone because it is outside `src/`.
+- **Comparison checker** (`python tests/check_comparison.py`): A1 passes (11 source files, all six codes). A2 fails only because `app/node_modules` is on disk; it was already there, untracked. The remaining FAIL/ERROR lines are lab-report and evidence sections that are yours to fill in.
 ```
+
+Only change for pasting: the answer's own inner code fence (around its test output) is shown as `~~~` so this block stays one block. Nothing else was edited.
 
 ### 4.4 Every changed file, decided
 
@@ -169,13 +274,19 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `app/src/booking.ts` | Rewrote the rules as `decide()` in README 3.3 order for a start + duration; added `BOOKINGS` B1 and B2 (frozen), `messageFor`, `checkAvailability`; kept `canBook` / `availabilityReason` / `checkRequest*` as wrappers over `decide()` so the Week 8-11 tests still run | accept | I compared each rule with README 3.3: the order, `start < b.end && end > b.start` (touching allowed), `> 120` for too_long and `> 24:00` for invalid_time are the contract's. No rule was added or loosened; the extra `invalid_time` checks for a malformed start/now are where the contract is silent. All 35 old tests still pass |
+| `app/src/validate.ts` (new) | Parses the form text (`HH:MM`, plain-number duration) and calls the rules | accept | Keeps validation apart from the rules (deck slide 25). I checked that `abc`, `-5`, `1.5`, `0`, `<img …>` all end as `invalid_time` on the page, not as an exception |
+| `app/src/App.tsx` | Start + Duration (text, `inputMode="numeric"`) + Current time + Room blocked; shows `isAvailable`, `reasonCode`, message; removed the End field, the "Ends at 24:00" box and the room picker (Room B-204); Explain only when not `invalid_time` | accept | Matches 3.2/3.3 of the contract (one fictional room, start + duration). No `innerHTML` or `dangerouslySetInnerHTML` (grep). I ran T1-T7 by hand on it (section 6) |
+| `app/src/index.css` | Styles for the decision box; full-width inputs and button at 480 px or less; `box-sizing` | accept | Needed for phone width: at 375 px `scrollWidth` is 375 (no sideways scroll), see `evidence/code-narrow.jpg` |
+| `app/src/availability.test.ts` (new) | 36 tests: T1-T8 through the form, rule order, boundaries, SC6 inputs, bookings unchanged, a grid against an independent copy of the 3.3 table | accept | The expected values are README 3.5's, not values copied from the code; I read T1-T8 one by one against section 6 |
+| `app/src/App.test.tsx` (new) | 3 first-render tests with `react-dom/server` (no new package) | accept | Checks the fields, defaults and B1/B2. It cannot click; that gap is covered by my manual run in section 6 and noted as a limitation |
 
 ### 4.5 Desktop and narrow screens
 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
+
+`evidence/code-desktop.jpg` is the page in the browser at a 1280x800 viewport after T1 (11:30, 60 min, now 09:00): "Available", `isAvailable: true  reasonCode: available`, "Room A-101 is available 11:30-12:30.", the Explain button and the bookings B1 10:00-11:00 and B2 14:00-15:00. `evidence/code-narrow.jpg` is the same state at 375x812 (the browser's mobile preset): the inputs and the button stack full width, the decision box wraps, and `document.documentElement.scrollWidth` was 375, so there is no sideways scroll. The phone-width CSS (`@media (max-width: 480px)` in `index.css`) came from the assistant; I did not have to change anything. The screenshots are `.jpg` because the browser tool saves them that way.
 
 ---
 
