@@ -90,6 +90,14 @@ test('finding 1: seats must be plain digits', () => {
   assert.equal(run(fresh(), 'Ainur Test', 'E1', ' 3 ').status, 'confirmed');
 });
 
+test('finding 2: name length counts characters, not UTF-16 units', () => {
+  assert.equal(run(fresh(), '\u{1F600}', 'E1', '1').status, 'invalid_name');
+  assert.equal(run(fresh(), '\u{1F600}'.repeat(40), 'E1', '1').status, 'confirmed');
+  assert.equal(run(fresh(), 'A'.repeat(40), 'E1', '1').status, 'confirmed');
+  assert.equal(run(fresh(), 'A'.repeat(41), 'E1', '1').status, 'invalid_name');
+  assert.equal(run(fresh(), 'Al', 'E1', '1').status, 'confirmed');
+});
+
 test('unknown event code', () => {
   const r = run(fresh(), 'Ainur Test', 'E9', '1');
   assert.equal(r.status, 'unknown_event');

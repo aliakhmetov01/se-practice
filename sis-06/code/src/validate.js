@@ -13,7 +13,9 @@ export const MAX_SEATS = 4;
  */
 export function validateRequest(raw, events) {
   const name = String(raw.name ?? '').trim();
-  if (name.length < MIN_NAME || name.length > MAX_NAME) {
+  // Count characters (code points), not UTF-16 units: one emoji is 1, not 2 (review finding 2).
+  const nameLength = Array.from(name).length;
+  if (nameLength < MIN_NAME || nameLength > MAX_NAME) {
     return { ok: false, status: 'invalid_name' };
   }
 
