@@ -433,25 +433,111 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 8/8 | Section 6: every case run on both builds, screenshots `code-*.jpg` and `lowcode-T*.jpg`; the low-code 8/8 needed one fix (T2 message) |
+| Build and repair time | 6 min | 5 min | Section 7.1, implementation + debugging: code 6 + 0, low-code 4 + 1. Both by Claude Code, from the clock log |
+| Customization | Any rule, message, layout or test is a code change: the phone-width CSS, six separate sentences for `invalid_time`, a real boolean, 74 tests | Limited to cells and formulas: no button without Apps Script, `isAvailable` only as text in this locale, no time picker, `FILTER` failed inside `SWITCH` and needed a helper cell | Sections 4.1, 5.3 and 7.2 (1 unresolved low-code defect: text TRUE/FALSE) |
+| Security controls | Output as React text (no `innerHTML`), strict input parsing, localhost only, no secrets or network calls; but `npm audit` finds 6 dev-tool vulnerabilities (2 critical) | Drive sharing Restricted (owner only), no connectors or scripts, cells show markup as text; platform patching is Google's and cannot be audited from the free plan | Section 8: code SCA `issue`, low-code SCA `n/a`; the other five rows `ok` on both |
+| Versioning / portability | git history, `git diff` and a PR for every change; runs anywhere Node runs, `npm run build` gives static files | Drive version history only; no formula diff; the .xlsx export turns E5's `FILTER` into `__xludf.DUMMYFUNCTION` (cached value), so it does not behave the same in Excel | Section 7.3; `lowcode/smart-campus-a101-lowcode.xlsx` and `lowcode/formulas.md` |
+| Ongoing cost | 0 money (local Node, free tools); the cost is upkeep: the audit fix needs a breaking upgrade to vite 8 / vitest 5 | 0 money on the free personal plan; needs a Google account; every change means re-typing all eight cases (0 automated tests); free-plan terms are Google's to change | Section 5.1 (free plan), section 8 (npm audit), section 7.4 (74 automated tests against 0) |
 
 ### 9.2 The comparison prompt and the answer
 
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
+
+Attached (read these two files in full; do not open any other file, do not run commands, do not browse — answer as a chat would, from these attachments only):
+1. <scratchpad>\cmp-s3.md — the common contract (section 3 of my worksheet: user story, SC1–SC6 for both builds, inputs and outputs).
+2. <scratchpad>\cmp-s678.md — section 6 (T1–T8 on both builds), section 7 (minutes per phase, results, review/export/versioning) and section 8 (the security checklist on both builds).
+
+The code-based build is a React + TypeScript (Vite, Vitest) page; the low-code build is a Google Sheets spreadsheet on a free account. Reply with your comparison as plain text.
+
+[Sent to a fresh Claude Code sub-agent, claude-sonnet-5-5, on 30 November 2026. <scratchpad> stands for the session's temp folder. cmp-s3.md was this worksheet's section 3 and cmp-s678.md its sections 6, 7 and 8, both copied unchanged at commit 08e028a.]
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+COMPARISON: CODE-BASED (React/TS) vs LOW-CODE (Google Sheets), same contract, same T1-T8
+
+Scope: judged only from the two attachments (contract s3; tests/effort/security s6-8). Nothing was re-run. "Evidence to verify" means what you would need to see to confirm or refute each claim.
+
+1. BOTTOM LINE
+Both builds meet the contract on the tested cases (8/8 each). The tests do not separate them on correctness. The differences are in what the evidence cannot show: maintainability, portability, and platform trust. The code build is stronger on reviewability, export and automation. The low-code build is stronger on attack surface (no dependencies, no deploy) and equal on measured effort. Neither is "secure"; both are "ok" only for the narrow scope tested (single user, localhost or private sheet, fixed data, no login).
+
+2. CORRECTNESS
+- Both: T1-T8 PASS, with the same verdict text for the same inputs. Low-code needed one fix (T2 message was "Overlaps the booking ." until the E5 helper was fixed). Code needed none, but its T3 first try gave a false "Available" (a tool artefact: the checkbox was set without React's change event).
+- Open low-code defects: (a) isAvailable is text TRUE/FALSE, not a true boolean (counted); (b) with a text duration like "abc", helper E5 shows "B2 14:00-15:00" because Sheets treats text as greater than any number (not counted, because the student never sees it).
+- Gap: the 8 tests are the same 8 for both. They do not cover boundaries that the rules imply: start exactly equal to now (SC1 says "in the future", rule is start <= now), duration exactly 120 and 1, a booking ending at exactly 24:00, start 23:59 with 2 minutes, an end touching B1 (11:00 start, 10:00-11:00), an interval fully containing a booking, blocked room AND overlap together (rule precedence), empty start, a locale where times are typed as 11.30 or 11:30 AM.
+  Evidence: run those cases on both and record reasonCode; for code, add them to availability.test.ts, for low-code, screenshots of B7:B9 per case.
+- Rule precedence (invalid_time, past_time, too_long, room_blocked, overlap) is stated, but T1-T8 never test two rules firing at once. Evidence: one case where start is past AND duration is 130 AND room blocked, expecting the documented first code on both builds.
+
+3. MAINTAINABILITY
+Code-based:
+- Evidence in the files: 74 automated tests that re-run in under a second; git diff plus PR review; typed pure function; BOOKINGS frozen.
+- Caveat: the 74 tests were written by the same agent that wrote the code. They show the code agrees with the agent's reading of the spec, not that the spec reading is right. Mutation or independent test authorship would verify. The T3 near-miss shows a UI-level test (a real click) caught something the form-function tests would not.
+Low-code:
+- Zero automated tests; all 8 cases retyped after any change (measured). The rules live in one nested formula in Check!B8 plus SWITCH in B9 plus helper E5. Version history shows which cells changed but gives no formula diff or PR. The worksheet's own impression: formulas feel more fragile (separator, SWITCH behaviour), seen only when a case runs.
+- The one defect found (T2 message) was a helper-cell bug that only a run exposed, which is typical of untested formula logic.
+Unsupported assumption: "a second person would find the TypeScript diff easier to review" is an impression (labelled as such); no second reviewer was used. Evidence: have another person review each build for the same seeded defect and time to find it.
+
+4. PORTABILITY
+- Code: the source is the export; git clone plus npm run build gives static files for any host. Dependency risk: toolchain pinned by npm lockfile; Vite 5 / Vitest 2 are now behind a breaking upgrade (see security).
+- Low-code: .xlsx export lost E5's FILTER (__xludf.DUMMYFUNCTION, cached value only), so it does not behave the same outside Sheets. Git holds only a binary .xlsx snapshot, no diff. Depends on Google account, Sheets function semantics (e.g. text-vs-number comparison) and locale (function separators, time parsing).
+- Unverified: whether the Sheet works for another viewer or locale; whether the exported .xlsx recalculates correctly in Excel/LibreOffice for the 8 cases. Evidence: open the .xlsx in Excel and LibreOffice, rerun T1-T8, record B7:B9; open the sheet under a different locale setting and rerun T1-T7.
+
+5. COST
+Measured (minutes, all by Claude Code, not a student): setup 1 vs 3, implementation 6 vs 4, debugging 0 vs 1, testing 2 vs 2. Build plus repair is 6 vs 5, so the totals are essentially tied (code 9, low-code 10).
+Unsupported assumptions:
+- These are agent minutes, so they say little about a human's cost or skill requirements for either build. Low-code setup (3 min) included about 3 minutes of tool trouble, and the code setup (1 min) benefited from an existing project (week-11/app moved, node_modules present). The comparison is therefore not like for like.
+- Code implementation and low-code setup overlapped 17:34-17:37 because a sub-agent ran in the background; wall-clock and effort minutes are not the same thing.
+- One run, n=1, no variance. Evidence: repeat each build from scratch by the same method 3 times; report median and range; also a human-timed run.
+- Not counted at all: Claude/agent token cost, hosting (code needs a host to be usable by students; the sheet needs a Google account and sharing), ongoing dependency upgrades (code), licence/plan limits (free Sheets).
+Evidence: token or usage log per build; a stated hosting plan and its price; upgrade effort measured (see Vite/Vitest below).
+
+6. SECURITY (per the checklist)
+Do not treat low-code as secure by default; what the evidence supports is narrower.
+
+a) Input validation / output handling: both ok. Code: no innerHTML or dangerouslySetInnerHTML, markup input gave invalid_time, 0 img elements created. Sheets: markup shown as plain text. Caveat: for Sheets, "cells show text" is true of the cell contents, but any future =HYPERLINK, IMPORT*, or an Apps Script or add-on would change that. Also, the "no injection" conclusion for Sheets relies on the platform's behaviour that you cannot inspect.
+b) Permissions/sharing: both ok only in current state. Code: not deployed, localhost only. Low-code: Restricted. Risk: the moment either is published (code on a static host, sheet shared) the result changes; the sheet shared as editor lets anyone alter B1/B2 or the formulas, which breaks SC5 (bookings unchanged) at the data layer. The tests check that a check does not write, not that a user cannot. Evidence: Share dialog screenshot plus the version-history list showing editors, whenever sharing changes; for the code build, a deploy config and headers (CSP, no source maps) once hosted.
+c) Secrets: both ok in scope. Code: grep and no .env. Low-code: no Apps Script. Caveat: grep patterns catch known shapes only; and the low-code screenshots are in the repo (cropped to remove e-mail), so check git history for earlier uncropped versions. Evidence: scan git history (not just the working tree) for the e-mail and for secret patterns.
+d) Connector access: both ok in scope (no fetch/XHR/IMPORT*). Same caveat: this holds until someone adds a connector. Low-code runs with the owner's rights, so any later added script or add-on would execute with the owner's authority.
+e) Dependency/platform (SCA): code = issue, low-code = n/a. This is an asymmetry in what could be examined, not evidence that Sheets is safer.
+   - Code: npm audit reports 6 (3 moderate, 1 high, 2 critical), all dev-tool (esbuild/vite dev server, vitest/tinypool prototype pollution); npm audit --omit=dev reports 0, so the shipped bundle carries none. The esbuild issue (any website can read the dev server) is exploitable on the developer's machine while npm run dev is running. Fix is a breaking major upgrade, deferred. Evidence for closure: npm audit after upgrade, test suite rerun, plus dev server bound to localhost only with no host option (stated).
+   - Low-code: "n/a" is accurate only in the sense that no component list is visible. It is not "ok". The risk is unmeasured, not absent: trust in Google's patching, account takeover, and service/terms changes. Evidence: Google's published security/compliance docs and incident history; account 2FA status; admin/sharing audit settings. The free account has no audit-log or DLP visibility, so you could not detect an unwanted edit except via version history.
+f) DAST: both ok on three hostile inputs on own builds. Weakness: three inputs on one field is thin; no tests for the start field (type=time can be bypassed in the DOM), the blocked flag, now, very long strings, huge numbers (1e308, 1e3), or whitespace. Code input was only guarded in validate.ts; Sheets locale-dependent parsing (comma vs dot decimals) untested. Evidence: extend the hostile set to start/now and numeric edge cases; record outputs.
+Missing from the checklist: availability (a deleted sheet or an unavailable Google account), integrity of the bookings data (code: constant in source; sheet: editable by the owner by accident), and logging/audit.
+
+7. UNSUPPORTED ASSUMPTIONS (summary)
+1. The 8 tests are enough to claim "same behaviour": no boundary, precedence or multi-fault cases.
+2. 74 passing tests prove correctness: same author as the code; they check agreement with the agent's reading.
+3. "Restricted sharing" is permanent: it is a point-in-time screenshot.
+4. Agent minutes represent engineering cost: human cost, learning curve, token cost and hosting were not measured; n=1.
+5. Code setup of 1 min is representative: project pre-existed.
+6. "ok" for Sheets security: reflects absence of observed problems on a platform you cannot inspect, not demonstrated safety.
+7. Code dev-only vulnerabilities are harmless: true for the shipped bundle (audit --omit=dev = 0) but not for the developer machine or CI while the dev server runs.
+8. Contract assumes one room, one day, fixed bookings, 09:00 as "now": real use needs a real clock (the tests use a typed "now"), multiple rooms, bookings stored somewhere writable, and authentication, none of which either build addresses. The "never changes bookings" criterion is trivially satisfied because nothing can write at all; it is untested for a version that does book.
+9. Same-day only, with no time zone handling; "now" is typed, so SC1 is not tested against a real clock.
+10. isAvailable as text TRUE/FALSE in Sheets is treated as an unresolved defect, but a downstream consumer that expects a boolean would break; not tested.
+
+8. RISK TABLE (risk -> evidence to verify)
+- Low-code formula regression after an edit -> rerun T1-T8 plus boundary cases; screenshot B7:B9 each; version history diff of the edited cells.
+- Low-code export drift (FILTER lost) -> recalculation of the .xlsx in Excel/LibreOffice for every case; compare to the Sheets output.
+- Low-code accidental or malicious edit of B1/B2 or formulas -> Share dialog showing viewer-only; version history showing editors; protected ranges setting.
+- Code dev-tool vulnerabilities -> npm audit output before/after upgrade; npm audit --omit=dev stays 0; confirm dev server bound only to localhost.
+- Code supply chain via build -> lockfile committed; npm ci in clean checkout reproduces; build artefact hash.
+- Code tests share the author's blind spots -> independent test cases from the spec (or a second reviewer); mutation test showing tests fail when a rule is changed (e.g. <= to <).
+- Code UI-event gap (T3-like) -> a UI-level test (testing-library userEvent click on the checkbox) in the automated suite, not only manual browser runs.
+- Locale and time-format parsing -> run the sheet and page under another locale and browser; record behaviour for 11:30 AM, 11.30, empty.
+- Cost conclusions -> repeated timed runs; human-timed run; token log; hosting quote.
+- Sharing/deploy changes the security picture -> re-run section 8 after any deploy or share, with screenshots and headers.
+- Platform trust (Google) -> published security docs; 2FA on; activity log availability on the plan; backup copy (the .xlsx in git is the only independent copy, and it is lossy).
+
+9. WHAT THE EVIDENCE SUPPORTS
+- Code-based is better for review, regression testing, export and long-term change; it has dev-time dependency debt that does not reach the shipped page.
+- Low-code is as fast here, has no dependency or deployment surface, and suits a private single-owner prototype; it has no automated tests, a lossy export, formula logic that is hard to review, and security you cannot inspect.
+- Neither claim of "secure" is established. For code the claim is "no issue in shipped code, tested on 3 inputs"; for low-code it is "no issue observed in a restricted private sheet".
 ```
 
 ### 9.3 Its claims, checked
@@ -460,15 +546,18 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| "the 74 tests were written by the same agent that wrote the code. They show the code agrees with the agent's reading of the spec, not that the spec reading is right" | A mutation run: in `booking.ts` I changed the overlap rule to `start <= b.end && end >= b.start` and ran `npx vitest run`: **9 failed, 65 passed**, among them T7 and T8 of `availability.test.ts`, the touching-boundary test, the grid test, and 4 tests from weeks 8-11 (`T01`, `T08`, `BUG-A`, `E1`) that this agent did not write. The T1-T8 tests assert README 3.5's codes, not values read from the code. Then `git checkout -- week-12/app/src/booking.ts` (`git status` clean) | unsupported |
+| "T1-T8 never test two rules firing at once" | README 3.5: each case breaks at most one rule, so that part holds. I then ran the case it proposed, start 08:00, 130 min, blocked = yes, on both builds: code page `isAvailable: false`, `reasonCode: past_time`, "Choose a start time later than now (09:00)."; sheet FALSE · `past_time` (`evidence/lowcode-precedence.png`). Rule 2 wins on both, as 3.3 orders it | confirmed |
+| "the low-code screenshots are in the repo (cropped to remove e-mail), so check git history for earlier uncropped versions" | `git log --oneline main..week-12 -- week-12/evidence/lowcode-sharing-restricted.png`: one version only (`0983b80`), the cropped one; the full screenshot was never added. `git log -p main..week-12` has no Google-account e-mail in any file; the only e-mail is git's own commit-author line | unsupported |
+| "The esbuild issue (any website can read the dev server) is exploitable on the developer's machine while npm run dev is running" | `npm audit` names GHSA-67mh-4wv8-2f99 for esbuild <=0.24.2 under vite 5.4 with that description, and `npm audit --omit=dev` is 0. I did not try to exploit it (my own machine, but not needed for this lab), so it is not shown | plausible |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
 <!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+
+For this feature I recommend the code-based build. On correctness and speed the two are tied: 8/8 on both (§6), and build and repair took 6 min against 5 (§7.1), AI minutes that are too close to decide anything. The difference shows after the first build. The code build has 74 automated tests that re-run in under a second, and they caught a loosened overlap rule (9 failures, §9.3). The sheet has 0 tests, its one real bug (T2's message) was found only by re-typing a case, and it keeps 1 unresolved defect (text TRUE/FALSE, §7.2). Its export is lossy (E5's `FILTER` becomes `__xludf.DUMMYFUNCTION`, §7.3), and its platform security cannot be audited (§8, SCA `n/a`). The code build's one security issue, 6 dev-tool vulnerabilities with 0 in production (§8), has a known fix: the vite/vitest upgrade. I would use the sheet only as a private throwaway prototype.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -476,7 +565,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | The final run, on a clean `git archive` export of the commit, is 18 PASS, 0 FAIL, 0 ERROR. Run in my working folder, A2 says FAIL because `app/node_modules/` is there; it is not tracked by git and is not in the pull request. |
 
 ---
 
@@ -491,3 +580,5 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+
+Claude Code built the code version from the deck's prompt and also typed the whole Google Sheet, so my part was mostly checking. The code needed no fix: T1-T8 passed on the page, and when I loosened the overlap rule from < to <=, nine tests failed, T7 among them. The sheet was weaker. On T2 it said "Overlaps the booking ." with no booking, because FILTER inside SWITCH returned nothing; a helper cell fixed it. On the code side, T3 first showed Available, but the browser tool had not really ticked the checkbox; a real click gave room_blocked. The comparison answer claimed the tests only mirror the agent's own reading of the spec, and the mutation run contradicts that. The minutes (6 against 5) are the AI's minutes, not mine.
