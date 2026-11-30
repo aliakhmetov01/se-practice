@@ -1,0 +1,31 @@
+// Input validation: rules R1-R3 of the contract (report section 2.3).
+// Turns the raw form values into a clean request, or returns the first error status.
+
+export const MIN_NAME = 2;
+export const MAX_NAME = 40;
+export const MIN_SEATS = 1;
+export const MAX_SEATS = 4;
+
+/**
+ * @param {{name: unknown, event: unknown, seats: unknown}} raw  the values as typed
+ * @param {Array<{code: string}>} events  the known events
+ * @returns {{ok: true, request: {name: string, event: string, seats: number}} | {ok: false, status: string}}
+ */
+export function validateRequest(raw, events) {
+  const name = String(raw.name ?? '').trim();
+  if (name.length < MIN_NAME || name.length > MAX_NAME) {
+    return { ok: false, status: 'invalid_name' };
+  }
+
+  const event = String(raw.event ?? '').trim();
+  if (!events.some((e) => e.code === event)) {
+    return { ok: false, status: 'unknown_event' };
+  }
+
+  const seats = Number(String(raw.seats ?? '').trim());
+  if (!Number.isInteger(seats) || seats < MIN_SEATS || seats > MAX_SEATS) {
+    return { ok: false, status: 'invalid_seats' };
+  }
+
+  return { ok: true, request: { name, event, seats } };
+}

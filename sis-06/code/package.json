@@ -1,0 +1,10 @@
+{
+  "name": "club-night-seats",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SIS 06: reserve 1 to 4 seats for a club event (code-based version)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

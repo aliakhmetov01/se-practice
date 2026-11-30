@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club Night Seats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Club Night Seats</h1>
+    <p class="note">Fictional club, fictional names. Reserve 1 to 4 seats for one event.</p>
+
+    <form id="reserve-form" novalidate>
+      <label>Your name
+        <input id="name" name="name" type="text" autocomplete="off">
+      </label>
+      <label>Event
+        <select id="event" name="event"></select>
+      </label>
+      <label>Seats (1-4)
+        <input id="seats" name="seats" type="number" step="1">
+      </label>
+      <button type="submit">Reserve</button>
+    </form>
+
+    <p id="result" class="result" role="status" aria-live="polite"></p>
+
+    <h2>Events</h2>
+    <table id="events">
+      <thead><tr><th>Code</th><th>Event</th><th>Capacity</th><th>Seats left</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Reservations</h2>
+    <ul id="reservations"></ul>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
