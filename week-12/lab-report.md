@@ -347,14 +347,16 @@ No test result is mocked: every output in section 6 is what the formulas in the 
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | | | | |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | | | | |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | | | | |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | | | | |
-| T5 | 11:30, 121 min | validation error · `too_long` | | | | |
-| T6 | 08:00, 30 min | validation error · `past_time` | | | | |
-| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | | | | |
-| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | | | | |
+| T1 | 11:30, 60 min | Available · `available` | Available · `isAvailable: true` · `reasonCode: available` · "Room A-101 is available 11:30-12:30." (`code-desktop.jpg`) | PASS | B7 TRUE · B8 `available` · B9 "Room A-101 is available 11:30-12:30.", same after the T2 fix (`lowcode-T1.jpg`) | PASS |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | Unavailable · `isAvailable: false` · `reasonCode: overlap` · "Overlaps the booking 10:00-11:00." | PASS | First run: FALSE · `overlap`, but B9 said "Overlaps the booking ." with no booking (`lowcode-T2-before-fix.jpg`). After the E5 fix: FALSE · `overlap` · "Overlaps the booking B1 10:00-11:00." (`lowcode-T2.jpg`) | PASS |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | First try: Available · `available`, because my browser tool set the checkbox without React's change event (the box was not really ticked for the page). With a real click on "Room blocked": Unavailable · `isAvailable: false` · `reasonCode: room_blocked` · "Room A-101 is blocked." (`code-T3.jpg`) | PASS | B4 `yes` from the drop-down: FALSE · `room_blocked` · "Room A-101 is blocked." (`lowcode-T3.jpg`) | PASS |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | Unavailable · `isAvailable: false` · `reasonCode: invalid_time` · "Enter a whole duration from 1 to 120 minutes."; no Explain button | PASS | FALSE · `invalid_time` · "Enter a start time HH:MM and a whole duration from 1 to 120 minutes that ends by 24:00." (`lowcode-T4.jpg`) | PASS |
+| T5 | 11:30, 121 min | validation error · `too_long` | Unavailable · `isAvailable: false` · `reasonCode: too_long` · "A booking can last at most 120 minutes." | PASS | FALSE · `too_long` · "A booking can last at most 120 minutes." (`lowcode-T5.jpg`) | PASS |
+| T6 | 08:00, 30 min | validation error · `past_time` | Unavailable · `isAvailable: false` · `reasonCode: past_time` · "Choose a start time later than now (09:00)." | PASS | FALSE · `past_time` · "Choose a start time later than now (09:00)." (`lowcode-T6.jpg`) | PASS |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | Available · `isAvailable: true` · `reasonCode: available` · "Room A-101 is available 13:00-14:00." | PASS | TRUE · `available` · "Room A-101 is available 13:00-14:00." (`lowcode-T7.jpg`) | PASS |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | After T1-T7 on the page, "Existing bookings" still lists exactly B1 10:00-11:00 and B2 14:00-15:00 · `unchanged`. The automated T8 in `availability.test.ts` also passes (`BOOKINGS` deep-equals B1/B2 and is frozen) | PASS | After T1-T7 the `Bookings` sheet still has exactly the rows B1 10:00-11:00 and B2 14:00-15:00, no row added · `unchanged` (`lowcode-T8-bookings.jpg`) | PASS |
+
+How the cases were run, 30 November 2026: code side in the browser on my own `npm run dev` (localhost), filling the fields and clicking **Check availability** for each case; the automated `availability.test.ts` runs the same eight through the form functions (74/74, section 7). Low-code side: typing each case's values into `Check!B2:B4` and reading B7:B9, one screenshot per case in `evidence/lowcode-T*.jpg`. T2 on the low-code side counts as PASS only for the re-run after the fix; the first run's wrong message is the debugging in section 7.1. T3 on the code side counts as PASS for the run with the real click; the first try was my tool's fault, not the page's (the checkbox had not changed).
 
 ---
 
@@ -366,25 +368,29 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 1 | 3 |
+| Implementation | 6 | 4 |
+| Debugging | 0 | 1 |
+| Testing | 2 | 2 |
+
+Timed from a log of clock times written as each phase started and ended (`date` in the shell, Almaty time). **The work in every phase was done by Claude Code, not typed by me**, so these are an AI agent's minutes, not a student's. Code: setup 17:26:13-17:26:38 (25 s: new branch, `week-11/app` moved, `node_modules` already there; counted as 1); implementation 17:30:54-17:37:19 (the builder sub-agent ran 352.7 s); debugging 0, no defect found; testing 17:44:28-17:46:00 (review of the diff, `npm test`, `npm run build`, `npm audit`, T1-T8 and hostile inputs in the browser, screenshots). Low-code: setup 17:34:05-17:37:19 (new spreadsheet, plus about three minutes in which the browser tool's typing, pasting and clicks did not reach the sheet; my own Google sign-in before 17:34 is not counted); implementation 17:37:19-17:41:46 (both sheets, all formulas, drop-down, formats); testing 17:41:53-17:44:12 minus debugging 17:42:10-17:42:43 (the T2 message fix). Code implementation and low-code setup overlapped from 17:34 to 17:37, because the sub-agent worked in the background. Baseline and contract (17:26-17:30) belong to neither build.
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 0 | 1 |
+
+Low-code, 1: `isAvailable` is the text TRUE/FALSE, not a boolean (section 5.3). Also noticed but not counted, because no output shows it: with a text duration such as `abc`, the helper `E5` shows "B2 14:00-15:00", since Sheets compares text as greater than any number in `E3>Bookings!E2:E3`. Code, 0 against the contract; the 6 `npm audit` findings are dev-tool dependencies (section 8), not defects of the feature.
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | `git diff` per file and a pull request on GitHub; `npm test` (74 tests) and `npm run build` re-run on every change | Only by opening the sheet and reading cell by cell; File > Version history shows which cells changed and when, but there is no reviewable diff of a formula and no pull request |
+| How it is exported | It is the export: plain source files, `git clone` and `npm run build` give static files any web host can serve | File > Download (.xlsx, .csv, .pdf). The .xlsx lost E5's `FILTER` (`__xludf.DUMMYFUNCTION`, cached value only), so it does not run the same outside Sheets |
+| How it is version-controlled | git, one commit per step on branch `week-12` (`c42ecf9` is the build) | Google's own version history inside Drive; for the course I committed the .xlsx snapshot to git, where it is a binary file that `git diff` cannot show |
 
 ### 7.4 Measured or impression
 
@@ -392,8 +398,12 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| Build and repair (implementation + debugging) took 6 min for the code build and 5 min for the low-code build, both done by Claude Code | measured |
+| Setup took 1 min for code (the project existed) against 3 min for the sheet (a new file plus tool trouble) | measured |
+| T1-T8 found 1 defect in the low-code build (T2's message) and 0 in the code build; both end at 8/8 | measured |
+| The code build has 74 automated tests that re-run in under a second; the sheet has 0 automated tests, so all 8 cases are re-typed after every change | measured |
+| A second person would find the TypeScript diff easier to review than nested formulas in single cells | impression |
+| Typing formulas into cells felt more fragile than editing files: one wrong separator, or a function that behaves differently inside `SWITCH`, is only seen when a case runs | impression |
 
 ---
 
@@ -403,14 +413,14 @@ Whole minutes, timed as you went.
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | Code: grep of `app/src` for `innerHTML` / `dangerouslySetInnerHTML` (none); React renders the message as text; `validate.ts` only accepts `HH:MM` and a plain number. Both: typed `abc`, `-5` and `<img src=x onerror=alert(1)>` as the duration | ok | ok | Code: all three give `invalid_time` and "Enter a whole duration from 1 to 120 minutes."; `document.querySelectorAll('main img').length` was 0 after the markup (`code-dast-xss.jpg`); SC6 tests in `availability.test.ts`. Low-code: all three give `invalid_time`; B3 shows the markup as plain text (`lowcode-dast-abc.png`, `lowcode-dast-minus5.png`, `lowcode-dast-xss.jpg`) |
+| Permissions and public sharing | Code: where it runs and who can reach it. Low-code: the spreadsheet's Share dialog (opened, nothing changed) | ok | ok | Code: only `npm run dev` on my machine, Vite listens on localhost (no `host` option in `vite.config.ts`), nothing deployed; the contract has no login. Low-code: "Доступ ограничен" (Restricted): only the owner can open it, no "anyone with the link" (`lowcode-sharing-restricted.png`, cropped so the account e-mail is not in the repo). If it were shared as editor, anyone could change B1/B2: that would be an issue |
+| Secrets | Code: grep of `app/src` for key / secret / token / password, `.env` files, the checker's key patterns (A2). Low-code: every cell, the absence of Apps Script, and every screenshot | ok | ok | Code: no matches, no `.env`, no network call that would need a key (the Week 11 explainer uses a mock adapter). Low-code: no key or token anywhere; screenshots show only fictional data, the sharing screenshot was cropped to drop my e-mail |
+| Connector access | Code: grep for `fetch(`, `XMLHttpRequest`, `WebSocket`, `axios`. Low-code: any `IMPORTRANGE` / `IMPORTDATA` / `IMPORTXML`, add-ons, Apps Script, linked forms | ok | ok | Code: no network calls in `src`; the only data source is the frozen `BOOKINGS` constant. Low-code: none of these; the sheet reads only its own `Bookings` tab, with my account's rights as owner (`lowcode/formulas.md` lists every formula) |
+| Dependency and platform updates (SCA) | Code: `npm audit` and `npm audit --omit=dev` in `app/`. Low-code: who patches Google Sheets and whether I can see its components | issue | n/a | Code: `npm audit`: 6 vulnerabilities (3 moderate, 1 high, 2 critical), all in dev tools: esbuild <=0.24.2 via vite 5.4 (any website can read the dev server), vitest 2.1.9 with @vitest/mocker and tinypool (critical prototype pollution). The fix is a breaking upgrade (vite 8, vitest 5), not done this week. `npm audit --omit=dev`: 0, so the built page ships none of them. Low-code n/a: Google patches the platform; the free plan shows no component list or version, so I cannot run SCA on it, only trust it |
+| Safe manual runtime checks (DAST) | The hostile inputs above, typed into my own two builds only: my localhost page and my own private spreadsheet | ok | ok | Code: `invalid_time` for each, no script ran, no `<img>` created, the page kept working. Low-code: `invalid_time` for each, cells show text only; the side effect found is the misleading helper E5 ("B2 14:00-15:00" for a text duration), not shown to the student. No scanner was pointed at Google's servers or any other system |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes
 
 ---
 
