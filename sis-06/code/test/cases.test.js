@@ -80,6 +80,16 @@ test('example 4: duplicate ignores case and spaces', () => {
   assert.equal(r.message, 'dana seed already has a reservation for Chess Workshop.');
 });
 
+test('finding 1: seats must be plain digits', () => {
+  for (const seats of ['0x2', '1e0', '+3', '4.0', '0b11', '', 'abc', '-1']) {
+    const s = fresh();
+    const r = run(s, 'Ainur Test', 'E1', seats);
+    assert.equal(r.status, 'invalid_seats', `seats ${JSON.stringify(seats)}`);
+    assert.equal(r.store, s);
+  }
+  assert.equal(run(fresh(), 'Ainur Test', 'E1', ' 3 ').status, 'confirmed');
+});
+
 test('unknown event code', () => {
   const r = run(fresh(), 'Ainur Test', 'E9', '1');
   assert.equal(r.status, 'unknown_event');

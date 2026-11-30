@@ -22,7 +22,9 @@ export function validateRequest(raw, events) {
     return { ok: false, status: 'unknown_event' };
   }
 
-  const seats = Number(String(raw.seats ?? '').trim());
+  // Digits only: Number() alone also accepts '0x2', '1e0', '+3' and '4.0' (review finding 1).
+  const seatsText = String(raw.seats ?? '').trim();
+  const seats = /^\d+$/.test(seatsText) ? Number(seatsText) : NaN;
   if (!Number.isInteger(seats) || seats < MIN_SEATS || seats > MAX_SEATS) {
     return { ok: false, status: 'invalid_seats' };
   }
