@@ -47,7 +47,7 @@ At least 8 functional requirements:
 | FR-04 | Home shows my name, "2nd-year Information Systems student at KBTU" and my goal of becoming a Java developer |
 | FR-05 | Home has a "Cast the rod" button: an animation pulls a card with a fact about me out of the water |
 | FR-06 | About shows KBTU (Information Systems, 2nd year), Finbridge International School (Shymkent), my interests (programming, building websites, 3D animation with AI, sport), my participation in school olympiads in mathematics and programming, and my plans |
-| FR-07 | Projects shows Gym Booking System (a team project, with GitHub and live demo links) and a learning portfolio (my se-practice repository of this course's labs) |
+| FR-07 | Projects shows Gym Booking System (a team project: my role, the stack, a live demo link) and a learning portfolio (the labs of this course, described in words) |
 | FR-08 | Contact shows LinkedIn and GitHub links and a form (name, e-mail, message). The fields are checked, error messages appear in the current language, and a valid message is saved on the server |
 | FR-09 | A privacy statement is available in all three languages |
 | FR-10 | A 404 page in all three languages links back to Home |
@@ -74,7 +74,7 @@ At least 6 stories:
 | US-01 | As a recruiter, I want to see on the home page who Ali is and what he is aiming for, so that I can decide quickly whether to read on |
 | US-02 | As a Kazakh-speaking visitor, I want to read the site in Kazakh, so that I understand everything in my language |
 | US-03 | As a visitor on a phone, I want the pages to fit my screen, so that I can read them comfortably |
-| US-04 | As a recruiter, I want to see projects with links to their code and demos, so that I can judge Ali's skills |
+| US-04 | As a recruiter, I want to see projects with my role and a working demo, so that I can judge Ali's skills |
 | US-05 | As a visitor, I want to write to Ali through a form, so that I can contact him without knowing his private details |
 | US-06 | As a visitor, I want a dark theme that stays on, so that the site is comfortable to read at night |
 | US-07 | As a curious visitor, I want to play with the fishing rod, so that I learn a fact about Ali in a fun way |
@@ -86,7 +86,7 @@ At least one criterion per story, in Given / When / Then:
 | AC-01 | US-01 | the Home page is open | I look at the first screen | my name, my study (2nd-year Information Systems, KBTU) and the goal "Java developer" are visible without scrolling |
 | AC-02 | US-02 | the Projects page is open in Russian | I press "KK" | the same Projects page appears in Kazakh, `<html lang="kk">` is set and the letters ә ғ қ ң ө ұ ү һ і display correctly |
 | AC-03 | US-03 | a 375 px wide screen | I open any page and press the burger button | there is no horizontal scrolling and the menu opens with all 4 pages |
-| AC-04 | US-04 | the Projects page is open | I press the GitHub or the demo link of Gym Booking System | the working page opens in a new tab |
+| AC-04 | US-04 | the Projects page is open | I press the live demo link of Gym Booking System | the working demo opens in a new tab |
 | AC-05 | US-05 | the Contact form with an empty e-mail field | I press "Send" | an error message appears in the current language and nothing is sent; with valid data a "Thank you" message appears instead |
 | AC-06 | US-06 | the light theme is on | I switch to dark and go to another page | the other page opens in the dark theme |
 | AC-07 | US-07 | the Home page is open | I press "Cast the rod" | an animation plays and a card with a fact about me appears; with reduced motion on, the card appears at once without the animation |
@@ -136,8 +136,8 @@ language version exists (`n/a` for an image without text).
 | Fishing-rod cards (facts about me) | yes | yes | yes | my own text; owner: me | my own content |
 | About: education (KBTU, Finbridge International School) | yes | yes | yes | my own text; owner: me | my own content; school named only, no documents |
 | About: interests, olympiads, plans | yes | yes | yes | my own text; owner: me | my own content; olympiads described in words, no certificates |
-| Projects: Gym Booking System card | yes | yes | yes | my text; the project is a team project in my GitHub repository `aliakhmetov01/Gym_booking_system`, demo on Vercel | a link to our public repository and demo; teammates are not named |
-| Projects: learning portfolio (se-practice) | yes | yes | yes | my own repository of this course's labs; owner: me | a link to my own public repository |
+| Projects: Gym Booking System card | yes | yes | yes | my text; a team project for the course Basics of Information Systems, my role (frontend developer) taken from the project's README; demo on Vercel | a link to the live demo only, not to the repository (its README lists the team's student IDs); teammates are not named |
+| Projects: learning portfolio (this course's labs) | yes | yes | yes | my own work in this course; owner: me | described in words, no link: the repository's submission files contain my student ID |
 | Contact: LinkedIn and GitHub links | yes | yes | yes | my public profiles; owner: me | my own profiles |
 | Contact form: labels, buttons, validation messages | yes | yes | yes | my own text; owner: me | my own content |
 | Privacy statement | yes | yes | yes | my own text; owner: me | my own content |
@@ -163,6 +163,7 @@ language version exists (`n/a` for an image without text).
 | Photo of me | omitted | my choice: the site works without it |
 | Personal e-mail address | omitted | the contact form and LinkedIn replace it, so the address is not exposed to spam |
 | Names of my Gym Booking System teammates | omitted | I do not have their permission to publish them |
+| Links to the Gym Booking System repository and to my se-practice repository | omitted | both show student IDs (the project README lists the whole team's; the course's submission files list mine), so the site links to the live demo only and describes the labs in words |
 | Caspian Global website | omitted | it belongs to a company, and I have no permission to show it |
 | 3D projects (Blender scenes) | omitted | made for a company; I have no permission to show them |
 
@@ -170,7 +171,7 @@ language version exists (`n/a` for an image without text).
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | My student ID, phone, address or grades end up on a page, in an image or in the URL | §3.2 omits them; the subdomain is `aliakhmetov-portfolio`, without the ID; the checker (W3) and a manual check of every page before launch |
+| Oversharing | My student ID, phone, address or grades end up on a page, in an image, in the URL, or one click away through a link | §3.2 omits them; the subdomain is `aliakhmetov-portfolio`, without the ID; no links to the two repositories that show student IDs; the checker (W3) and a manual check of every page and link before launch. Remaining: my GitHub profile link leads to those repositories in two clicks (§9.1) |
 | Copyright | The pixel style copies textures, the logo or the characters of Minecraft; company work (Caspian Global, 3D scenes) is shown without permission | Original pixel graphics drawn in code; only open-licence fonts, recorded in §4.5; company work omitted |
 | False claims | The AI invents an award, a prize place, a project or a skill I do not have | Olympiads written as "participated", with no places; every sentence about me checked against §3.1 before each checkpoint |
 | Bias in generated text | The AI makes the text boastful or stereotyped, or the Kazakh and Russian versions sound unnatural or say more than the English one | I read and edit every text in all three languages myself (§6.2); the three versions say the same facts |
@@ -195,8 +196,8 @@ No phone number or address is needed to reach me.
 /  index.html           Home: name, study, goal; "Cast the rod" pixel pond and fact card
 ├── about.html          About: education (KBTU, Finbridge International School), interests,
 │                       olympiads, plans; four "inventory slot" cards
-├── projects.html       Projects: Gym Booking System (team; GitHub, live demo),
-│                       learning portfolio (se-practice on GitHub)
+├── projects.html       Projects: Gym Booking System (team; live demo link only),
+│                       learning portfolio (this course's labs, described in words)
 ├── contact.html        Contact: LinkedIn, GitHub, the form, the privacy statement (#privacy)
 │   └── contact.php     form handler: POST only, answers JSON (or redirects back without JS)
 └── 404.html            Not found: a link back to Home
