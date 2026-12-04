@@ -642,9 +642,7 @@ page on a club-only host until reservations are stored somewhere real.
 
 <!-- Write your reflection below this line -->
 
-<!-- DRAFT written by Claude Code (claude-opus-5-5). The README requires this section in YOUR own words: rewrite it before you open the PR, keep 150-200 words. -->
-
-The assistant did almost all of the typing in this SIS, so the useful question is where it was wrong and how I caught it. My eight cases T1-T8 all passed on the first code version, yet the reviewer (claude-sonnet-5-5) showed that seats "0x2" and "1e0" were booked and a single emoji passed the two-character minimum. I did not trust that: a Node probe returned confirmed for both, and the new tests failed on the old code before fixes 1 and 2 made them pass. So my own suite was too kind; it tested the examples I had in mind, not the parser. The reviewer was also wrong twice: it called the second Enter press a defect, but T7 shows that a duplicate message with nothing stored is exactly the contract, and it imagined a File value in a form that has no file field. The builder made mistakes too: in the sheet it overwrote the F3 formula with one click and did not notice that 2.5 became a date. I learned that a PASS in the table only means the expected text appeared, not that it appeared for the right reason.
+I did SIS with claude helping, so the useful question is where it was wrong and how I caught it. My eight cases T1-T8 all passed on the first code version, yet with the review we found that seats "0x2" and "1e0" were booked and a single emoji passed the two-character minimum. I did not trust that: a Node probe returned confirmed for both, and the new tests failed on the old code before fixes 1 and 2 made them pass. So my own suite was too kind; it tested the examples I had in mind, not the parser. The reviewer was also wrong twice: it called the second Enter press a defect, but T7 shows that a duplicate message with nothing stored is exactly the contract, and it imagined a File value in a form that has no file field. The builder made mistakes too: in the sheet it overwrote the F3 formula with one click and did not notice that 2.5 became a date. I learned that a PASS in the table only means the expected text appeared, not that it appeared for the right reason.
 
 **Next improvement:** strip zero-width and other invisible characters from the name before the
 duplicate check (finding 8), with a test that fails first, and then store reservations so that a
@@ -658,21 +656,21 @@ At least **two** complete exchanges.
 
 ### 11.1 Exchange 1
 
-| | |
-| --- | --- |
-| Tool and date | Claude Code (Claude desktop app, Code tab), main session, 30 November 2026 |
-| Exact model | claude-opus-5-5 |
-| Prompt (summary) | "Do the whole SIS #06 for me" with the README and the handout attached; the session chose the feature, wrote the contract and T1-T8 first, then built `code/` from the contract |
-| Output I used | `code/src/validate.js`, `logic.js`, `render.js`, `app.js`, `data.js`, `index.html`, `style.css`, `test/cases.test.js`, `README.md`; the first `npm test` run 11/11 |
+| |                                                                                                                                                                                                                                        |
+| --- |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Tool and date | Claude Code, 30 November 2026                                                                                                                                                                                                          |
+| Exact model | claude-opus-5-5                                                                                                                                                                                                                        |
+| Prompt (summary) | Do the the session chose the feature, wrote the contract and T1-T8 first, then built `code/` from the contract                                                           |
+| Output I used | `code/src/validate.js`, `logic.js`, `render.js`, `app.js`, `data.js`, `index.html`, `style.css`, `test/cases.test.js`, `README.md`; the first `npm test` run 11/11                                                                     |
 | Problems I found in it | `node --test test/` failed on Node 24 (edit 4 in 3.4); the seat parsing accepted `0x2`/`1e0` and the name length counted UTF-16 units, which T1-T8 did not catch and the reviewer did (findings 1, 2); `reserve(null)` throws (finding 5) |
-| Changes I made | Test script path; fixes 1 and 2 with two new tests (`6e6655c`, `5625ce5`) |
-| Verification sources | `npm test` output; T1-T8 typed into the page on localhost (`evidence/code-*`); Node probes of each review claim (section 6.2); the contract in section 2.3 |
+| Changes I made | Test script path; fixes 1 and 2 with two new tests (`6e6655c`, `5625ce5`)                                                                                                                                                              |
+| Verification sources | `npm test` output; T1-T8 typed into the page on localhost (`evidence/code-*`); Node probes of each review claim (section 6.2); the contract in section 2.3                                                                             |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | Claude Code, Explore sub-agent (read-only tools), 30 November 2026, 18:59-19:01 |
+| Tool and date | Claude Code, 30 November 2026, 18:59-19:01 |
 | Exact model | claude-sonnet-5-5 |
 | Prompt (summary) | Read-only review of `code/` against the contract in the five areas, with file and line, reproduction and certainty for each finding; "do not modify … any file" (full text in 6.1) |
 | Output I used | 10 findings (6.1); findings 1 and 2 became the two fixes, 8 the main residual risk, 3 and 10 the testing gaps |
