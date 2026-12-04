@@ -13,10 +13,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
+| Vibe-coding platform and plan (`free` and its name) | Claude Code (desktop app) on my paid Claude subscription, which I already had before this TSIS. Not a free plan; nothing was bought for this TSIS (see §9.3, L1) |
+| Assistant (tool) | Claude Code |
+| Exact model (with its version, or `not displayed`) | claude-opus-5-5 (Claude Opus 5.5) |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | HTML5, CSS3 (no CSS framework; themes as CSS variables), plain JavaScript (no libraries, no build step), PHP only for the contact form handler; font Press Start 2P (OFL) |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
 | Hosting (InfinityFree, the subdomain) | InfinityFree (free plan), `aliakhmetov-portfolio.infinityfreeapp.com` |
 
@@ -115,8 +115,8 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-04 | the first `tsis-01: CP1` commit | none | The baseline, FR-01–FR-10, NFR-01–NFR-07, US-01–US-07 with AC-01–AC-07, the backlog in two iterations, and the content and privacy plan (§3). No code yet |
-| CP2 Design | | | | |
+| CP1 Requirements | 2026-12-04 | cb4d5ed | none | The baseline, FR-01–FR-10, NFR-01–NFR-07, US-01–US-07 with AC-01–AC-07, the backlog in two iterations, and the content and privacy plan (§3). No code yet |
+| CP2 Design | 2026-12-04 | the first `tsis-01: CP2` commit | none | §1 setup (platform, model, stack); §4: sitemap, desktop and mobile wireframes, a sequence and a component diagram in Mermaid, the architecture with the language-switching mechanism, three design decisions, the reused font. Requirements unchanged |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
@@ -192,29 +192,40 @@ No phone number or address is needed to reach me.
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+/  index.html           Home: name, study, goal; "Cast the rod" pixel pond and fact card
+├── about.html          About: education (KBTU, Finbridge International School), interests,
+│                       olympiads, plans; four "inventory slot" cards
+├── projects.html       Projects: Gym Booking System (team; GitHub, live demo),
+│                       learning portfolio (se-practice on GitHub)
+├── contact.html        Contact: LinkedIn, GitHub, the form, the privacy statement (#privacy)
+│   └── contact.php     form handler: POST only, answers JSON (or redirects back without JS)
+└── 404.html            Not found: a link back to Home
+
+Every page: header (logo, menu of 4 pages, KK / RU / EN, light / dark) and footer (privacy link).
+Every page takes ?lang=kk | ru | en; switching the language keeps the visitor on the same page.
+At most 2 clicks between any two pages (NFR-02): every page links to every other page in the menu.
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `design/wireframe-desktop.svg`: Home, About, Projects and Contact at ≥ 768 px |
+| Mobile | `design/wireframe-mobile.svg`: the same pages at 375 px in one column, plus the open burger menu |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | `design/sequence-diagram.md` (Mermaid): switching the language on the same page; sending the contact form |
+| Structure | component | `design/component-diagram.md` (Mermaid): the pages, scripts, styles, font, PHP handler and storage, in the browser and on InfinityFree |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | Five static HTML pages (`index`, `about`, `projects`, `contact`, `404`) share one header and footer and one stylesheet (`assets/css/style.css`). Small plain JavaScript files have one job each: `i18n.js`, `translations.js`, `theme.js`, `menu.js`, `fishing.js`, `contact.js`. `contact.php` is the only server code. No framework, no build step |
+| Navigation | A header menu with all 4 pages on every page; the current page is marked with `aria-current="page"`. Below 768 px the menu collapses into a burger button (`aria-expanded`, closes on Esc). The footer links to the privacy statement. Unknown URLs go to `404.html` through `.htaccess` |
+| Language switching | Every text element carries a `data-i18n` key; the texts of kk, ru and en live in one object in `translations.js`. `i18n.js` picks the language in this order: `?lang=` in the URL, then the saved choice in `localStorage`, then the browser language, then English. It fills the texts and sets `<html lang>`, the `<title>` and the meta description. The KK / RU / EN buttons switch the language on the current page: the URL changes to `?lang=xx` without a reload, and every internal link keeps it |
+| Storage | No database. `localStorage` keeps only the language and the theme. Messages from the contact form are appended by `contact.php` to `data/messages.jsonl` on the hosting; `data/.htaccess` denies all web access to that folder. I read the messages through the InfinityFree File Manager |
 
 ### 4.4 Design decisions
 
@@ -222,8 +233,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Static HTML pages + one JavaScript translation file; the language comes from `?lang=` and `localStorage` | PHP pages that the server renders in the chosen language | Simple, and I can open and test it on my own computer without PHP (PHP is not installed there). The cost: without JavaScript a visitor sees only the default language, and `<html lang>` is set by the script, not by the server |
+| 2 | Pixel font **Press Start 2P** (OFL) only for headings, the logo and buttons; body text in a normal system font | The pixel font everywhere; the Pixelify Sans font; no font file at all | Keeps the pixel look and stays readable on a phone. I checked the glyphs with fontTools: Press Start 2P has all 18 Kazakh letters (ә ғ қ ң ө ұ ү һ і and the capitals), and Pixelify Sans lacks 17 of them, so it was dropped. The cost: one 118 KB font file to load |
+| 3 | The contact form is handled by my own `contact.php`, which saves messages in a file on the hosting, closed to the web | A third-party form service (e.g. Formspree), or a plain `mailto:` link | No third party receives visitors' data, and my e-mail address stays unpublished. The cost: I have to protect the file myself (`.htaccess`, escaping, honeypot), and I only see messages when I open the File Manager, because the free hosting has no reliable e-mail sending |
 
 ### 4.5 Reused components
 
@@ -232,7 +244,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| Press Start 2P font, Copyright 2012 The Press Start 2P Project Authors (from github.com/google/fonts, file unchanged) | headings, the logo and buttons (`assets/fonts/`) | SIL Open Font License 1.1; `OFL.txt` shipped next to the font |
 
 ---
 
