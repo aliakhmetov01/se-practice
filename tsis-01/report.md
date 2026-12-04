@@ -1,0 +1,444 @@
+# TSIS #01 — Report: Vibe-Coded Personal Website
+
+**Name:** Ali Akhmetov
+**Group:**
+**Date:** 2026-12-04
+
+Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
+grader find your answers by them. You can add rows to any table, but never remove its header.
+
+---
+
+## 1. Setup
+
+| | |
+| --- | --- |
+| Vibe-coding platform and plan (`free` and its name) | |
+| Assistant (tool) | |
+| Exact model (with its version, or `not displayed`) | |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
+| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
+| Hosting (InfinityFree, the subdomain) | InfinityFree (free plan), `aliakhmetov-portfolio.infinityfreeapp.com` |
+
+---
+
+## 2. Task 1 — requirements baseline and Agile plan
+
+### 2.1 Baseline
+
+| | |
+| --- | --- |
+| Target audience | Recruiters and team leads hiring Java interns; KBTU teachers and classmates |
+| User goals | Understand in a few seconds who I am and what I am aiming for; see my projects and skills; contact me without needing my private details |
+| Scope | A static personal website with 4 pages (Home, About, Projects, Contact) and a 404 page; Kazakh, Russian and English; light and dark themes; an original pixel-art style; a "cast the fishing rod" animation; a contact form saved on the server with PHP |
+| Constraints | Free plans only (InfinityFree hosting: static files + PHP, free subdomain, automatic HTTPS); all work turned in by 6 December 2026, 23:59, for the 7 December defence; no private data; no build step, so the release can be uploaded through the File Manager as it is |
+| Risks | A pixel font may lack the Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і); translation mistakes; copying the look of an existing game (Minecraft) by accident; spam through the form; not enough time before 6 December |
+| Exclusions | No login or authentication; no blog; no photo of me; no grades, student ID, phone or address; no Caspian Global website (it belongs to a company); no 3D work (it was made for a company) |
+
+### 2.2 Requirements
+
+At least 8 functional requirements:
+
+| ID | Functional requirement |
+| --- | --- |
+| FR-01 | The site has 4 pages (Home, About, Projects, Contact), and every page has the same navigation menu |
+| FR-02 | Every page has a kk / ru / en language switch. Switching keeps the visitor on the same page, and the choice is remembered on later visits |
+| FR-03 | Every page has a light / dark theme switch. The choice is remembered; by default the site follows the system theme |
+| FR-04 | Home shows my name, "2nd-year Information Systems student at KBTU" and my goal of becoming a Java developer |
+| FR-05 | Home has a "Cast the rod" button: an animation pulls a card with a fact about me out of the water |
+| FR-06 | About shows KBTU (Information Systems, 2nd year), Finbridge International School (Shymkent), my interests (programming, building websites, 3D animation with AI, sport), my participation in school olympiads in mathematics and programming, and my plans |
+| FR-07 | Projects shows Gym Booking System (a team project, with GitHub and live demo links) and a learning portfolio (my se-practice repository of this course's labs) |
+| FR-08 | Contact shows LinkedIn and GitHub links and a form (name, e-mail, message). The fields are checked, error messages appear in the current language, and a valid message is saved on the server |
+| FR-09 | A privacy statement is available in all three languages |
+| FR-10 | A 404 page in all three languages links back to Home |
+
+At least 6 non-functional requirements. **Quality:** responsiveness, usability, accessibility,
+privacy, security, performance, maintainability: all seven covered between them.
+
+| ID | Quality | Non-functional requirement (measurable) |
+| --- | --- | --- |
+| NFR-01 | responsiveness | No horizontal scrolling at any width from 320 px to 1920 px; below 768 px the menu collapses into a burger button |
+| NFR-02 | usability | Every page can be reached in at most 2 clicks from any page; the language and the theme each change in 1 click |
+| NFR-03 | accessibility | Lighthouse Accessibility ≥ 90 on every page; every image has an `alt`; everything works with the keyboard alone; animations stop when the system asks for reduced motion |
+| NFR-04 | privacy | No student ID, phone number, home address, grades or documents anywhere on the site or in its URL |
+| NFR-05 | security | HTTPS only; the form is validated on the server, input is escaped, a honeypot field stops simple spam bots, and the file with saved messages cannot be opened from the web; no password, key or token in the repository |
+| NFR-06 | performance | Lighthouse Performance ≥ 85 on mobile; each page with its assets weighs under 1 MB; images are compressed |
+| NFR-07 | maintainability | The texts of all three languages live in one translation file, not in three copies of each page; the HTML passes the W3C validator with no errors; `site/README.md` and `site/AGENTS.md` describe the project |
+
+### 2.3 User stories and acceptance criteria
+
+At least 6 stories:
+
+| ID | As a … I want … so that … |
+| --- | --- |
+| US-01 | As a recruiter, I want to see on the home page who Ali is and what he is aiming for, so that I can decide quickly whether to read on |
+| US-02 | As a Kazakh-speaking visitor, I want to read the site in Kazakh, so that I understand everything in my language |
+| US-03 | As a visitor on a phone, I want the pages to fit my screen, so that I can read them comfortably |
+| US-04 | As a recruiter, I want to see projects with links to their code and demos, so that I can judge Ali's skills |
+| US-05 | As a visitor, I want to write to Ali through a form, so that I can contact him without knowing his private details |
+| US-06 | As a visitor, I want a dark theme that stays on, so that the site is comfortable to read at night |
+| US-07 | As a curious visitor, I want to play with the fishing rod, so that I learn a fact about Ali in a fun way |
+
+At least one criterion per story, in Given / When / Then:
+
+| ID | Story | Given | When | Then |
+| --- | --- | --- | --- | --- |
+| AC-01 | US-01 | the Home page is open | I look at the first screen | my name, my study (2nd-year Information Systems, KBTU) and the goal "Java developer" are visible without scrolling |
+| AC-02 | US-02 | the Projects page is open in Russian | I press "KK" | the same Projects page appears in Kazakh, `<html lang="kk">` is set and the letters ә ғ қ ң ө ұ ү һ і display correctly |
+| AC-03 | US-03 | a 375 px wide screen | I open any page and press the burger button | there is no horizontal scrolling and the menu opens with all 4 pages |
+| AC-04 | US-04 | the Projects page is open | I press the GitHub or the demo link of Gym Booking System | the working page opens in a new tab |
+| AC-05 | US-05 | the Contact form with an empty e-mail field | I press "Send" | an error message appears in the current language and nothing is sent; with valid data a "Thank you" message appears instead |
+| AC-06 | US-06 | the light theme is on | I switch to dark and go to another page | the other page opens in the dark theme |
+| AC-07 | US-07 | the Home page is open | I press "Cast the rod" | an animation plays and a card with a fact about me appears; with reduced motion on, the card appears at once without the animation |
+
+### 2.4 Backlog
+
+**Priority:** `must`, `should` or `could`. **Iteration:** 1, 2, … (at least two).
+
+| Item | Stories / requirements | Priority | Iteration | Status |
+| --- | --- | --- | --- | --- |
+| Four pages and the navigation menu | FR-01, NFR-02 | must | 1 | planned |
+| Translation file and language switch (kk / ru / en) | FR-02, US-02, NFR-07 | must | 1 | planned |
+| Responsive layout and burger menu | NFR-01, US-03 | must | 1 | planned |
+| Home, About and Projects content | FR-04, FR-06, FR-07, US-01, US-04 | must | 1 | planned |
+| Light / dark theme switch | FR-03, US-06 | should | 1 | planned |
+| Contact form with PHP validation and storage | FR-08, US-05, NFR-05 | must | 2 | planned |
+| Privacy statement | FR-09, NFR-04 | must | 2 | planned |
+| 404 page | FR-10 | should | 2 | planned |
+| "Cast the rod" animation | FR-05, US-07 | could | 2 | planned |
+| Accessibility and performance fixes from Lighthouse and the review | NFR-03, NFR-06 | must | 2 | planned |
+
+### 2.5 Checkpoints
+
+The commit you pushed for each checkpoint, and what changed since the previous one. *Questions asked*
+is optional: a question you asked me, and the answer, if any.
+
+| Checkpoint | Date | Commit | Questions asked | What changed |
+| --- | --- | --- | --- | --- |
+| CP1 Requirements | 2026-12-04 | the first `tsis-01: CP1` commit | none | The baseline, FR-01–FR-10, NFR-01–NFR-07, US-01–US-07 with AC-01–AC-07, the backlog in two iterations, and the content and privacy plan (§3). No code yet |
+| CP2 Design | | | | |
+| CP3 Prototype | | | | |
+| CP4 Quality | | | | |
+| CP5 Launch | | | | |
+
+---
+
+## 3. Task 2 — content, privacy and ethics
+
+### 3.1 Content inventory
+
+Every page section, photograph, icon, certificate or external item. **kk / ru / en:** `yes` when that
+language version exists (`n/a` for an image without text).
+
+| Item | kk | ru | en | Source and owner | Licence or permission |
+| --- | --- | --- | --- | --- | --- |
+| Home: name, study, goal | yes | yes | yes | my own text; owner: me | my own content |
+| Fishing-rod cards (facts about me) | yes | yes | yes | my own text; owner: me | my own content |
+| About: education (KBTU, Finbridge International School) | yes | yes | yes | my own text; owner: me | my own content; school named only, no documents |
+| About: interests, olympiads, plans | yes | yes | yes | my own text; owner: me | my own content; olympiads described in words, no certificates |
+| Projects: Gym Booking System card | yes | yes | yes | my text; the project is a team project in my GitHub repository `aliakhmetov01/Gym_booking_system`, demo on Vercel | a link to our public repository and demo; teammates are not named |
+| Projects: learning portfolio (se-practice) | yes | yes | yes | my own repository of this course's labs; owner: me | a link to my own public repository |
+| Contact: LinkedIn and GitHub links | yes | yes | yes | my public profiles; owner: me | my own profiles |
+| Contact form: labels, buttons, validation messages | yes | yes | yes | my own text; owner: me | my own content |
+| Privacy statement | yes | yes | yes | my own text; owner: me | my own content |
+| 404 page | yes | yes | yes | my own text; owner: me | my own content |
+| Pixel-art graphics (water, rod, fish, icons) | n/a | n/a | n/a | drawn in code (CSS / SVG / canvas) for this site; owner: me | my own work; no textures, logos or characters from any existing game |
+| Pixel font | n/a | n/a | n/a | an open-licence font, chosen at CP2 | to be recorded in §4.5 with its licence |
+
+### 3.2 Personal details
+
+**Decision:** `public`, `private` (behind real authentication) or `omitted`. At least one `omitted`.
+
+| Detail | Decision | Why |
+| --- | --- | --- |
+| Name (Ali Akhmetov) | public | a portfolio needs a name; it is already on my LinkedIn and GitHub |
+| University, major and year (KBTU, Information Systems, 2nd year) | public | the main thing a recruiter looks for |
+| High school (Finbridge International School, Shymkent) | public | shows my background; only the school and the city, no dates or documents |
+| Interests and hobbies | public | shows who I am beyond studies |
+| Olympiad participation | public | true and relevant; described in words only |
+| LinkedIn and GitHub profiles | public | professional contact without private data |
+| Student ID | omitted | a private identifier; the course forbids publishing it, also in the subdomain |
+| Phone number and home address | omitted | private data that is not needed to contact me |
+| Grades and documents (transcripts, certificates as files) | omitted | private; the course forbids publishing them |
+| Photo of me | omitted | my choice: the site works without it |
+| Personal e-mail address | omitted | the contact form and LinkedIn replace it, so the address is not exposed to spam |
+| Names of my Gym Booking System teammates | omitted | I do not have their permission to publish them |
+| Caspian Global website | omitted | it belongs to a company, and I have no permission to show it |
+| 3D projects (Blender scenes) | omitted | made for a company; I have no permission to show them |
+
+### 3.3 Privacy and ethical risks
+
+| Risk | What could go wrong on my site | What I did about it |
+| --- | --- | --- |
+| Oversharing | My student ID, phone, address or grades end up on a page, in an image or in the URL | §3.2 omits them; the subdomain is `aliakhmetov-portfolio`, without the ID; the checker (W3) and a manual check of every page before launch |
+| Copyright | The pixel style copies textures, the logo or the characters of Minecraft; company work (Caspian Global, 3D scenes) is shown without permission | Original pixel graphics drawn in code; only open-licence fonts, recorded in §4.5; company work omitted |
+| False claims | The AI invents an award, a prize place, a project or a skill I do not have | Olympiads written as "participated", with no places; every sentence about me checked against §3.1 before each checkpoint |
+| Bias in generated text | The AI makes the text boastful or stereotyped, or the Kazakh and Russian versions sound unnatural or say more than the English one | I read and edit every text in all three languages myself (§6.2); the three versions say the same facts |
+| Account security | My InfinityFree, GitHub or LinkedIn account is taken over, or a password ends up in the repository | Unique passwords kept outside the repository; no credentials in `tsis-01/`; the form stores messages in a file that cannot be opened from the web |
+
+### 3.4 Contact method
+
+<!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
+Visitors contact me through a form on the Contact page (name, e-mail, message), through my LinkedIn
+profile, or through my GitHub profile. The form saves messages on the server in a file that cannot be
+opened from the web, so my personal e-mail address is not published anywhere and cannot be harvested
+by spam bots. LinkedIn and GitHub are public professional profiles that I already use and control.
+No phone number or address is needed to reach me.
+
+---
+
+## 4. Task 3 — software design and UML
+
+### 4.1 Sitemap and wireframes
+
+```text
+(paste here)
+```
+
+| Wireframe | File in `design/` |
+| --- | --- |
+| Desktop | |
+| Mobile | |
+
+### 4.2 Diagrams
+
+| Diagram | Kind | File in `design/` |
+| --- | --- | --- |
+| Behaviour | use-case or sequence | |
+| Structure | component or class | |
+
+### 4.3 Architecture
+
+| | |
+| --- | --- |
+| Page or component structure | |
+| Navigation | |
+| Language switching | |
+| Storage | |
+
+### 4.4 Design decisions
+
+At least two.
+
+| # | Decision | Alternative considered | Trade-off |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+
+### 4.5 Reused components
+
+A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
+is none.
+
+| Component | Where it is used | Licence |
+| --- | --- | --- |
+| | | |
+
+---
+
+## 5. Task 4 — vibe-coded implementation
+
+### 5.1 The first version
+
+**First usable output, committed unchanged:** (the commit hash)
+
+The exact initial prompt:
+
+```text
+(paste here)
+```
+
+### 5.2 Clean-up of the generated code
+
+What you looked for, and what you found and removed. `none found` is a result when you say how you
+looked.
+
+| Looked for | What I found and removed |
+| --- | --- |
+| Unused code | |
+| Placeholder text | |
+| Fabricated claims | |
+| Exposed secrets | |
+| Unnecessary packages | |
+
+---
+
+## 6. Task 5 — the three-language experience
+
+### 6.1 Essential elements in every language
+
+At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
+first four each at least once. Use the columns of your three languages.
+
+| Element | Kind | Kazakh | Russian | English |
+| --- | --- | --- | --- | --- |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+
+### 6.2 Review and encoding
+
+| | |
+| --- | --- |
+| How I reviewed the translations (and which tools assisted) | |
+| How the switch keeps the visitor on the same page | |
+| `lang` attribute per language | |
+| UTF-8 and Kazakh letters checked on the deployed site | |
+
+---
+
+## 7. Task 6 — testing, security and quality
+
+### 7.1 Traceability
+
+Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
+
+| Criterion | Requirement(s) | Test(s) | Result |
+| --- | --- | --- | --- |
+| AC-01 | | | |
+| AC-02 | | | |
+| AC-03 | | | |
+| AC-04 | | | |
+| AC-05 | | | |
+| AC-06 | | | |
+
+### 7.2 Executed tests
+
+At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
+accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
+**Result:** `PASS` or `FAIL`, as observed.
+
+| ID | Category | Steps | Expected | Observed | Result | Environment |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-01 | | | | | | |
+| T-02 | | | | | | |
+| T-03 | | | | | | |
+| T-04 | | | | | | |
+| T-05 | | | | | | |
+| T-06 | | | | | | |
+| T-07 | | | | | | |
+| T-08 | | | | | | |
+| T-09 | | | | | | |
+| T-10 | | | | | | |
+| T-11 | | | | | | |
+| T-12 | | | | | | |
+
+### 7.3 Automated checks
+
+The tool, what it checked, and its real output or score.
+
+| Tool | What it checked | Result |
+| --- | --- | --- |
+| | | |
+
+```text
+(paste here)
+```
+
+### 7.4 Manual user test
+
+With at least one other person. Their role, not their name.
+
+| Tester (role) | What they tried | What they found | What I corrected |
+| --- | --- | --- | --- |
+| | | | |
+
+### 7.5 Security and dependability
+
+| Area | Status | Evidence |
+| --- | --- | --- |
+| HTTPS | | |
+| Input validation | | |
+| Secret handling | | |
+| Authentication (`none`, or the threat model) | | |
+| Graceful failure | | |
+| Backup of source files | | |
+
+---
+
+## 8. Task 7 — AI workflow and agentic review
+
+### 8.1 Context engineering
+
+What the assistant received, instead of a vague prompt.
+
+| Context | How I gave it |
+| --- | --- |
+| Requirements | |
+| Repository map | |
+| Constraints | |
+| Relevant files | |
+
+### 8.2 The agentic review
+
+The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
+security, accessibility and maintainability.
+
+```text
+(paste here)
+```
+
+### 8.3 Suggestions and decisions
+
+At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
+
+| # | Suggestion | Decision | Reason | Evidence |
+| --- | --- | --- | --- | --- |
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+
+---
+
+## 9. Task 8 — deployment and launch
+
+### 9.1 Launch record
+
+| | |
+| --- | --- |
+| Public URL (https://…) | |
+| Final commit | |
+| Release tag | |
+| Launch date | |
+| Hosting limitations | |
+| Known limitations | |
+
+### 9.2 Checks on the deployed site
+
+**Result:** `PASS` or `FAIL`, on the public URL.
+
+| Check | Result | Note |
+| --- | --- | --- |
+| Every language | | |
+| Every navigation path | | |
+| Every asset (images, fonts, styles) | | |
+| Every form | | |
+| Mobile layout | | |
+
+### 9.3 Checks I am keeping as FAIL or ERROR
+
+Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+
+| Check | Why it stays |
+| --- | --- |
+| | |
+
+---
+
+## 10. Reflection
+
+<!-- 400-600 words, in your own words, without the assistant: what changed from the first prompt to
+     launch, what you verified, the remaining limitations, and the next improvement.
+     Worthless: "Vibe coding was fun and the AI built my website quickly."
+     Worth everything: "The first output had one HTML file per language, three copies of every
+     section; T-04 failed when I changed my major in one of them. Moving the texts into
+     lang/kk.json, ru.json and en.json made ..." -->
+
+<!-- Write your reflection below this line -->
