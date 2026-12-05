@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="640" viewBox="0 0 1400 640">
+<title>wireframe-mobile.svg</title>
+<style>
+text{font-family:Consolas,Menlo,monospace;fill:#333}
+.t{font-size:13px}.s{font-size:11px;fill:#666}.h{font-size:16px;font-weight:bold}
+.frame{fill:#fff;stroke:#333;stroke-width:2}
+.box{fill:#f2f2f2;stroke:#888;stroke-width:1.5}
+.btn{fill:#ddd;stroke:#333;stroke-width:1.5}
+.x{stroke:#bbb;stroke-width:1}
+.note{fill:#fff8d6;stroke:#c9a400;stroke-width:1}
+</style>
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="16" y="28" class="h" text-anchor="start">Wireframe - mobile (&lt; 768 px, e.g. 375 px): one column, burger menu. Low fidelity.</text>
+<text x="30" y="72" class="t" text-anchor="start">1. Home</text>
+<rect x="30" y="80" width="250" height="520" class="frame"/>
+<rect x="30" y="80" width="250" height="40" class="box"/>
+<rect x="38" y="88" width="64" height="24" class="btn"/>
+<text x="70" y="104" class="s" text-anchor="middle">ALI.dev</text>
+<rect x="236" y="88" width="36" height="24" class="btn"/>
+<text x="254" y="104" class="t" text-anchor="middle">≡</text>
+<rect x="30" y="570" width="250" height="30" class="box"/>
+<text x="38" y="589" class="s" text-anchor="start">Privacy · (c) 2026</text>
+<text x="42" y="154" class="h" text-anchor="start">Ali Akhmetov</text>
+<text x="42" y="174" class="s" text-anchor="start">2nd-year IS, KBTU</text>
+<text x="42" y="190" class="s" text-anchor="start">Goal: Java developer</text>
+<rect x="42" y="204" width="105" height="28" class="btn"/>
+<text x="94" y="222" class="s" text-anchor="middle">Projects</text>
+<rect x="157" y="204" width="105" height="28" class="btn"/>
+<text x="209" y="222" class="s" text-anchor="middle">Contact</text>
+<rect x="42" y="246" width="226" height="170" class="box"/>
+<line x1="42" y1="246" x2="268" y2="416" class="x"/>
+<line x1="268" y1="246" x2="42" y2="416" class="x"/>
+<text x="155" y="335" class="t" text-anchor="middle">pond + rod</text>
+<rect x="80" y="426" width="150" height="30" class="btn"/>
+<text x="155" y="445" class="s" text-anchor="middle">Cast the rod</text>
+<rect x="42" y="466" width="226" height="90" class="note"/>
+<text x="155" y="515" class="s" text-anchor="middle">fact card</text>
+<text x="300" y="72" class="t" text-anchor="start">1a. Menu open (burger)</text>
+<rect x="300" y="80" width="250" height="520" class="frame"/>
+<rect x="300" y="80" width="250" height="40" class="box"/>
+<rect x="308" y="88" width="64" height="24" class="btn"/>
+<text x="340" y="104" class="s" text-anchor="middle">ALI.dev</text>
+<rect x="506" y="88" width="36" height="24" class="btn"/>
+<text x="524" y="104" class="t" text-anchor="middle">≡</text>
+<rect x="300" y="570" width="250" height="30" class="box"/>
+<text x="308" y="589" class="s" text-anchor="start">Privacy · (c) 2026</text>
+<rect x="300" y="120" width="250" height="250" class="note"/>
+<rect x="312" y="132" width="226" height="32" class="btn"/>
+<text x="425" y="152" class="t" text-anchor="middle">Home</text>
+<rect x="312" y="172" width="226" height="32" class="btn"/>
+<text x="425" y="192" class="t" text-anchor="middle">About</text>
+<rect x="312" y="212" width="226" height="32" class="btn"/>
+<text x="425" y="232" class="t" text-anchor="middle">Projects</text>
+<rect x="312" y="252" width="226" height="32" class="btn"/>
+<text x="425" y="272" class="t" text-anchor="middle">Contact</text>
+<rect x="312" y="296" width="140" height="30" class="btn"/>
+<text x="382" y="315" class="s" text-anchor="middle">KK RU EN</text>
+<rect x="462" y="296" width="76" height="30" class="btn"/>
+<text x="500" y="315" class="s" text-anchor="middle">sun/moon</text>
+<text x="312" y="354" class="s" text-anchor="start">menu closes on Esc / link</text>
+<text x="570" y="72" class="t" text-anchor="start">2. About</text>
+<rect x="570" y="80" width="250" height="520" class="frame"/>
+<rect x="570" y="80" width="250" height="40" class="box"/>
+<rect x="578" y="88" width="64" height="24" class="btn"/>
+<text x="610" y="104" class="s" text-anchor="middle">ALI.dev</text>
+<rect x="776" y="88" width="36" height="24" class="btn"/>
+<text x="794" y="104" class="t" text-anchor="middle">≡</text>
+<rect x="570" y="570" width="250" height="30" class="box"/>
+<text x="578" y="589" class="s" text-anchor="start">Privacy · (c) 2026</text>
+<text x="582" y="150" class="h" text-anchor="start">About me</text>
+<rect x="582" y="164" width="226" height="90" class="box"/>
+<rect x="590" y="172" width="28" height="28" class="btn"/>
+<text x="604" y="190" class="s" text-anchor="middle">ico</text>
+<text x="626" y="190" class="t" text-anchor="start">Education</text>
+<rect x="590" y="210" width="200" height="6" fill="#ccc"/>
+<rect x="590" y="224" width="180" height="6" fill="#ccc"/>
+<rect x="582" y="264" width="226" height="90" class="box"/>
+<rect x="590" y="272" width="28" height="28" class="btn"/>
+<text x="604" y="290" class="s" text-anchor="middle">ico</text>
+<text x="626" y="290" class="t" text-anchor="start">Interests</text>
+<rect x="590" y="310" width="200" height="6" fill="#ccc"/>
+<rect x="590" y="324" width="180" height="6" fill="#ccc"/>
+<rect x="582" y="364" width="226" height="90" class="box"/>
+<rect x="590" y="372" width="28" height="28" class="btn"/>
+<text x="604" y="390" class="s" text-anchor="middle">ico</text>
+<text x="626" y="390" class="t" text-anchor="start">Olympiads</text>
+<rect x="590" y="410" width="200" height="6" fill="#ccc"/>
+<rect x="590" y="424" width="180" height="6" fill="#ccc"/>
+<rect x="582" y="464" width="226" height="90" class="box"/>
+<rect x="590" y="472" width="28" height="28" class="btn"/>
+<text x="604" y="490" class="s" text-anchor="middle">ico</text>
+<text x="626" y="490" class="t" text-anchor="start">Plans</text>
+<rect x="590" y="510" width="200" height="6" fill="#ccc"/>
+<rect x="590" y="524" width="180" height="6" fill="#ccc"/>
+<text x="840" y="72" class="t" text-anchor="start">3. Projects</text>
+<rect x="840" y="80" width="250" height="520" class="frame"/>
+<rect x="840" y="80" width="250" height="40" class="box"/>
+<rect x="848" y="88" width="64" height="24" class="btn"/>
+<text x="880" y="104" class="s" text-anchor="middle">ALI.dev</text>
+<rect x="1046" y="88" width="36" height="24" class="btn"/>
+<text x="1064" y="104" class="t" text-anchor="middle">≡</text>
+<rect x="840" y="570" width="250" height="30" class="box"/>
+<text x="848" y="589" class="s" text-anchor="start">Privacy · (c) 2026</text>
+<text x="852" y="150" class="h" text-anchor="start">Projects</text>
+<rect x="852" y="164" width="226" height="188" class="box"/>
+<rect x="862" y="174" width="206" height="70" class="box"/>
+<line x1="862" y1="174" x2="1068" y2="244" class="x"/>
+<line x1="1068" y1="174" x2="862" y2="244" class="x"/>
+<text x="965" y="213" class="t" text-anchor="middle">icon</text>
+<text x="862" y="264" class="t" text-anchor="start">Gym Booking System</text>
+<rect x="862" y="276" width="190" height="6" fill="#ccc"/>
+<rect x="862" y="290" width="170" height="6" fill="#ccc"/>
+<rect x="862" y="314" width="90" height="28" class="btn"/>
+<text x="907" y="332" class="s" text-anchor="middle">GitHub</text>
+<rect x="962" y="314" width="90" height="28" class="btn"/>
+<text x="1007" y="332" class="s" text-anchor="middle">Demo</text>
+<rect x="852" y="364" width="226" height="188" class="box"/>
+<rect x="862" y="374" width="206" height="70" class="box"/>
+<line x1="862" y1="374" x2="1068" y2="444" class="x"/>
+<line x1="1068" y1="374" x2="862" y2="444" class="x"/>
+<text x="965" y="413" class="t" text-anchor="middle">icon</text>
+<text x="862" y="464" class="t" text-anchor="start">se-practice</text>
+<rect x="862" y="476" width="190" height="6" fill="#ccc"/>
+<rect x="862" y="490" width="170" height="6" fill="#ccc"/>
+<rect x="862" y="514" width="90" height="28" class="btn"/>
+<text x="907" y="532" class="s" text-anchor="middle">GitHub</text>
+<text x="1110" y="72" class="t" text-anchor="start">4. Contact</text>
+<rect x="1110" y="80" width="250" height="520" class="frame"/>
+<rect x="1110" y="80" width="250" height="40" class="box"/>
+<rect x="1118" y="88" width="64" height="24" class="btn"/>
+<text x="1150" y="104" class="s" text-anchor="middle">ALI.dev</text>
+<rect x="1316" y="88" width="36" height="24" class="btn"/>
+<text x="1334" y="104" class="t" text-anchor="middle">≡</text>
+<rect x="1110" y="570" width="250" height="30" class="box"/>
+<text x="1118" y="589" class="s" text-anchor="start">Privacy · (c) 2026</text>
+<text x="1122" y="150" class="h" text-anchor="start">Contact</text>
+<rect x="1122" y="162" width="108" height="28" class="btn"/>
+<text x="1176" y="180" class="s" text-anchor="middle">LinkedIn</text>
+<rect x="1240" y="162" width="108" height="28" class="btn"/>
+<text x="1294" y="180" class="s" text-anchor="middle">GitHub</text>
+<text x="1122" y="212" class="s" text-anchor="start">Name</text>
+<rect x="1122" y="218" width="226" height="26" class="box"/>
+<text x="1122" y="262" class="s" text-anchor="start">E-mail</text>
+<rect x="1122" y="268" width="226" height="26" class="box"/>
+<text x="1122" y="306" class="s" text-anchor="start">! error message</text>
+<text x="1122" y="324" class="s" text-anchor="start">Message</text>
+<rect x="1122" y="330" width="226" height="80" class="box"/>
+<rect x="1122" y="420" width="226" height="30" class="btn"/>
+<text x="1235" y="439" class="s" text-anchor="middle">Send</text>
+<rect x="1122" y="462" width="226" height="100" class="note"/>
+<text x="1130" y="482" class="s" text-anchor="start">Privacy statement</text>
+<rect x="1130" y="494" width="200" height="6" fill="#ccc"/>
+<rect x="1130" y="508" width="180" height="6" fill="#ccc"/>
+<rect x="1130" y="522" width="190" height="6" fill="#ccc"/>
+<rect x="1130" y="536" width="150" height="6" fill="#ccc"/>
+</svg>

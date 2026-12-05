@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120">
+<title>wireframe-desktop.svg</title>
+<style>
+text{font-family:Consolas,Menlo,monospace;fill:#333}
+.t{font-size:13px}.s{font-size:11px;fill:#666}.h{font-size:16px;font-weight:bold}
+.frame{fill:#fff;stroke:#333;stroke-width:2}
+.box{fill:#f2f2f2;stroke:#888;stroke-width:1.5}
+.btn{fill:#ddd;stroke:#333;stroke-width:1.5}
+.x{stroke:#bbb;stroke-width:1}
+.note{fill:#fff8d6;stroke:#c9a400;stroke-width:1}
+</style>
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="16" y="28" class="h" text-anchor="start">Wireframe - desktop (&gt;= 768 px): Home, About, Projects, Contact. Low fidelity, not to scale.</text>
+<text x="30" y="72" class="h" text-anchor="start">1. Home  (index.html)</text>
+<rect x="30" y="80" width="660" height="470" class="frame"/>
+<rect x="30" y="80" width="660" height="44" class="box"/>
+<rect x="40" y="90" width="80" height="24" class="btn"/>
+<text x="80" y="106" class="t" text-anchor="middle">ALI.dev</text>
+<text x="140" y="107" class="t" text-anchor="start">[Home]</text>
+<text x="218" y="107" class="t" text-anchor="start">About</text>
+<text x="296" y="107" class="t" text-anchor="start">Projects</text>
+<text x="374" y="107" class="t" text-anchor="start">Contact</text>
+<rect x="520" y="90" width="96" height="24" class="btn"/>
+<text x="568" y="106" class="s" text-anchor="middle">KK RU EN</text>
+<rect x="624" y="90" width="56" height="24" class="btn"/>
+<text x="652" y="106" class="s" text-anchor="middle">sun/moon</text>
+<rect x="30" y="516" width="660" height="34" class="box"/>
+<text x="42" y="537" class="s" text-anchor="start">Privacy statement  ·  (c) 2026 Ali Akhmetov  ·  GitHub  ·  LinkedIn</text>
+<text x="54" y="174" class="h" text-anchor="start">Ali Akhmetov</text>
+<text x="54" y="198" class="t" text-anchor="start">2nd-year Information Systems student, KBTU</text>
+<text x="54" y="220" class="t" text-anchor="start">Goal: Java developer -&gt; full-stack</text>
+<rect x="54" y="240" width="260" height="6" fill="#ccc"/>
+<rect x="54" y="254" width="230" height="6" fill="#ccc"/>
+<rect x="54" y="268" width="250" height="6" fill="#ccc"/>
+<rect x="54" y="294" width="110" height="32" class="btn"/>
+<text x="109" y="314" class="t" text-anchor="middle">Projects</text>
+<rect x="176" y="294" width="110" height="32" class="btn"/>
+<text x="231" y="314" class="t" text-anchor="middle">Contact me</text>
+<rect x="370" y="148" width="290" height="220" class="box"/>
+<line x1="370" y1="148" x2="660" y2="368" class="x"/>
+<line x1="660" y1="148" x2="370" y2="368" class="x"/>
+<text x="515" y="262" class="t" text-anchor="middle">pixel pond + rod (canvas)</text>
+<rect x="440" y="380" width="150" height="32" class="btn"/>
+<text x="515" y="400" class="t" text-anchor="middle">Cast the rod</text>
+<rect x="54" y="364" width="280" height="120" class="note"/>
+<text x="194" y="428" class="s" text-anchor="middle">fact card (appears after the cast)</text>
+<text x="710" y="72" class="h" text-anchor="start">2. About  (about.html)</text>
+<rect x="710" y="80" width="660" height="470" class="frame"/>
+<rect x="710" y="80" width="660" height="44" class="box"/>
+<rect x="720" y="90" width="80" height="24" class="btn"/>
+<text x="760" y="106" class="t" text-anchor="middle">ALI.dev</text>
+<text x="820" y="107" class="t" text-anchor="start">Home</text>
+<text x="898" y="107" class="t" text-anchor="start">[About]</text>
+<text x="976" y="107" class="t" text-anchor="start">Projects</text>
+<text x="1054" y="107" class="t" text-anchor="start">Contact</text>
+<rect x="1200" y="90" width="96" height="24" class="btn"/>
+<text x="1248" y="106" class="s" text-anchor="middle">KK RU EN</text>
+<rect x="1304" y="90" width="56" height="24" class="btn"/>
+<text x="1332" y="106" class="s" text-anchor="middle">sun/moon</text>
+<rect x="710" y="516" width="660" height="34" class="box"/>
+<text x="722" y="537" class="s" text-anchor="start">Privacy statement  ·  (c) 2026 Ali Akhmetov  ·  GitHub  ·  LinkedIn</text>
+<text x="734" y="164" class="h" text-anchor="start">About me</text>
+<rect x="734" y="184" width="290" height="140" class="box"/>
+<rect x="744" y="194" width="36" height="36" class="btn"/>
+<text x="762" y="216" class="s" text-anchor="middle">ico</text>
+<text x="790" y="217" class="t" text-anchor="start">Education</text>
+<text x="746" y="254" class="s" text-anchor="start">KBTU, Finbridge Int. School</text>
+<rect x="746" y="270" width="250" height="6" fill="#ccc"/>
+<rect x="746" y="284" width="220" height="6" fill="#ccc"/>
+<rect x="746" y="298" width="240" height="6" fill="#ccc"/>
+<rect x="1044" y="184" width="290" height="140" class="box"/>
+<rect x="1054" y="194" width="36" height="36" class="btn"/>
+<text x="1072" y="216" class="s" text-anchor="middle">ico</text>
+<text x="1100" y="217" class="t" text-anchor="start">Interests</text>
+<text x="1056" y="254" class="s" text-anchor="start">code, web, 3D + AI, sport</text>
+<rect x="1056" y="270" width="250" height="6" fill="#ccc"/>
+<rect x="1056" y="284" width="220" height="6" fill="#ccc"/>
+<rect x="1056" y="298" width="240" height="6" fill="#ccc"/>
+<rect x="734" y="344" width="290" height="140" class="box"/>
+<rect x="744" y="354" width="36" height="36" class="btn"/>
+<text x="762" y="376" class="s" text-anchor="middle">ico</text>
+<text x="790" y="377" class="t" text-anchor="start">Olympiads</text>
+<text x="746" y="414" class="s" text-anchor="start">maths, programming</text>
+<rect x="746" y="430" width="250" height="6" fill="#ccc"/>
+<rect x="746" y="444" width="220" height="6" fill="#ccc"/>
+<rect x="746" y="458" width="240" height="6" fill="#ccc"/>
+<rect x="1044" y="344" width="290" height="140" class="box"/>
+<rect x="1054" y="354" width="36" height="36" class="btn"/>
+<text x="1072" y="376" class="s" text-anchor="middle">ico</text>
+<text x="1100" y="377" class="t" text-anchor="start">Plans</text>
+<text x="1056" y="414" class="s" text-anchor="start">Java developer</text>
+<rect x="1056" y="430" width="250" height="6" fill="#ccc"/>
+<rect x="1056" y="444" width="220" height="6" fill="#ccc"/>
+<rect x="1056" y="458" width="240" height="6" fill="#ccc"/>
+<text x="30" y="602" class="h" text-anchor="start">3. Projects  (projects.html)</text>
+<rect x="30" y="610" width="660" height="470" class="frame"/>
+<rect x="30" y="610" width="660" height="44" class="box"/>
+<rect x="40" y="620" width="80" height="24" class="btn"/>
+<text x="80" y="636" class="t" text-anchor="middle">ALI.dev</text>
+<text x="140" y="637" class="t" text-anchor="start">Home</text>
+<text x="218" y="637" class="t" text-anchor="start">About</text>
+<text x="296" y="637" class="t" text-anchor="start">[Projects]</text>
+<text x="374" y="637" class="t" text-anchor="start">Contact</text>
+<rect x="520" y="620" width="96" height="24" class="btn"/>
+<text x="568" y="636" class="s" text-anchor="middle">KK RU EN</text>
+<rect x="624" y="620" width="56" height="24" class="btn"/>
+<text x="652" y="636" class="s" text-anchor="middle">sun/moon</text>
+<rect x="30" y="1046" width="660" height="34" class="box"/>
+<text x="42" y="1067" class="s" text-anchor="start">Privacy statement  ·  (c) 2026 Ali Akhmetov  ·  GitHub  ·  LinkedIn</text>
+<text x="54" y="694" class="h" text-anchor="start">Projects</text>
+<rect x="54" y="714" width="290" height="300" class="box"/>
+<rect x="66" y="726" width="266" height="120" class="box"/>
+<line x1="66" y1="726" x2="332" y2="846" class="x"/>
+<line x1="332" y1="726" x2="66" y2="846" class="x"/>
+<text x="199" y="790" class="t" text-anchor="middle">pixel icon (no screenshot)</text>
+<text x="66" y="870" class="t" text-anchor="start">Gym Booking System (team)</text>
+<rect x="66" y="886" width="250" height="6" fill="#ccc"/>
+<rect x="66" y="900" width="230" height="6" fill="#ccc"/>
+<rect x="66" y="914" width="200" height="6" fill="#ccc"/>
+<text x="66" y="944" class="s" text-anchor="start">tags: Java · Web · ...</text>
+<rect x="66" y="964" width="100" height="30" class="btn"/>
+<text x="116" y="983" class="s" text-anchor="middle">GitHub</text>
+<rect x="176" y="964" width="100" height="30" class="btn"/>
+<text x="226" y="983" class="s" text-anchor="middle">Live demo</text>
+<rect x="364" y="714" width="290" height="300" class="box"/>
+<rect x="376" y="726" width="266" height="120" class="box"/>
+<line x1="376" y1="726" x2="642" y2="846" class="x"/>
+<line x1="642" y1="726" x2="376" y2="846" class="x"/>
+<text x="509" y="790" class="t" text-anchor="middle">pixel icon (no screenshot)</text>
+<text x="376" y="870" class="t" text-anchor="start">Learning portfolio: se-practice</text>
+<rect x="376" y="886" width="250" height="6" fill="#ccc"/>
+<rect x="376" y="900" width="230" height="6" fill="#ccc"/>
+<rect x="376" y="914" width="200" height="6" fill="#ccc"/>
+<text x="376" y="944" class="s" text-anchor="start">tags: Java · Web · ...</text>
+<rect x="376" y="964" width="100" height="30" class="btn"/>
+<text x="426" y="983" class="s" text-anchor="middle">GitHub</text>
+<text x="710" y="602" class="h" text-anchor="start">4. Contact  (contact.html)</text>
+<rect x="710" y="610" width="660" height="470" class="frame"/>
+<rect x="710" y="610" width="660" height="44" class="box"/>
+<rect x="720" y="620" width="80" height="24" class="btn"/>
+<text x="760" y="636" class="t" text-anchor="middle">ALI.dev</text>
+<text x="820" y="637" class="t" text-anchor="start">Home</text>
+<text x="898" y="637" class="t" text-anchor="start">About</text>
+<text x="976" y="637" class="t" text-anchor="start">Projects</text>
+<text x="1054" y="637" class="t" text-anchor="start">[Contact]</text>
+<rect x="1200" y="620" width="96" height="24" class="btn"/>
+<text x="1248" y="636" class="s" text-anchor="middle">KK RU EN</text>
+<rect x="1304" y="620" width="56" height="24" class="btn"/>
+<text x="1332" y="636" class="s" text-anchor="middle">sun/moon</text>
+<rect x="710" y="1046" width="660" height="34" class="box"/>
+<text x="722" y="1067" class="s" text-anchor="start">Privacy statement  ·  (c) 2026 Ali Akhmetov  ·  GitHub  ·  LinkedIn</text>
+<text x="734" y="694" class="h" text-anchor="start">Contact</text>
+<rect x="734" y="714" width="200" height="32" class="btn"/>
+<text x="834" y="734" class="t" text-anchor="middle">LinkedIn</text>
+<rect x="734" y="756" width="200" height="32" class="btn"/>
+<text x="834" y="776" class="t" text-anchor="middle">GitHub</text>
+<rect x="734" y="804" width="200" height="200" class="note"/>
+<text x="744" y="826" class="t" text-anchor="start">Privacy statement</text>
+<rect x="744" y="840" width="170" height="6" fill="#ccc"/>
+<rect x="744" y="854" width="150" height="6" fill="#ccc"/>
+<rect x="744" y="868" width="170" height="6" fill="#ccc"/>
+<rect x="744" y="882" width="140" height="6" fill="#ccc"/>
+<rect x="744" y="896" width="160" height="6" fill="#ccc"/>
+<rect x="744" y="910" width="120" height="6" fill="#ccc"/>
+<text x="970" y="724" class="s" text-anchor="start">Name</text>
+<rect x="970" y="730" width="360" height="28" class="box"/>
+<text x="970" y="778" class="s" text-anchor="start">E-mail</text>
+<rect x="970" y="784" width="360" height="28" class="box"/>
+<text x="970" y="826" class="s" text-anchor="start">! error in the current language</text>
+<text x="970" y="850" class="s" text-anchor="start">Message</text>
+<rect x="970" y="856" width="360" height="100" class="box"/>
+<rect x="970" y="968" width="120" height="32" class="btn"/>
+<text x="1030" y="988" class="t" text-anchor="middle">Send</text>
+</svg>
