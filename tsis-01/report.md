@@ -97,16 +97,17 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Four pages and the navigation menu | FR-01, NFR-02 | must | 1 | planned |
-| Translation file and language switch (kk / ru / en) | FR-02, US-02, NFR-07 | must | 1 | planned |
-| Responsive layout and burger menu | NFR-01, US-03 | must | 1 | planned |
-| Home, About and Projects content | FR-04, FR-06, FR-07, US-01, US-04 | must | 1 | planned |
-| Light / dark theme switch | FR-03, US-06 | should | 1 | planned |
-| Contact form with PHP validation and storage | FR-08, US-05, NFR-05 | must | 2 | planned |
-| Privacy statement | FR-09, NFR-04 | must | 2 | planned |
-| 404 page | FR-10 | should | 2 | planned |
-| "Cast the rod" animation | FR-05, US-07 | could | 2 | planned |
-| Accessibility and performance fixes from Lighthouse and the review | NFR-03, NFR-06 | must | 2 | planned |
+| Four pages and the navigation menu | FR-01, NFR-02 | must | 1 | done |
+| Translation file and language switch (kk / ru / en) | FR-02, US-02, NFR-07 | must | 1 | done |
+| Responsive layout and burger menu | NFR-01, US-03 | must | 1 | done |
+| Home, About and Projects content | FR-04, FR-06, FR-07, US-01, US-04 | must | 1 | done |
+| Light / dark theme switch | FR-03, US-06 | should | 1 | done |
+| Contact form with PHP validation and storage | FR-08, US-05, NFR-05 | must | 2 | done |
+| Privacy statement | FR-09, NFR-04 | must | 2 | done |
+| 404 page | FR-10 | should | 2 | done |
+| "Cast the rod" animation | FR-05, US-07 | could | 2 | done |
+| Accessibility and performance fixes from Lighthouse and the review | NFR-03, NFR-06 | must | 2 | in progress |
+| Redesign "Riverside Valley" (added in iteration 2 at my request): a living pixel valley behind every page (flowing river, twinkling stars at night, a sunset or sunrise on the theme switch), a full catch-the-paper sequence on Home, a pause key for animations | FR-05, US-07, NFR-03, NFR-06 | could | 2 | done |
 
 ### 2.5 Checkpoints
 
@@ -387,22 +388,28 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Main menu (`nav.home`, `nav.about`, `nav.projects`, `nav.contact`) | navigation | Басты бет · Мен туралы · Жобалар · Байланыс | Главная · Обо мне · Проекты · Контакты | Home · About · Projects · Contact |
+| Skip link (`skip`) | navigation | Негізгі мазмұнға өту | Перейти к основному содержанию | Skip to main content |
+| Burger button name (`menu.toggle`) | button | Мәзір | Меню | Menu |
+| Theme button name (`theme.toDark`) | button | Қараңғы тақырыпқа ауысу | Включить тёмную тему | Switch to dark theme |
+| Fishing button (`fish.cast`) | button | Қармақ салу | Забросить удочку | Cast the rod |
+| Form button (`form.send`) | button | Жіберу | Отправить | Send |
+| Empty e-mail (`form.err.email.required`) | validation | Электрондық пошта мекенжайын енгізіңіз. | Введите, пожалуйста, адрес электронной почты. | Please enter your e-mail address. |
+| Wrong e-mail (`form.err.email.invalid`) | validation | Электрондық пошта мекенжайы қате көрінеді. Тексеріп шығыңыз. | Адрес электронной почты указан неверно. Проверьте его. | This e-mail address does not look valid. Please check it. |
+| Home page title (`home.metaTitle`) | metadata | Али Ахметов — ҚБТУ студенті, «Ақпараттық жүйелер» | Али Ахметов — студент КБТУ, «Информационные системы» | Ali Akhmetov — Information Systems student at KBTU |
+| Home meta description (`home.metaDescription`) | metadata | Али Ахметовтың жеке сайты. Ол — Алматыдағы ҚБТУ-дың «Ақпараттық жүйелер» мамандығының 2-курс студенті, Java-әзірлеуші болуды мақсат етеді. | Личный сайт Али Ахметова — студента 2 курса КБТУ (Алматы) по направлению «Информационные системы», который хочет стать Java-разработчиком. | Personal website of Ali Akhmetov, a 2nd-year Information Systems student at KBTU in Almaty who wants to become a Java developer. |
+| Study line on Home (`home.study`) | content | ҚБТУ-дың «Ақпараттық жүйелер» мамандығының 2-курс студенті, Алматы | Студент 2 курса КБТУ по направлению «Информационные системы», Алматы | 2nd-year Information Systems student at KBTU, Almaty |
+| Goal on Home (`home.goal`) | content | Java-әзірлеуші болу | Стать Java-разработчиком | Become a Java developer |
+| Server error after sending (`form.errorServer`) | content | Кешіріңіз, сервер қатесінен хабарлама жіберілмеді. Мәтін формада қалды — кейінірек қайталап көріңіз. | Извините, сообщение не отправлено из-за ошибки сервера. Текст остался в форме — попробуйте позже. | Sorry, the message was not sent because of a server error. Your text is still in the form: please try again later. |
+| 404 heading (`notFound.title`) | content | Бет табылмады | Страница не найдена | Page not found |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
 | How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
+| How the switch keeps the visitor on the same page | The KK / RU / EN buttons sit in the header of every page, on phones too. A press makes `i18n.js` fill the texts of the current page from `translations.js` in place. It also sets `<html lang>`, the `<title>` and the meta description, saves the choice in `localStorage` and replaces the address with `?lang=xx` (`history.replaceState`, no reload), so the visitor stays on the same page. Every internal link then carries `?lang=xx`. Checked by the "AC-02 same page in Kazakh" test: `projects.html` stays `projects.html?lang=kk` |
+| `lang` attribute per language | `<html lang="kk">`, `<html lang="ru">` or `<html lang="en">`, set by `i18n.js` on every page together with the texts. The files ship with `lang="en"`, the default for visitors without JavaScript. `<meta charset="utf-8">` is the first element of `<head>` on all five pages |
 | UTF-8 and Kazakh letters checked on the deployed site | |
 
 ---
@@ -484,10 +491,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The initial prompt (§5.1) repeats FR-01–FR-10, NFR-01–NFR-07 and AC-01–AC-07 word for word from §2, with their IDs, and a CONTENT section with the only facts the site may state. For iteration 2 (the redesign) the agents got the same criteria through `site/AGENTS.md`, plus a written design spec with numbered rules (timings, sizes, colours, motion) and the checks to run before reporting |
+| Repository map | The initial prompt lists every file to create in `site/` and the job of each. Later prompts point to `site/AGENTS.md`: its file-layout table maps each file to its job, the load order and the events between the scripts. In the redesign each builder agent got the list of files it owned and was told not to touch any other |
+| Constraints | Written out in every prompt: plain HTML, CSS and JavaScript with no build step and no external requests; the Content-Security-Policy from `.htaccess` (no inline styles or scripts); the InfinityFree limits (PHP 8, no `mail()`, no Node); no student ID, phone, address, grades or documents; no invented facts; WCAG AA in both themes; reduced motion and a pause key; each page under 1 MB; "do not run git" |
+| Relevant files | The prompts name what to read: `report.md` §2–§4 for the requirements and design, `design/` for the sitemap and wireframes, `site/assets/js/translations.js` for every text, `site/AGENTS.md` as the instruction file, and the regression script that checks AC-01–AC-07 in headless Chrome, which every agent had to run before reporting |
 
 ### 8.2 The agentic review
 

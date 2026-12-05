@@ -143,7 +143,7 @@ if ($errors) {
 }
 
 // One JSON object per line. The message is kept as plain text; JSON_HEX_TAG / JSON_HEX_AMP also
-// write < > & as < > &, so the file can never be read as HTML by accident.
+// write < > & as \u003C \u003E \u0026, so the file can never be read as HTML by accident.
 $line = json_encode([
     'time' => gmdate('Y-m-d\TH:i:s\Z'),
     'lang' => $lang,

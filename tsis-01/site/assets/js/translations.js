@@ -3,6 +3,7 @@
  * One object, the same keys in each language. i18n.js reads it; the HTML uses data-i18n="key".
  * To add a text: add the key to all three blocks (kk, ru, en), then use it in the HTML.
  * The English text must also stay in the HTML as the default (readable without JavaScript).
+ * Every new or changed Kazakh and Russian text is checked by Ali (native speaker) before it goes live.
  */
 window.TRANSLATIONS = {
   kk: {
@@ -18,6 +19,7 @@ window.TRANSLATIONS = {
     "lang.label": "Тіл",
     "theme.toDark": "Қараңғы тақырыпқа ауысу",
     "theme.toLight": "Жарық тақырыпқа ауысу",
+    "motion.pause": "Анимацияны тоқтату",
     "a11y.newTab": " (жаңа қойындыда ашылады)",
     "footer.privacy": "Құпиялылық туралы мәлімдеме",
     "footer.copy": "© 2026 Али Ахметов",
@@ -37,10 +39,12 @@ window.TRANSLATIONS = {
     // Home: the fishing rod (fishing.js)
     "fish.title": "Факт аулау",
     "fish.hint": "Әр лақтырған сайын судан мен туралы жаңа факт шығады.",
-    "fish.canvasLabel": "Шөпті жағадағы қармағы бар пиксельді тоған",
+    "fish.canvasLabel": "Ағаш айлақтағы қармағы бар пиксельді өзен",
     "fish.cast": "Қармақ салу",
     "fish.casting": "Қармақ суда. Ілінуін күтеміз…",
     "fish.cardLabel": "Мен туралы факт",
+    "fish.slotEmpty": "Олжаңыз осында пайда болады",
+    "fish.allCaught": "Барлық фактілер ауланды!",
     "fish.fact1": "Мен Алматыдағы ҚБТУ-да «Ақпараттық жүйелер» мамандығы бойынша 2-курста оқимын.",
     "fish.fact2": "Университетке дейін Шымкенттегі Finbridge International School-да оқыдым.",
     "fish.fact3": "Мақсатым — Java-әзірлеуші болу, ал кейін full-stack әзірлеуші болуым да мүмкін.",
@@ -54,7 +58,7 @@ window.TRANSLATIONS = {
     "about.metaTitle": "Мен туралы — Али Ахметов",
     "about.metaDescription": "Али Ахметовтың ҚБТУ мен Finbridge International School-дағы білімі, қызығушылықтары, мектеп олимпиадалары және жоспарлары.",
     "about.title": "Мен туралы",
-    "about.intro": "Төрт инвентарь ұяшығы: қайда оқимын, неге қызығамын, неге қатыстым және қайда бет алдым.",
+    "about.intro": "Төрт бөлім: қайда оқимын, неге қызығамын, неге қатыстым және қайда бет алдым.",
     "about.edu.title": "Білім",
     "about.edu.kbtu": "ҚБТУ (Қазақстан-Британ техникалық университеті), Алматы",
     "about.edu.kbtuDetail": "Ақпараттық жүйелер, 2-курс",
@@ -139,7 +143,7 @@ window.TRANSLATIONS = {
     "privacy.shareLabel": "Басқаларға беру",
     "privacy.share": "Деректеріңіз ешкімге берілмейді және маркетингке пайдаланылмайды.",
     "privacy.storageLabel": "Cookie және трекерлер",
-    "privacy.storage": "Сайт cookie, аналитика және трекерлер қолданбайды. Ол тек таңдаған тіл мен тақырыпты өз құрылғыңыздағы localStorage-та сақтайды.",
+    "privacy.storage": "Сайттың өз коды cookie орнатпайды, аналитика мен трекерлер қолданбайды. Тегін хостинг (InfinityFree) сайтқа бот емес, браузер кіріп тұрғанын тексеретін бір техникалық cookie (__test) орнатуы мүмкін. Сайт тек таңдаған тіл, тақырып пен анимация баптауын өз құрылғыңыздағы localStorage-та сақтайды.",
     "privacy.deleteLabel": "Хабарламаны өшіру",
     "privacy.delete": "Хабарламаңызды өшіруді осы форма арқылы немесе LinkedIn-де сұрай аласыз.",
 
@@ -163,6 +167,7 @@ window.TRANSLATIONS = {
     "lang.label": "Язык",
     "theme.toDark": "Включить тёмную тему",
     "theme.toLight": "Включить светлую тему",
+    "motion.pause": "Остановить анимацию",
     "a11y.newTab": " (откроется в новой вкладке)",
     "footer.privacy": "Политика конфиденциальности",
     "footer.copy": "© 2026 Али Ахметов",
@@ -182,10 +187,12 @@ window.TRANSLATIONS = {
     // Home: the fishing rod (fishing.js)
     "fish.title": "Ловим факты",
     "fish.hint": "Каждый заброс достаёт из воды новый факт обо мне.",
-    "fish.canvasLabel": "Пиксельный пруд с удочкой на травянистом берегу",
+    "fish.canvasLabel": "Пиксельная речка с удочкой на деревянных мостках",
     "fish.cast": "Забросить удочку",
     "fish.casting": "Удочка заброшена. Ждём поклёвку…",
     "fish.cardLabel": "Факт обо мне",
+    "fish.slotEmpty": "Здесь появится ваш улов",
+    "fish.allCaught": "Все факты пойманы!",
     "fish.fact1": "Я учусь на 2 курсе КБТУ в Алматы по направлению «Информационные системы».",
     "fish.fact2": "До университета я учился в Finbridge International School в Шымкенте.",
     "fish.fact3": "Моя цель — стать Java-разработчиком, а позже, возможно, и full-stack-разработчиком.",
@@ -199,7 +206,7 @@ window.TRANSLATIONS = {
     "about.metaTitle": "Обо мне — Али Ахметов",
     "about.metaDescription": "Образование Али Ахметова в КБТУ и Finbridge International School, его интересы, школьные олимпиады и планы.",
     "about.title": "Обо мне",
-    "about.intro": "Четыре ячейки инвентаря: где я учусь, что мне интересно, в чём я участвовал и куда я иду.",
+    "about.intro": "Четыре раздела: где я учусь, что мне интересно, в чём я участвовал и куда я иду.",
     "about.edu.title": "Образование",
     "about.edu.kbtu": "КБТУ (Казахстанско-Британский технический университет), Алматы",
     "about.edu.kbtuDetail": "Информационные системы, 2 курс",
@@ -284,7 +291,7 @@ window.TRANSLATIONS = {
     "privacy.shareLabel": "Передача третьим лицам",
     "privacy.share": "Ваши данные никому не передаются и не используются для маркетинга.",
     "privacy.storageLabel": "Cookie и трекеры",
-    "privacy.storage": "Сайт не использует cookie, аналитику и трекеры. Он хранит только выбранные язык и тему в localStorage на вашем устройстве.",
+    "privacy.storage": "Сам сайт не ставит cookie и не использует аналитику и трекеры. Бесплатный хостинг (InfinityFree) может поставить один технический cookie __test, который служит для проверки, что сайт открывает браузер, а не бот. Сайт хранит только выбранные язык, тему и настройку анимации в localStorage на вашем устройстве.",
     "privacy.deleteLabel": "Удаление сообщения",
     "privacy.delete": "Вы можете попросить удалить ваше сообщение через эту же форму или в LinkedIn.",
 
@@ -308,6 +315,7 @@ window.TRANSLATIONS = {
     "lang.label": "Language",
     "theme.toDark": "Switch to dark theme",
     "theme.toLight": "Switch to light theme",
+    "motion.pause": "Pause animations",
     "a11y.newTab": " (opens in a new tab)",
     "footer.privacy": "Privacy statement",
     "footer.copy": "© 2026 Ali Akhmetov",
@@ -327,10 +335,12 @@ window.TRANSLATIONS = {
     // Home: the fishing rod (fishing.js)
     "fish.title": "Fishing for facts",
     "fish.hint": "Each cast pulls a new fact about me out of the water.",
-    "fish.canvasLabel": "Pixel-art pond with a fishing rod on the grassy shore",
+    "fish.canvasLabel": "Pixel-art river with a fishing rod on a wooden jetty",
     "fish.cast": "Cast the rod",
     "fish.casting": "The rod is cast. Waiting for a bite…",
     "fish.cardLabel": "Fact about me",
+    "fish.slotEmpty": "Your catch will appear here",
+    "fish.allCaught": "All facts caught!",
     "fish.fact1": "I am a 2nd-year Information Systems student at KBTU in Almaty.",
     "fish.fact2": "Before university, I studied at Finbridge International School in Shymkent.",
     "fish.fact3": "My goal is to become a Java developer, and maybe a full-stack developer later.",
@@ -344,7 +354,7 @@ window.TRANSLATIONS = {
     "about.metaTitle": "About me — Ali Akhmetov",
     "about.metaDescription": "Ali Akhmetov's education at KBTU and Finbridge International School, his interests, school olympiads and plans.",
     "about.title": "About me",
-    "about.intro": "Four inventory slots: where I study, what I like, what I took part in and where I am heading.",
+    "about.intro": "Four sections: where I study, what I like, what I took part in and where I am heading.",
     "about.edu.title": "Education",
     "about.edu.kbtu": "KBTU (Kazakh-British Technical University), Almaty",
     "about.edu.kbtuDetail": "Information Systems, 2nd year",
@@ -429,7 +439,7 @@ window.TRANSLATIONS = {
     "privacy.shareLabel": "Sharing",
     "privacy.share": "Your data is not shared with anyone and is not used for marketing.",
     "privacy.storageLabel": "Cookies and trackers",
-    "privacy.storage": "The site uses no cookies, analytics or trackers. It keeps only your language and theme in localStorage on your own device.",
+    "privacy.storage": "The site's own code sets no cookies and uses no analytics or trackers. The free hosting (InfinityFree) may set one technical cookie, __test, that it uses to check that a browser, not a bot, is visiting. The site keeps only your language, theme and animation choice in localStorage on your own device.",
     "privacy.deleteLabel": "Deleting your message",
     "privacy.delete": "You can ask me to delete your message through this same form or on LinkedIn.",
 

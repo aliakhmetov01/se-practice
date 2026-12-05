@@ -4,6 +4,7 @@
  * message 10-2000 characters; all trimmed. Errors appear under each field in the current
  * language (aria-invalid, aria-describedby) and focus moves to the first invalid field.
  * Without JavaScript the browser's own checks apply and contact.php redirects back.
+ * After a successful send it fires "scene:boat" on document (scene.js sails a paper boat).
  */
 (function () {
   'use strict';
@@ -147,6 +148,7 @@
         });
         tried = false;
         setStatus('form.success', 'ok');
+        document.dispatchEvent(new CustomEvent('scene:boat'));
         return;
       }
       if (result.status === 400 && data && data.errors) {

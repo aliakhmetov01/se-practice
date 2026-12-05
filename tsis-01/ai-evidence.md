@@ -16,7 +16,7 @@ Copy the block below for every further exchange: `## Exchange 7`, `## Exchange 8
 | Phase (planning / implementation / testing / debugging / refactoring / review) | planning |
 | Tool and model | Claude Code, claude-opus-5-5 |
 | Date | 2026-12-04 |
-| Context given (files, requirements, constraints) | `tsis-01/README.md` (the whole brief: boundaries, tasks, grading), my earlier answers in the same chat (name, study, interests, olympiads, projects, plans, contacts, no photo, pixel style with animations, light and dark themes, a fishing-rod animation idea), the InfinityFree subdomain, the defence date |
+| Context given (files, requirements, constraints) | my answer for questions for website about name, study, interests, olympiads, projects, plans, contacts, no photo, pixel style with animations, light and dark themes, a fishing-rod animation idea, the InfinityFree subdomain, the defence date  |
 
 ### Prompt
 
@@ -114,8 +114,7 @@ Copy the block below for every further exchange: `## Exchange 7`, `## Exchange 8
 I checked the draft against my own answers and against the README. The facts about me were all
 correct: the assistant wrote "participated" in the olympiads and did not invent places or awards. It
 asked about my 3D scenes instead of publishing them. They were made for a company, so I decided not to
-show them; that became an `omitted` row in §3.2 and an exclusion in §2.1. Everything else I accepted
-as it was ("а так все ок"). I am keeping two points in mind for later. NFR-03 and NFR-06 use Lighthouse
+show them; that became an `omitted` row in §3.2 and an exclusion in §2.1. I am keeping two points in mind for later. NFR-03 and NFR-06 use Lighthouse
 scores, which I can only measure once the site exists (CP4). The pixel-font risk has to be checked on
 the real Kazakh letters at CP2. The requirements were translated into English for §2 and §3 without
 changing their meaning.
@@ -127,7 +126,7 @@ changing their meaning.
 | | |
 | --- | --- |
 | Phase (planning / implementation / testing / debugging / refactoring / review) | implementation |
-| Tool and model | Claude Code, claude-opus-5-5 (a fresh agent started from my session; it received only this prompt) |
+| Tool and model | Claude Code, claude-opus-5-5 |
 | Date | 2026-12-04 |
 | Context given (files, requirements, constraints) | Inside the prompt: FR-01–FR-10, NFR-01–NFR-07 and AC-01–AC-07 from report §2, the sitemap, layout, file structure, language-switching mechanism and design decisions from §4, the hosting constraints (InfinityFree: Apache, PHP 8, no mail()), the privacy rules, and the only facts about me it may use. Files: the font and its licence already in `site/assets/fonts/` |
 

@@ -1,0 +1,497 @@
+/*
+ * pond.css: the "Fishing for facts" panel on Home (FR-05, AC-07), after style.css (its tokens).
+ * The wooden frame round the pixel river (fishing.js draws it), the controls with the catch line,
+ * the slot with the ruled-paper fact card, and the effects fishing.js adds: the flying paper
+ * (.catch-ghost) and the landing sparks (.catch-sparks). Inside the pond: frame 0, slot 1, sparks 2,
+ * ghost 3. Every animation sits inside no-preference; the unfold and the drying also play while
+ * paused, the glow, sparks, peg pop and wave also need html:not(.motion-paused).
+ */
+
+.pond {
+  --card-drop: 4px 4px 0 var(--c-shadow);
+  --spark-1: #f08a24;
+  --spark-2: #ffd24d;
+  --spark-3: #e53935;
+  --spark-4: #3f9a4f;
+  --spark-5: #2f78bd;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+[data-theme="dark"] .pond {
+  --spark-1: #ffe08a;
+  --spark-2: #fff6d5;
+  --spark-3: #ff9ec4;
+  --spark-4: #fff27a;
+  --spark-5: #9fc4ff;
+}
+
+.pond__title {
+  margin: 0 0 4px;
+}
+
+.pond__hint {
+  margin: 0 0 12px;
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+}
+
+/* The wooden frame: flat bands of the jetty wood. */
+.pond__frame {
+  position: relative;
+  z-index: 0;
+  padding: 4px;
+  background: var(--c-wood);
+  border: 4px solid var(--c-border);
+  box-shadow: inset 2px 2px 0 var(--c-wood-light), inset -2px -2px 0 var(--c-wood-dark);
+}
+
+/* Without JavaScript the river is a hard-stop sky over water, never a blank box. */
+.pond__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  image-rendering: pixelated;
+  background: linear-gradient(var(--c-sky-window) 0 62%, var(--c-wet) 62% 100%);
+}
+
+.pond__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* ---------- The catch line: eight papers pegged to two ropes, one per fact caught */
+
+.catch-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 12px);
+  gap: 9px 6px;
+  margin-left: auto;
+  padding: 7px 2px 0;
+  pointer-events: none;
+}
+
+.catch-line::before,
+.catch-line::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--c-rope);
+}
+
+.catch-line::after {
+  top: 27px;
+}
+
+.catch-line__paper {
+  position: relative;
+  width: 12px;
+  height: 15px;
+  background: var(--c-paper);
+  border: 2px solid var(--c-paper-ink);
+  opacity: 0.32;
+  transform-origin: 50% 0;
+}
+
+/* the peg */
+.catch-line__paper::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 2px;
+  width: 4px;
+  height: 8px;
+  background: var(--c-wood-light);
+  box-shadow: inset -2px 0 0 var(--c-wood-dark);
+}
+
+.catch-line__paper.is-caught {
+  opacity: 1;
+  background:
+    linear-gradient(var(--c-paper-label) 0 0) 1px 1px / 5px 2px no-repeat,
+    linear-gradient(var(--c-paper-ink) 0 0) 1px 5px / 6px 1px no-repeat,
+    linear-gradient(var(--c-paper-ink) 0 0) 1px 7px / 4px 1px no-repeat,
+    linear-gradient(var(--c-paper-ink) 0 0) 1px 9px / 6px 1px no-repeat,
+    var(--c-paper);
+}
+
+.catch-line__paper.is-current {
+  box-shadow: 0 0 0 2px rgb(var(--c-glow)), 0 0 0 4px var(--c-paper-ink);
+}
+
+/* ---------- The catch slot: always as tall as the longest fact (fishing.js measures --catch-h) */
+
+.catch-slot {
+  --paper-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H0zM0 1h1v11H0zM1 11h9v1H1zM9 4h1v7H9zM7 1h1v1H7zM8 2h1v1H8zM9 3h1v1H9zM6 1h1v3H6zM7 3h2v1H7zM2 3h3v1H2zM2 6h5v1H2zM2 8h4v1H2z'/%3E%3C/svg%3E");
+  position: relative;
+  z-index: 1;
+  min-height: calc(var(--catch-h, 7rem) + 18px);
+  margin-top: 8px;
+  padding: 6px;
+  background: var(--c-surface-2);
+  border: 3px solid var(--c-border);
+  box-shadow: inset 3px 3px 0 var(--c-surface-shade);
+}
+
+.catch-slot__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: var(--catch-h, 7rem);
+  margin: 0;
+  padding: 8px 12px;
+  border: 3px dashed var(--c-muted);
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* a small pixel paper, painted with the muted text colour */
+.catch-slot__empty::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: var(--paper-icon) center / 100% 100% no-repeat;
+  mask: var(--paper-icon) center / 100% 100% no-repeat;
+}
+
+#fact-card:not([hidden]) + .catch-slot__empty {
+  display: none;
+}
+
+/* ---------- The fact card: the paper itself (light in both themes), ruled, with a hook hole */
+
+.fact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--catch-h, 7rem);
+  margin: 0;
+  padding: 8px 12px 10px;
+  color: var(--c-paper-ink);
+  background:
+    linear-gradient(var(--c-surface-2) 0 0) right 13px top 10px / 2px 4px no-repeat,
+    linear-gradient(var(--c-surface-2) 0 0) right 12px top 11px / 4px 2px no-repeat,
+    linear-gradient(var(--c-paper-ink) 0 0) right 12px top 8px / 4px 8px no-repeat,
+    linear-gradient(var(--c-paper-ink) 0 0) right 10px top 10px / 8px 4px no-repeat,
+    var(--c-paper);
+  border: 3px solid var(--c-paper-ink);
+  box-shadow: var(--card-drop);
+}
+
+.fact-card[hidden] {
+  display: none;
+}
+
+/* faint creases where the paper was folded in three, nicked into both edges */
+.fact-card::after {
+  --fold: linear-gradient(rgb(20 33 61 / 0.18) 0 1px, rgb(255 255 255 / 0.75) 1px 2px);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    var(--fold) left 0 top 33% / 9px 2px no-repeat,
+    var(--fold) right 0 top 33% / 9px 2px no-repeat,
+    var(--fold) left 0 top 67% / 9px 2px no-repeat,
+    var(--fold) right 0 top 67% / 9px 2px no-repeat;
+  pointer-events: none;
+}
+
+.fact-card__label {
+  margin: 0 0 6px;
+  padding-right: 24px;
+  color: var(--c-paper-label);
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+#fact-count {
+  white-space: nowrap;
+}
+
+.fact-card__text {
+  flex: 1 0 auto;
+  margin: 0;
+  color: var(--c-paper-ink);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  background: repeating-linear-gradient(transparent 0 calc(1.6em - 2px), var(--c-paper-rule) calc(1.6em - 2px) 1.6em);
+}
+
+.fact-card.is-unfolding {
+  border-color: var(--c-wet);
+}
+
+/* The hidden copies fishing.js measures the slot with (all facts of the language, same width). */
+.catch-measure {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  right: 6px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.catch-measure .fact-card {
+  min-height: 0;
+}
+
+/* ---------- Effects added by fishing.js (aria-hidden) */
+
+/* The paper flying from the river into the slot (WAAPI moves and grows it). */
+.catch-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  background:
+    linear-gradient(var(--c-paper-label) 0 0) 18% 16% / 34% 3px no-repeat,
+    linear-gradient(var(--c-paper-ink) 0 0) 50% 40% / 70% 2px no-repeat,
+    linear-gradient(var(--c-paper-ink) 0 0) 50% 58% / 70% 2px no-repeat,
+    linear-gradient(var(--c-paper-ink) 0 0) 50% 76% / 70% 2px no-repeat,
+    var(--c-paper);
+  border: 2px solid var(--c-paper-ink);
+  box-shadow: var(--card-drop);
+}
+
+.catch-sparks {
+  position: absolute;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.catch-sparks i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--spark-1);
+  opacity: 0;
+}
+
+.catch-sparks i:nth-child(5n + 2) {
+  background: var(--spark-2);
+}
+
+.catch-sparks i:nth-child(5n + 3) {
+  width: 4px;
+  height: 4px;
+  background: var(--spark-3);
+}
+
+.catch-sparks i:nth-child(5n + 4) {
+  background: var(--spark-4);
+}
+
+.catch-sparks i:nth-child(5n) {
+  width: 3px;
+  height: 3px;
+  background: var(--spark-5);
+  box-shadow: 3px 0 var(--spark-5), -3px 0 var(--spark-5), 0 3px var(--spark-5), 0 -3px var(--spark-5);
+}
+
+/* ---------- Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Landing: the paper springs open from its squash in 3 steps (shadows and rings stay inside the
+     clip), then its wet blue edge dries to ink while a few drips fall. Both also run when paused. */
+  .fact-card.is-unfolding {
+    animation: card-unfold 300ms step-end both;
+  }
+
+  .fact-card.is-drying {
+    animation: card-dry 900ms steps(3) both;
+  }
+
+  .fact-card.is-drying::before {
+    content: "";
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 18%;
+    width: 3px;
+    height: 4px;
+    background: var(--c-wet);
+    box-shadow: 92px 3px 0 var(--c-wet), 184px -1px 0 var(--c-wet);
+    pointer-events: none;
+    animation: card-drip 600ms steps(4) both;
+  }
+
+  /* The glow rings run across both steps (same name and timing, so the class swap keeps them). */
+  html:not(.motion-paused) .fact-card.is-unfolding {
+    animation: card-unfold 300ms step-end both, card-glow 500ms steps(5) both;
+  }
+
+  html:not(.motion-paused) .fact-card.is-drying {
+    animation: card-dry 900ms steps(3) both, card-glow 500ms steps(5) both;
+  }
+
+  html:not(.motion-paused) .catch-sparks i {
+    animation: catch-spark var(--sd, 600ms) linear both, catch-spark-fade var(--sd, 600ms) step-end both;
+  }
+
+  html:not(.motion-paused) .catch-line__paper.is-popping {
+    animation: peg-pop 300ms steps(3) both;
+  }
+
+  /* The 8th catch: the papers light up one after another, 60 ms apart (no fill mode, so each one
+     waits unlit for its turn); the newest paper plays its peg pop first, then joins the wave. */
+  html:not(.motion-paused) .catch-line.is-wave .catch-line__paper {
+    animation: line-wave 480ms step-end calc(var(--i) * 60ms);
+  }
+
+  html:not(.motion-paused) .catch-line.is-wave .catch-line__paper.is-popping {
+    animation: peg-pop 300ms steps(3), line-wave 480ms step-end calc(var(--i) * 60ms);
+  }
+}
+
+@keyframes card-unfold {
+  0% {
+    clip-path: inset(-16px -16px 20% -16px);
+  }
+
+  33.333% {
+    clip-path: inset(-16px -16px 8% -16px);
+  }
+
+  66.667%,
+  100% {
+    clip-path: inset(-16px);
+  }
+}
+
+@keyframes card-dry {
+  from {
+    border-color: var(--c-wet);
+  }
+
+  to {
+    border-color: var(--c-paper-ink);
+  }
+}
+
+@keyframes card-drip {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(12px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes card-glow {
+  from {
+    box-shadow: 0 0 0 4px rgb(var(--c-glow) / 0.7), 0 0 0 8px rgb(var(--c-glow) / 0.4), 0 0 0 12px rgb(var(--c-glow) / 0.18), var(--card-drop);
+  }
+
+  to {
+    box-shadow: 0 0 0 4px rgb(var(--c-glow) / 0), 0 0 0 8px rgb(var(--c-glow) / 0), 0 0 0 12px rgb(var(--c-glow) / 0), var(--card-drop);
+  }
+}
+
+/* A spark flies out (--sx, --sy) from --ox and falls back: a parabola in five straight pieces. */
+@keyframes catch-spark {
+  0% {
+    transform: translate(var(--ox), 0);
+  }
+
+  20% {
+    transform: translate(calc(var(--ox) + var(--sx) * 0.2), calc(var(--sy) * 0.2 + 5px));
+  }
+
+  40% {
+    transform: translate(calc(var(--ox) + var(--sx) * 0.4), calc(var(--sy) * 0.4 + 21px));
+  }
+
+  60% {
+    transform: translate(calc(var(--ox) + var(--sx) * 0.6), calc(var(--sy) * 0.6 + 47px));
+  }
+
+  80% {
+    transform: translate(calc(var(--ox) + var(--sx) * 0.8), calc(var(--sy) * 0.8 + 83px));
+  }
+
+  100% {
+    transform: translate(calc(var(--ox) + var(--sx)), calc(var(--sy) + 130px));
+  }
+}
+
+@keyframes catch-spark-fade {
+  0%,
+  55% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.66;
+  }
+
+  85% {
+    opacity: 0.33;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes peg-pop {
+  from {
+    transform: translateY(-5px) scale(1.35);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes line-wave {
+  0% {
+    transform: translateY(-4px);
+    background-color: rgb(var(--c-glow));
+  }
+
+  25% {
+    transform: translateY(-2px);
+    background-color: rgb(var(--c-glow));
+  }
+
+  50%,
+  100% {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .fact-card,
+  .catch-line__paper {
+    border-color: CanvasText;
+  }
+
+  .catch-ghost,
+  .catch-sparks {
+    display: none;
+  }
+}
