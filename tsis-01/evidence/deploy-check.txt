@@ -37,3 +37,8 @@ The script expected a plain 403; InfinityFree redirects to its own 403 page inst
 
 Navigation on the public URL (click test, headless Chrome 158, 6 Dec 2026):
 32/32 menu clicks reached the right page in Kazakh with no sideways scroll (4 pages x 4 links, desktop 1280x800 signs and phone 390x844 burger); failures: none; exceptions: none
+
+After the review fixes were uploaded (contact.php, .htaccess), 6 Dec 2026:
+/index.html :: 200 :: Strict-Transport-Security: max-age=31536000 :: CSP present
+/contact.php (GET) :: 405 :: {"ok":false,"errors":{"form":"method"}} (the new contact.php parses and runs)
+/contact.html?lang=ru :: 200 :: Strict-Transport-Security: max-age=31536000 :: CSP present
