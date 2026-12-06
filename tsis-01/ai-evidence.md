@@ -308,6 +308,7 @@ I've built the full site in `C:\Users\alyok\se-practice\tsis-01\site\`. All seve
 ### My evaluation
 
 <!-- Write below this line -->
+I really liked his work; the website design is exactly what I wanted. Also, the animation of fishing with a fishing rod in the river. The weather animation was excellent.
 
 ---
 
@@ -572,4 +573,4 @@ The site is in good shape. I found no secrets and no private data. Visitor text 
 ### My evaluation
 
 <!-- Write below this line -->
-
+I liked the fact that the agent found 9 errors in the review, of which I chose R-04 R-06 R-01 for correction; after editing, they were corrected.

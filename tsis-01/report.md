@@ -405,12 +405,12 @@ first four each at least once. Use the columns of your three languages.
 
 ### 6.2 Review and encoding
 
-| | |
-| --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
+| |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| --- |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| How I reviewed the translations (and which tools assisted) | i checked the russian translation, then checked other langueges and compared them.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | How the switch keeps the visitor on the same page | The KK / RU / EN buttons sit in the header of every page, on phones too. A press makes `i18n.js` fill the texts of the current page from `translations.js` in place. It also sets `<html lang>`, the `<title>` and the meta description, saves the choice in `localStorage` and replaces the address with `?lang=xx` (`history.replaceState`, no reload), so the visitor stays on the same page. Every internal link then carries `?lang=xx`. Checked by the "AC-02 same page in Kazakh" test: `projects.html` stays `projects.html?lang=kk` |
-| `lang` attribute per language | `<html lang="kk">`, `<html lang="ru">` or `<html lang="en">`, set by `i18n.js` on every page together with the texts. The files ship with `lang="en"`, the default for visitors without JavaScript. `<meta charset="utf-8">` is the first element of `<head>` on all five pages |
-| UTF-8 and Kazakh letters checked on the deployed site | Checked on the public URL on 6 Dec 2026 in Chrome 158: all 4 pages in kk, ru and en report `document.characterSet` UTF-8, the server sends `Content-Type: text/html; charset=utf-8`, `<html lang>` matches the language, and the text of every Kazakh page contains the letters ә ғ қ ң ө ұ ү і (`evidence/deploy-check.txt`, `evidence/lang-kk.png`). PASS |
+| `lang` attribute per language | `<html lang="kk">`, `<html lang="ru">` or `<html lang="en">`, set by `i18n.js` on every page together with the texts. The files ship with `lang="en"`, the default for visitors without JavaScript. `<meta charset="utf-8">` is the first element of `<head>` on all five pages                                                                                                                                                                                                                                                              |
+| UTF-8 and Kazakh letters checked on the deployed site | Checked on the public URL on 6 Dec 2026 in Chrome 158: all 4 pages in kk, ru and en report `document.characterSet` UTF-8, the server sends `Content-Type: text/html; charset=utf-8`, `<html lang>` matches the language, and the text of every Kazakh page contains the letters ә ғ қ ң ө ұ ү і (`evidence/deploy-check.txt`, `evidence/lang-kk.png`). PASS                                                                                                                                                                                  |
 
 ---
 
@@ -426,7 +426,7 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 | AC-02 | FR-02, US-02 | T-03 | PASS |
 | AC-03 | FR-01, NFR-01, US-03 | T-02, T-06 | PASS |
 | AC-04 | FR-07, US-04 | T-07 | PASS |
-| AC-05 | FR-08, NFR-05, US-05 | T-08, T-09, T-19 | |
+| AC-05 | FR-08, NFR-05, US-05 | T-08, T-09, T-20 | PASS |
 | AC-06 | FR-03, US-06 | T-17 | PASS |
 | AC-07 | FR-05, US-07, NFR-03 | T-11, T-18 | PASS |
 
@@ -457,6 +457,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-17 | navigation | Switch to dark on Home, then open another page | The other page opens dark | before light, after dark, other page dark; the theme key's label changed | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
 | T-18 | accessibility | Press Cast the rod on Home | The animation plays with the button disabled, then a fact card appears and is announced | Button disabled during the cast, status "The rod is cast. Waiting for a bite…"; then card "1 / 8" and `#fish-status` "Fact about me 1 / 8: …" | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
 | T-19 | deployed-site | Click every menu link from every page on the public URL, on desktop and through the burger at 390 px | Each click reaches the right page in the chosen language, no sideways scroll | 32/32 clicks reached the right page in Kazakh; no horizontal scroll; no exceptions | PASS | public URL, Chrome 158 headless, Windows 11 |
+| T-20 | forms | A classmate opens Contact on the public URL, fills the form with valid data and presses Send | The "Thank you" message, no error | The form accepted the message and showed no error (reported by the tester, see §7.4) | PASS | public URL, the tester's own device |
 
 ### 7.3 Automated checks
 
@@ -496,7 +497,7 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| A classmate (2nd-year KBTU student), a first-time visitor of the site | On the public URL, on their own device: went through the pages and sent a real message through the Contact form | No errors; the message was accepted | Nothing: no problem was reported |
 
 ### 7.5 Security and dependability
 
@@ -584,7 +585,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | Every language | PASS | 4 pages x kk, ru, en: right `lang`, UTF-8, Kazakh letters, no console errors (T-15) |
 | Every navigation path | PASS | 32/32 menu clicks from every page, desktop signs and phone burger (T-19); 404 Home link (T-14) |
 | Every asset (images, fonts, styles) | PASS | 10/10 assets (3 stylesheets, 6 scripts, the font) answer 200 with the right type; the favicon is SVG; no failed requests on any page (T-15, T-16) |
-| Every form | | |
+| Every form | PASS | The Contact form on the public URL: a classmate sent a real message and got no error (T-20, §7.4); the empty e-mail error is translated (T-08); `contact.php` answers 405 to GET (`evidence/deploy-check.txt`) |
 | Mobile layout | PASS | At 390x844 the burger reaches every page with no horizontal scroll (T-19); `evidence/launch-mobile.png` |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
