@@ -466,6 +466,7 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | Regression script (Node + Chrome DevTools Protocol, `regress.js`) | AC-01–AC-07, language and theme memory, burger, form errors, 404, console errors | Chrome 158: 35/35 PASS; Edge 158: 35/35 PASS |
+| Lighthouse (Chrome DevTools, run by me) | Home page on the public URL | Performance 91, Accessibility 100, Best Practices 100, SEO 100 (`evidence/lighthouse-home.png`). NFR-03 (≥ 90) and NFR-06 (≥ 85) met. Lighthouse warned that `/?i=1` was redirected to `/?i=2`: that is InfinityFree's own browser check, which sets the `__test` cookie, not the site |
 | Gate scripts 1–3 (same tools) | AC-01 at 9 sizes, no horizontal scroll, storage, reduced motion on every page, forced colours, Tab order, page transitions, `file://` | 19/19, 21/21, 13/13 PASS |
 | Translation check (`static-checks.js`) | Same keys in kk, ru and en; every `data-i18n` key exists; one `h1` per page; external links | kk missing [] extra []; ru missing [] extra []; unknown keys none on all 5 pages |
 | Deployed-site check (`deploy-check.js`) | The public URL: HTTPS, every page in every language, headers, assets, closed paths, 404 | 20 PASS; the 4 "closed path" checks re-checked by hand: closed (see T-16) |
@@ -608,3 +609,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+
