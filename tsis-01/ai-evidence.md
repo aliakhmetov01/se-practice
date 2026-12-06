@@ -316,21 +316,51 @@ I really liked his work; the website design is exactly what I wanted. Also, the 
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | testing |
+| Tool and model | Claude Code, claude-opus-5-5 (the same session that built the site) |
+| Date | 2026-12-06 |
+| Context given (files, requirements, constraints) | The public URL; the session already knew the site from building it (`site/`, AC-03 and AC-05 in `report.md` §2.3). The assistant wrote and ran its own test script (Chrome DevTools Protocol, headless Chrome 158) against the live site; it changed no file |
 
 ### Prompt
 
 ```text
-(paste here)
+Протестируй живой сайт https://aliakhmetov-portfolio.infinityfreeapp.com на ширине телефона 375px во всех трёх языках: все 4 страницы открываются, нет горизонтальной прокрутки, переключатель языка оставляет на той же странице, форма показывает ошибку при пустом e-mail. Дай таблицу результатов.
 ```
 
 ### Response
 
 ```text
-(paste here)
+Живой сайт на ширине телефона прошёл тест полностью: ни одной ошибки.
+
+**Как тестировал.** Скрипт открывал https://aliakhmetov-portfolio.infinityfreeapp.com в Chrome 158 (headless) в режиме телефона 375×812. Он открывал каждую из 4 страниц в каждом из 3 языков. На каждой странице открывал бургер-меню и нажимал кнопку следующего языка (kk→ru, ru→en, en→kk). На странице Contact он заполнял имя и сообщение, оставлял e-mail пустым и нажимал «Отправить». При этом скрипт следил, уходит ли запрос к `contact.php`.
+
+| Язык | Страница | Открылась | Без горизонтальной прокрутки | Переключение языка | Форма с пустым e-mail | Итог |
+| --- | --- | --- | --- | --- | --- | --- |
+| kk | index.html | 200, h1 «Али Ахметов» | 375/375, с меню тоже | → `index.html?lang=ru`, lang=ru | — | PASS |
+| kk | about.html | 200, «Мен туралы» | 375/375 | → `about.html?lang=ru`, «Обо мне» | — | PASS |
+| kk | projects.html | 200, «Жобалар» | 375/375 | → `projects.html?lang=ru`, «Проекты» | — | PASS |
+| kk | contact.html | 200, «Байланыс» | 375/375 | → `contact.html?lang=ru`, «Контакты» | «Электрондық пошта мекенжайын енгізіңіз.», фокус на поле e-mail, отправлено 0 запросов | PASS |
+| ru | index.html | 200, «Али Ахметов» | 375/375 | → `index.html?lang=en`, «Ali Akhmetov» | — | PASS |
+| ru | about.html | 200, «Обо мне» | 375/375 | → `about.html?lang=en`, «About me» | — | PASS |
+| ru | projects.html | 200, «Проекты» | 375/375 | → `projects.html?lang=en`, «Projects» | — | PASS |
+| ru | contact.html | 200, «Контакты» | 375/375 | → `contact.html?lang=en`, «Contact» | «Введите, пожалуйста, адрес электронной почты.», фокус на e-mail, 0 запросов | PASS |
+| en | index.html | 200, «Ali Akhmetov» | 375/375 | → `index.html?lang=kk`, «Али Ахметов» | — | PASS |
+| en | about.html | 200, «About me» | 375/375 | → `about.html?lang=kk`, «Мен туралы» | — | PASS |
+| en | projects.html | 200, «Projects» | 375/375 | → `projects.html?lang=kk`, «Жобалар» | — | PASS |
+| en | contact.html | 200, «Contact» | 375/375 | → `contact.html?lang=kk`, «Байланыс» | «Please enter your e-mail address.», фокус на e-mail, 0 запросов | PASS |
+
+**Итого:**
+- Открытие страниц: 12/12 (все отвечают HTTP 200, атрибут `lang` совпадает с выбранным языком).
+- Горизонтальной прокрутки нет: 12/12, в том числе с открытым меню.
+- Переключатель языка: 12/12. Кнопки языка видны в открытом бургер-меню, после нажатия адрес остаётся на той же странице, меняется только `?lang=`, и заголовок сразу переводится.
+- Форма: 3/3. Ошибка показывается на текущем языке, поле помечено `aria-invalid=true`, курсор переходит в поле e-mail, и ничего не отправляется на сервер.
+- Ошибок JavaScript и неудачных загрузок файлов не было.
+
+**Ограничения теста:**
+- Это эмуляция телефона в Chrome на компьютере, а не настоящий телефон. Настоящий телефон проверил Амирлан в ручном тесте.
+- Отправка формы с правильными данными здесь не проверялась, чтобы не засорять файл сообщений тестовыми письмами. Её проверил Амирлан.
+
+Полный вывод скрипта сохранён в `C:\Users\alyok\AppData\Local\Temp\claude\s\688440376457\scratchpad\deploy\out\mobile375.txt`.
 ```
 
 ### My evaluation
@@ -343,21 +373,61 @@ I really liked his work; the website design is exactly what I wanted. Also, the 
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | debugging |
+| Tool and model | Claude Code, claude-opus-5-5 (the same session that built the site) |
+| Date | 2026-12-06 |
+| Context given (files, requirements, constraints) | My Lighthouse screenshot of the public Home page (Performance 91, Accessibility 100, Best Practices 100, SEO 100, with the warning about the `/?i=1` → `/?i=2` redirect), sent just before in the same session; the live site and `site/`. The assistant measured the page itself with mobile throttling; it changed no file |
 
 ### Prompt
 
 ```text
-(paste here)
+Lighthouse показал Performance 91 на главной странице, а не 100. Разберись, что именно снижает оценку, найди причину и скажи, можно ли это исправить без риска сломать дизайн.
 ```
 
 ### Response
 
 ```text
-(paste here)
+Оценку 91 снижают в основном не код и не дизайн сайта, а проверка браузера, которую делает сам хостинг InfinityFree. Её на бесплатном тарифе не убрать. Вторая причина, шрифт, исправляется безопасно.
+
+**Как замерял.** Скрипт открывал главную на живом сайте в Chrome 158 с теми же условиями, что у мобильного Lighthouse: экран телефона 412×823, процессор замедлен в 4 раза, сеть 150 мс задержки и 1,6 Мбит/с. Сделал два прогона:
+- **«холодный»**: чистый браузер без cookie, так всегда работает Lighthouse;
+- **«тёплый»**: cookie хостинга уже есть.
+
+| | Холодный (как Lighthouse) | Тёплый (cookie уже есть) |
+| --- | --- | --- |
+| Задержка до начала загрузки самого сайта | **≈ 1,2 с** | 0 |
+| FCP / LCP (от начала загрузки самой страницы) | 1,34 с | 1,62 с |
+| Total Blocking Time | ≈ 36 мс | ≈ 24 мс |
+| CLS (сдвиги макета) | 0,000 | 0,000 |
+| Всего загружено | 199 КБ, 14 запросов | 192 КБ, 11 запросов |
+
+LCP-элемент — текст приветствия на главной (`P.hero__intro`), а не картинка и не анимация.
+
+**Причина 1, главная: проверка браузера от InfinityFree.**
+- Lighthouse всегда заходит без cookie. Поэтому хостинг сначала отдаёт свою страницу-проверку и скрипт `/aes.js`. Скрипт ставит cookie `__test` и перенаправляет на `/?i=1`. Об этом и было жёлтое предупреждение в Lighthouse.
+- Это примерно **1,2 секунды до того, как начинает грузиться сам сайт**. Для Lighthouse FCP и LCP становятся около 2,5 с вместо 1,3–1,6 с. По формуле Lighthouse это как раз потеря нескольких баллов.
+- Без этой проверки (тёплый прогон) все показатели в «зелёной» зоне.
+- **Исправить нельзя.** Это защита хостинга от ботов, на бесплатном тарифе её не отключить. Помог бы только переезд на другой хостинг, но там не будет PHP для формы.
+- Живых посетителей проверка задевает только при первом заходе: cookie действует 6 часов.
+
+**Причина 2: шрифт загружается без сжатия.**
+- `PressStart2P-Regular.ttf` весит **119 КБ, это 60% всего, что загружает страница**. Хостинг не сжимает `.ttf` (у остальных файлов сжатие brotli есть).
+- Шрифт стоит в preload, поэтому на медленной сети он отнимает канал у CSS и JS, без которых страница не рисуется.
+- **Исправить можно без риска для дизайна.** Я проверил локально: тот же шрифт в формате **WOFF2 весит 29,7 КБ**, это на 89 КБ меньше. Глифы те же, буквы выглядят точно так же. Старый TTF можно оставить запасным вариантом.
+- Лицензия OFL с зарезервированным именем «Press Start 2P»: по моему пониманию, простая смена формата без изменения глифов допустима (Google Fonts сам отдаёт этот шрифт в WOFF2 под тем же именем). Урезать набор символов я бы не стал: это уже изменение шрифта.
+- Что поменяется:
+  - добавится файл `.woff2`;
+  - одна строка `@font-face` в `style.css`;
+  - preload в 5 HTML-страницах;
+  - строка кэширования в `.htaccess`.
+- Ожидаемый выигрыш — около 0,4 с на медленной сети. Плюс, может, 2–4 балла, но не 100: проверка хостинга останется.
+
+**Что НЕ является проблемой:**
+- **Анимации и JavaScript.** Долгих задач почти нет (TBT ≈ 36 мс при норме до 200 мс), значит долина с рекой и звёздами Performance не портит.
+- **Сдвиги макета.** CLS = 0.
+- **`blocking="render"` у переводов.** Он задерживает отрисовку на доли секунды, но именно он не даёт мелькнуть английскому тексту перед казахским или русским. Встроить переводы прямо в HTML нельзя из-за строгой политики безопасности (CSP `'self'`). Это я бы оставил как есть.
+
+Полный вывод замеров сохранён в `C:\Users\alyok\AppData\Local\Temp\claude\s\688440376457\scratchpad\deploy\out\perf.txt`.
 ```
 
 ### My evaluation
@@ -370,21 +440,57 @@ I really liked his work; the website design is exactly what I wanted. Also, the 
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | refactoring |
+| Tool and model | Claude Code, claude-opus-5-5 (the same session that built the site) |
+| Date | 2026-12-06 |
+| Context given (files, requirements, constraints) | `site/assets/js/contact.js`, the rules in `site/AGENTS.md`, the 35-check regression script; "нет, оставим" at the start answers the assistant's previous question (convert the font to WOFF2: no). The assistant changed only `contact.js` and committed it (586999f) |
 
 ### Prompt
 
 ```text
-(paste here)
+нет, оставим. Теперь Посмотри contact.js и найди повторяющийся или запутанный код. Упрости его, не меняя поведение формы, и прогони регрессионные тесты, чтобы доказать, что ничего не сломалось.
 ```
 
 ### Response
 
 ```text
-(paste here)
+Я упростил `contact.js`, форма работает точно так же, как раньше. Это подтверждают два теста, результаты ниже.
+
+**Что было повторяющимся или запутанным:**
+
+1. **Один и тот же цикл в трёх местах.** Цикл «показать ошибку под каждым полем и запомнить первое поле с ошибкой» был написан дважды почти слово в слово: в `validateAll()` для проверки в браузере и в обработке ответа сервера 400. Третий похожий цикл стирал ошибки после успешной отправки. Теперь это одна функция `showErrors(codeFor)`, ей передаётся только откуда брать код ошибки:
+   - `showErrors(check)` — проверка в браузере;
+   - `showErrors(field => data.errors[field.name])` — ответ сервера;
+   - `showErrors(() => null)` — сброс после успеха.
+2. **`check()` с отдельной веткой для e-mail.** Внутри ветки длина проверялась ещё раз отдельно. Теперь три плоских правила по порядку: пусто → `required`, длина вне границ → `length`, у e-mail нет `@` и точки → `invalid`. Порядок проверок тот же, что был.
+3. **Двойной поиск перевода.** `errorText()` повторял код из `t()` (`window.I18N ? window.I18N.t(key) : null`). Теперь у них общая маленькая функция `lookup(key)`.
+4. **`setSending()`** дважды вычислял одно и то же условие `on ? 'form.sending' : 'form.send'`. Теперь оно вычисляется один раз.
+
+Строк стало на 4 больше (52 изменённых: +28 / −24), потому что я добавил комментарии к новым функциям. Повторов и вложенности стало меньше.
+
+**Как доказал, что ничего не сломалось:**
+
+- **Снимок поведения формы, 20 сценариев.** Перед изменением я написал отдельный тест `formcheck.js`. Он подменяет ответы сервера через Chrome DevTools, поэтому проверяются все ветки кода, которые обычный тест не трогает. Сценарии:
+  - пустые поля;
+  - короткие значения;
+  - пробелы U+00A0 по краям;
+  - эмодзи (9 и 10 символов);
+  - e-mail длиннее 120 символов;
+  - исправление ошибки во время набора;
+  - состояние «Отправка…» и повторный клик;
+  - успех с лодочкой `scene:boat`;
+  - сервер 400 с ошибками полей и без них;
+  - сервер 500 с HTML вместо JSON;
+  - обрыв сети;
+  - перевод ошибок и статуса при смене языка.
+
+  Тест записывает значения полей, тексты ошибок, `aria-invalid`, `aria-busy`, надпись кнопки, фокус и число лодочек. Результат до и после изменения **совпал полностью, 20 из 20**, ошибок JavaScript нет.
+- **Регрессионный тест (35 проверок AC-01…AC-07):** Chrome 158 — 35/35 PASS, Edge 158 — 35/35 PASS.
+- **Курсовой чекер:** без изменений, 22 из 26 проходят (не проходят те же A1, L4, L14, L15).
+
+Изменение закоммичено и запушено (`586999f`).
+
+**Что сделать тебе:** перезалей на InfinityFree один файл, `htdocs/assets/js/contact.js`. Новая версия уже лежит в `tsis-01-upload/assets/js/contact.js`.
 ```
 
 ### My evaluation
