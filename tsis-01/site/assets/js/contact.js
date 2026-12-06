@@ -33,8 +33,13 @@
 
   form.noValidate = true; // our messages replace the browser's untranslated ones
 
+  // The translation of key, or null when there is none.
+  function lookup(key) {
+    return window.I18N ? window.I18N.t(key) : null;
+  }
+
   function t(key) {
-    return (window.I18N && window.I18N.t(key)) || key;
+    return lookup(key) || key;
   }
 
   // Characters, not UTF-16 units, so the count matches mb_strlen() in PHP.
@@ -42,6 +47,7 @@
     return Array.from(value).length;
   }
 
+  /** The error code for a field ('required', 'length', 'invalid'), or null when it is fine. */
   function check(field) {
     var value = field.value.trim();
     var rule = RULES[field.name];
@@ -49,19 +55,17 @@
     if (!value) {
       return 'required';
     }
-    if (field.name === 'email') {
-      if (n > rule.max) {
-        return 'length';
-      }
-      return EMAIL.test(value) ? null : 'invalid';
+    if (n < (rule.min || 0) || n > rule.max) {
+      return 'length';
     }
-    return n < rule.min || n > rule.max ? 'length' : null;
+    if (field.name === 'email' && !EMAIL.test(value)) {
+      return 'invalid';
+    }
+    return null;
   }
 
   function errorText(field, code) {
-    var key = 'form.err.' + field.name + '.' + code;
-    var text = window.I18N ? window.I18N.t(key) : null;
-    return text || t('form.err.generic');
+    return lookup('form.err.' + field.name + '.' + code) || t('form.err.generic');
   }
 
   function showError(field, code) {
@@ -85,17 +89,22 @@
   }
 
   function setSending(on) {
+    var key = on ? 'form.sending' : 'form.send';
     sending = on;
     submit.disabled = on;
     form.setAttribute('aria-busy', on ? 'true' : 'false');
-    submitLabel.setAttribute('data-i18n', on ? 'form.sending' : 'form.send');
-    submitLabel.textContent = t(on ? 'form.sending' : 'form.send');
+    submitLabel.setAttribute('data-i18n', key);
+    submitLabel.textContent = t(key);
   }
 
-  function validateAll() {
+  /**
+   * Shows codeFor(field) under every field (null clears it) and returns the first field with an
+   * error, or null. Used for the browser's own checks, the server's answer and the reset.
+   */
+  function showErrors(codeFor) {
     var first = null;
     fields.forEach(function (field) {
-      var code = check(field);
+      var code = codeFor(field) || null;
       showError(field, code);
       if (code && !first) {
         first = field;
@@ -120,7 +129,7 @@
     }
     tried = true;
     setStatus(null, null);
-    var invalid = validateAll();
+    var invalid = showErrors(check);
     if (invalid) {
       invalid.focus();
       return;
@@ -143,8 +152,8 @@
       var data = result.data;
       if (result.ok && data && data.ok === true) {
         form.reset();
-        fields.forEach(function (field) {
-          showError(field, null);
+        showErrors(function () {
+          return null;
         });
         tried = false;
         setStatus('form.success', 'ok');
@@ -152,13 +161,8 @@
         return;
       }
       if (result.status === 400 && data && data.errors) {
-        var first = null;
-        fields.forEach(function (field) {
-          var code = data.errors[field.name];
-          showError(field, code || null);
-          if (code && !first) {
-            first = field;
-          }
+        var first = showErrors(function (field) {
+          return data.errors[field.name];
         });
         if (first) {
           first.focus();
