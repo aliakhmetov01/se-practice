@@ -1,7 +1,7 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
 **Name:** Ali Akhmetov
-**Group:**
+**Group:** Monday 16:00-19:00
 **Date:** 2026-12-04
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
@@ -371,11 +371,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Found by the agents' review of iteration 2 (finding REQ-3 and REQ-8) and removed in 1769c4e: unused palette keys (`flow`, `foam`, `refl`, `reed`, `pad`, `lotus` and the night-only star colours in the day and dusk sets), the unused material slot 30 (`FTR`) and one unused parameter in `scene.js`; a second name for `paint()` in `fishing.js`; unused CSS rules in `style.css` (`--px`, `--c-paper-muted`, `--img-grass`, the old `--img-river`, `--c-footer-rim`, `.panel--sunken`, a duplicate `h3` rule). Also removed: seven comments that pointed to files that are not in the repository ("spec", "B1", "prototype") |
+| Placeholder text | none found: `grep -rniE "lorem|ipsum|john doe|todo|fixme|example\.com"` over every `.html`, `.js`, `.css` and `.php` file in `site/` returns nothing; every visible text lives in `translations.js` and I read it |
+| Fabricated claims | none found: the olympiads say "took part" only, and a search of `translations.js` for winner, award, prize, medal, champion, 1st place (also in Kazakh and Russian) returns nothing. One wording was corrected: the About intro said "Four inventory slots", game wording that is not true of a page; it is now "Four sections" in all three languages (1769c4e). The privacy text said "no cookies"; the live site gets InfinityFree's `__test` cookie, so the text now says so (1769c4e) |
+| Exposed secrets | none found: a search for password, api key, secret, token and bearer over `site/` finds only CSS comments about colour "tokens"; `contact.php` needs no credentials (no `mail()`, no database); checker W2 and W3 PASS |
+| Unnecessary packages | none: there is no `package.json`, `composer.json` or `node_modules` in `site/`; no CDN, library or framework is loaded (the CSP allows only `'self'`) |
 
 ---
 
@@ -410,7 +410,7 @@ first four each at least once. Use the columns of your three languages.
 | How I reviewed the translations (and which tools assisted) | |
 | How the switch keeps the visitor on the same page | The KK / RU / EN buttons sit in the header of every page, on phones too. A press makes `i18n.js` fill the texts of the current page from `translations.js` in place. It also sets `<html lang>`, the `<title>` and the meta description, saves the choice in `localStorage` and replaces the address with `?lang=xx` (`history.replaceState`, no reload), so the visitor stays on the same page. Every internal link then carries `?lang=xx`. Checked by the "AC-02 same page in Kazakh" test: `projects.html` stays `projects.html?lang=kk` |
 | `lang` attribute per language | `<html lang="kk">`, `<html lang="ru">` or `<html lang="en">`, set by `i18n.js` on every page together with the texts. The files ship with `lang="en"`, the default for visitors without JavaScript. `<meta charset="utf-8">` is the first element of `<head>` on all five pages |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| UTF-8 and Kazakh letters checked on the deployed site | Checked on the public URL on 6 Dec 2026 in Chrome 158: all 4 pages in kk, ru and en report `document.characterSet` UTF-8, the server sends `Content-Type: text/html; charset=utf-8`, `<html lang>` matches the language, and the text of every Kazakh page contains the letters ә ғ қ ң ө ұ ү і (`evidence/deploy-check.txt`, `evidence/lang-kk.png`). PASS |
 
 ---
 
@@ -422,12 +422,13 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-04, US-01 | T-05 | PASS |
+| AC-02 | FR-02, US-02 | T-03 | PASS |
+| AC-03 | FR-01, NFR-01, US-03 | T-02, T-06 | PASS |
+| AC-04 | FR-07, US-04 | T-07 | PASS |
+| AC-05 | FR-08, NFR-05, US-05 | T-08, T-09, T-19 | |
+| AC-06 | FR-03, US-06 | T-17 | PASS |
+| AC-07 | FR-05, US-07, NFR-03 | T-11, T-18 | PASS |
 
 ### 7.2 Executed tests
 
@@ -437,18 +438,25 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | From Home click the About sign, then Contact, then Home | Each page opens with the page transition, the valley stays live, no console errors | about.html, contact.html, index.html opened in turn; view transition on each; errors: none | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-02 | navigation | At 375 px on each of the 4 pages press the burger; press Esc; open it again and click a link | The menu opens with all 4 pages; Esc closes it and focus returns to the burger; a link click closes it | 4/4 pages: `aria-expanded` true, 4 links, 3 language keys; Esc closes, focus on the burger; closes on link click | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-03 | language switching | Open Projects in Russian, press KK | Same page in Kazakh, `lang="kk"`, Kazakh title and heading | URL `/projects.html?lang=kk`, `lang` kk, h1 "Жобалар", title "Жобалар — Али Ахметов" | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-04 | language switching | Choose KK on Home, then open About from a link without `?lang`; switch language with a fact card and a form error shown | Kazakh is remembered; the card and the error are re-translated in place | About opened in Kazakh; the fact card and the e-mail error changed language without a reload | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-05 | responsive layout | Open Home at 320x568, 375x667 and 1280x800 in kk, ru and en | Name, study and the Java goal visible on the first screen | 9/9 cases: the goal line ends at 395–493 px, inside the window height | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-06 | responsive layout | Measure `scrollWidth` at 6 widths (320–1920) x 5 pages x 2 themes, with the menu open on phones and during two casts | No horizontal scrolling anywhere | 0 cases with horizontal scrolling | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-07 | links | Inspect and click the Gym Booking System demo link; follow the 404 page's Home link | The demo opens in a new tab, safely; the 404 page leads Home in the same language | `https://gymbookingsystem.vercel.app/`, `target=_blank`, `rel=noopener noreferrer`; 404 Home link `/index.html?lang=ru` | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-08 | forms | On Contact (Russian) leave the e-mail empty and press Send; then type | A Russian error, focus on the e-mail field, nothing sent; the error clears while typing a valid address | "Введите, пожалуйста, адрес электронной почты.", `aria-invalid=true`, focus `cf-email`, no request sent; live re-check works | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-09 | error handling | Send valid data to a server without PHP (it answers 501) | A translated server error; the typed text stays in the form | Kazakh message "Кешіріңіз, сервер қатесінен хабарлама жіберілмеді…", the message text kept, button enabled again | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-10 | accessibility | Press Tab from the top at 375 px and at 1280 px | The skip link is the first stop and becomes visible; the Tab order follows the visual order | Skip link first (visible at top 12 px); order logo, KK, RU, EN, theme, pause, burger or the 4 signs | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-11 | accessibility | Emulate `prefers-reduced-motion: reduce`; open every page in both themes; press Cast the rod | Nothing moves, the pause key is hidden, the card appears at once | 5 pages x 2 themes: still canvases, no running animations, key hidden; the card appears at once with `animation-name: none` | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-12 | accessibility | Emulate forced colours (Windows High Contrast) | The valley is hidden and stopped, controls keep visible borders | Scene `display: none`, loop stopped, no errors | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-13 | browser compatibility | Run the 35-check regression script (AC-01–AC-07, language, theme, menu, form, 404, console) in two browsers with an en-US locale | All checks pass in both | Chrome 158.0.8127.108: 35/35; Edge 158.0.4370.61: 35/35 | PASS | Chrome 158 and Edge 158 headless, Windows 11, local copy with the production CSP |
+| T-14 | error handling | Open `/no-such-page/deeper?lang=kk` | The styled 404 page in Kazakh with a link Home, HTTP 404 | Status 404, `lang` kk, h1 "Бет табылмады", Home link present | PASS | public URL, Chrome 158 headless, Windows 11 |
+| T-15 | deployed-site | Open each of the 4 pages in kk, ru and en on the public URL | 200, the right `lang`, UTF-8, Kazakh letters, no failed requests or console errors | 12/12 page-language pairs as expected; failed requests: none; console errors: none | PASS | public URL, Chrome 158 headless, Windows 11 |
+| T-16 | deployed-site | Open `http://…/about.html`; read the headers; request every asset, `/data/`, `/data/messages.jsonl` and `/.htaccess` | Redirect to HTTPS; CSP and nosniff headers; assets 200; the closed paths not served | 307 to https; CSP and `nosniff` present; 10 assets 200; `/data/` and the `.jsonl` file redirect to InfinityFree's 403 page; `.htaccess` returns no data | PASS | public URL, Chrome 158 headless, Windows 11 |
+| T-17 | navigation | Switch to dark on Home, then open another page | The other page opens dark | before light, after dark, other page dark; the theme key's label changed | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-18 | accessibility | Press Cast the rod on Home | The animation plays with the button disabled, then a fact card appears and is announced | Button disabled during the cast, status "The rod is cast. Waiting for a bite…"; then card "1 / 8" and `#fish-status` "Fact about me 1 / 8: …" | PASS | Chrome 158.0.8127.108 headless, Windows 11, local copy of `site/` served with the production CSP |
+| T-19 | deployed-site | Click every menu link from every page on the public URL, on desktop and through the burger at 390 px | Each click reaches the right page in the chosen language, no sideways scroll | 32/32 clicks reached the right page in Kazakh; no horizontal scroll; no exceptions | PASS | public URL, Chrome 158 headless, Windows 11 |
 
 ### 7.3 Automated checks
 
@@ -456,10 +464,30 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Regression script (Node + Chrome DevTools Protocol, `regress.js`) | AC-01–AC-07, language and theme memory, burger, form errors, 404, console errors | Chrome 158: 35/35 PASS; Edge 158: 35/35 PASS |
+| Gate scripts 1–3 (same tools) | AC-01 at 9 sizes, no horizontal scroll, storage, reduced motion on every page, forced colours, Tab order, page transitions, `file://` | 19/19, 21/21, 13/13 PASS |
+| Translation check (`static-checks.js`) | Same keys in kk, ru and en; every `data-i18n` key exists; one `h1` per page; external links | kk missing [] extra []; ru missing [] extra []; unknown keys none on all 5 pages |
+| Deployed-site check (`deploy-check.js`) | The public URL: HTTPS, every page in every language, headers, assets, closed paths, 404 | 20 PASS; the 4 "closed path" checks re-checked by hand: closed (see T-16) |
+| Course checker (`python tests/check_tsis.py`) | Site, design and evidence checks | W1–W6, D1–D2, E1–E2 PASS |
 
 ```text
-(paste here)
+$ node regress.js   (Edge 158.0.4370.61, en-US)
+PASS AC-01 first screen 1280x800  [true,true,true]
+PASS AC-02 same page in Kazakh  {"lang":"kk","h1":"Жобалар","url":"/projects.html?lang=kk", ...}
+PASS AC-03 burger contact.html  {"exp":"true","links":4,"langs":3,"theme":true,"sw":375,"vw":375}
+PASS AC-04 demo link new tab  "https://gymbookingsystem.vercel.app/|_blank|noopener noreferrer"
+PASS AC-05 empty e-mail: translated error, focus, nothing sent  {"err":"Введите, пожалуйста, адрес электронной почты.","inv":"true","focus":"cf-email"}
+PASS AC-06 light -> dark persists on another page  {"before":"light|Switch to dark theme","after":"dark|Switch to light theme","other":"dark"}
+PASS AC-07 reduced motion: card at once, no animation  {"disabled":false,"hidden":false,"anim":"none"}
+(35 lines, all PASS: grep -c '^PASS' = 35, grep -c '^FAIL' = 0)
+
+$ node deploy-check.js https://aliakhmetov-portfolio.infinityfreeapp.com
+PASS http:// redirects to https:// :: 307 http://.../about.html -> https://.../about.html
+PASS index.html kk :: status 200, lang=kk, charset=UTF-8, scene live=true, h1="Али Ахметов", failed requests=none, console errors=none
+PASS Content-Security-Policy header :: default-src 'self'; img-src 'self' data:; ...
+PASS unknown URL shows the 404 page :: status 404, lang=kk, h1="Бет табылмады"
+20 PASS, 4 FAIL   (the 4: /data/, /data/messages.jsonl, /.htaccess, /data/.htaccess; the host
+                   redirects them to its own 403 page or sends nothing, so they are closed)
 ```
 
 ### 7.4 Manual user test
@@ -474,12 +502,12 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | PASS | The free subdomain has InfinityFree's certificate; `http://` answers 307 to `https://` (T-16); `.htaccess` also redirects when the host does not; all requests go to the site itself (CSP `default-src 'self'`) |
+| Input validation | PASS | `contact.js` checks name 2–80, e-mail format and at most 120, message 10–2000 with translated errors (T-08); `contact.php` repeats the same limits on the server, accepts only POST (GET gave 405 on the live site), has the honeypot field `website`, writes with `LOCK_EX`, stores no IP address, writes `<`, `>` and `&` escaped and never echoes the input; `data/` and `.jsonl` files are closed (T-16) |
+| Secret handling | PASS | No password, key or token anywhere: the form needs none (no `mail()`, no database); a search of `site/` finds none; checker W2 PASS; contact-form messages are kept out of git by `tsis-01/.gitignore` |
+| Authentication (`none`, or the threat model) | none | No login. The only input is the contact form; its risks are spam (honeypot, limits), stored script (escaped, file never served) and reading the messages (`data/` closed; only I read them through the File Manager) |
+| Graceful failure | PASS | A failed send shows a translated error and keeps the text (T-09); without JavaScript the English HTML works and the form posts to `contact.php`, which redirects to a "Thank you" page; there are no image files to break (graphics are drawn in code, and the valley has a CSS fallback); unknown URLs get the 404 page (T-14) |
+| Backup of source files | PASS | All source is in git and pushed to GitHub (branch `tsis-01`, the open pull request); the upload is a copy of `site/`, so the host can be restored from the repository at any time |
 
 ---
 
@@ -525,12 +553,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
+| Public URL (https://…) | https://aliakhmetov-portfolio.infinityfreeapp.com |
 | Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Release tag | `tsis-01-release` |
+| Launch date | 2026-12-06 |
+| Hosting limitations | InfinityFree free plan: no `mail()`, so messages are saved to `data/messages.jsonl` and read through the File Manager; the host runs a JavaScript browser check and sets a `__test` cookie, so clients without JavaScript (curl, some link previews) see a check page instead of the site; closed files redirect to InfinityFree's own 403 page instead of a plain 403; no control over compression; daily traffic limits of the free plan |
+| Known limitations | View transitions between pages work only in Chromium browsers (elsewhere pages simply load); at 4x CPU throttling the start-up of the valley is a 100–380 ms task before `load` (documented in `site/AGENTS.md`); during the 1.4 s sunset the focus ring around a sign drops below 3:1 for about a second; the font is blocked when the pages are opened from disk (`file://`), which falls back to a system font; I did not test a screen reader |
 
 ### 9.2 Checks on the deployed site
 
@@ -538,11 +566,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
+| Every language | PASS | 4 pages x kk, ru, en: right `lang`, UTF-8, Kazakh letters, no console errors (T-15) |
+| Every navigation path | PASS | 32/32 menu clicks from every page, desktop signs and phone burger (T-19); 404 Home link (T-14) |
+| Every asset (images, fonts, styles) | PASS | 10/10 assets (3 stylesheets, 6 scripts, the font) answer 200 with the right type; the favicon is SVG; no failed requests on any page (T-15, T-16) |
 | Every form | | |
-| Mobile layout | | |
+| Mobile layout | PASS | At 390x844 the burger reaches every page with no horizontal scroll (T-19); `evidence/launch-mobile.png` |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
