@@ -44,6 +44,9 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
+  # Browsers remember for a year to open this site over HTTPS only (no includeSubDomains: the
+  # domain infinityfreeapp.com is not mine). Browsers ignore it on plain http answers.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"

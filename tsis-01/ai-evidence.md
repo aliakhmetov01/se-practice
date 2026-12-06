@@ -396,23 +396,180 @@ I've built the full site in `C:\Users\alyok\se-practice\tsis-01\site\`. All seve
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | review |
+| Tool and model | Claude Code, claude-sonnet-5-5 (a separate session started from my session, read-only on the repository) |
+| Date | 2026-12-06 |
+| Context given (files, requirements, constraints) | The prompt names everything to read: all of `site/` (pages, CSS, JS, `contact.php`, both `.htaccess`), `site/AGENTS.md`, and the requirements in `report.md` §2.2–§2.3 (FR, NFR, US, AC-01–AC-07); the four review areas; the rule to change no file; at most 10 findings with location, evidence and a fix |
 
 ### Prompt
 
 ```text
-(paste here)
+Background (from the session that started this one):
+This is a university assignment (TSIS 01, "AI-Driven Software Engineering", KBTU): a personal website for Ali Akhmetov, static HTML/CSS/vanilla JS plus one PHP form handler, in Kazakh, Russian and English, deployed on InfinityFree at https://aliakhmetov-portfolio.infinityfreeapp.com. The report needs an independent agentic code review whose exact prompt is recorded, and the student then decides which findings to accept, correct or reject. The review must be read-only on the repository: the only file you may write is the report file named in the prompt. Branch `tsis-01` is checked out; do not switch branches, commit or push.
+
+Task:
+You are reviewing a student's personal website before its release. Read everything in `tsis-01/site/` (the five pages, `assets/css`, `assets/js`, `contact.php`, `.htaccess`, `data/.htaccess`), the instructions in `tsis-01/site/AGENTS.md`, and the requirements in `tsis-01/report.md` sections 2.2 and 2.3 (FR, NFR, user stories, AC-01 to AC-07). Review the site against four things: (1) the requirements and acceptance criteria; (2) security and privacy: no secrets, no private data, input validation in `contact.js` and `contact.php`, the `.htaccess` rules; (3) accessibility (WCAG 2.2 AA): keyboard use, focus, labels, contrast, reduced motion; (4) maintainability: readability, dead code, documentation that matches the code. Do not change, create or delete any file in the repository. Report at most 10 findings, the most important first. For each finding give: an ID (R-01, R-02, ...), the requirement, story, criterion or file it is about, the exact location (file and line), the evidence, why it matters, and a concrete suggested fix. Say plainly where something is fine. Write your full report to `C:/Users/alyok/AppData/Local/Temp/claude/s/688440376457/scratchpad/review/agent-review.md` (outside the repository; create the folder if needed) and give the same report as your final answer.
+
+Shared notes folder for this group of sessions (outside the repo; read siblings' notes there, leave hand-over notes or large findings there instead of pasting them into messages): C:\Users\alyok\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_1a91541a-21af-43a2-8757-c650566b4a01
 ```
 
 ### Response
 
 ```text
-(paste here)
+I reviewed `tsis-01/site/` read-only and found 9 issues, the first three worth fixing before release. No repository file was changed; the only file I wrote is `C:/Users/alyok/AppData/Local/Temp/claude/s/688440376457/scratchpad/review/agent-review.md`, and it holds the same report as below.
+
+I read the code but did not run the site. PHP isn't installed here, so every statement about `contact.php` comes from reading it. I did not open the site in a browser, run Lighthouse, run the W3C validator, or check the deployed site.
+
+## Summary
+
+The site is in good shape. I found no secrets and no private data. Visitor text is always written with `textContent`. The CSP is strict. Contrast, keyboard use, focus and reduced motion are handled well. The findings are mostly hardening, one likely screen-reader problem on the form, and maintainability and documentation drift.
+
+| ID | Area | Severity | One line |
+| --- | --- | --- | --- |
+| R-01 | Security / NFR-05 | important | The 5 MB cap lets a bot fill the file, and then every real message fails |
+| R-02 | Accessibility / AC-05 | important | The "Thank you" / error status sits inside a form that is `aria-busy` |
+| R-03 | Maintainability / NFR-07 | important | `fishing.js` is not "readable", and its palette is a hand-kept copy of `scene.js` |
+| R-04 | Security / NFR-05 | medium | No HSTS, and the docs tell you to upload `README.md` and `AGENTS.md` to the public root |
+| R-05 | Privacy / FR-09, NFR-04 | medium | The privacy statement omits hosting logs and how long messages are kept |
+| R-06 | Validation / FR-08, AC-05 | medium | Client and server rules differ on e-mail and on whitespace-only input |
+| R-07 | Documentation / traceability | medium | Report §7.1 has no AC-07 row, and several figures in the docs don't match the code |
+| R-08 | Graceful failure / FR-08 | low | The no-JavaScript path loses the visitor's text and shows one English error |
+| R-09 | Accessibility / usability | low (nit) | Essential controls use a 12 px pixel font on phones |
+
+## Findings
+
+**R-01. A bot can fill `data/messages.jsonl`, and then every real message is refused.**
+- **Location:** `contact.php:27`, `:85-96`, `:110-112`, `:155-157`; `contact.js:168`.
+- **Evidence:** The only bot defence is the hidden `website` field. There is no rate limit, time check, token or `Origin` check. Once the file passes 5 MB (`contact.php:92`), `save_line` fails. Every visitor then gets HTTP 500 and "server error", and the owner is never told.
+- **Why it matters:** One `curl` loop of about 2,000 to 2,500 posts disables the only contact channel. NFR-05 is met on paper but not in practice, and AC-05 can quietly stop passing after launch.
+- **Fix:**
+  1. Write to a monthly file (`messages-YYYY-MM.jsonl`) instead of refusing at the cap.
+  2. Add a time-trap hidden field filled by `contact.js`, plus an `Origin` check if the header is present.
+  3. For a rate limit without storing IP addresses, keep `sha256(ip + daily salt)` in an expiring file, and mention it in the privacy statement.
+  4. Add a "check `data/` size" line to the README.
+
+**R-02. The status message is inside a form with `aria-busy="true"` when it is set.**
+- **Location:** `contact.js:90`, `:150`, `:168`, `:172`; `contact.html:88` and `:113`.
+- **Evidence:** `setStatus()` writes the `role="status"` text while the form is still `aria-busy`. `setSending(false)` clears `aria-busy` only afterwards, and the status region is a descendant of the form.
+- **Why it matters:** Some screen readers skip or never replay live-region changes inside a busy subtree. A blind visitor might not hear "Thank you" and could send the message twice. This is plausible but unconfirmed; a test with NVDA would settle it.
+- **Fix:** Move `#form-status` outside the `<form>`, or call `setSending(false)` before `setStatus()`, or drop `aria-busy` (`submit.disabled` and the "Sending…" label already show the state).
+
+**R-03. `fishing.js` doesn't match the "readable files" rule, and its palette is a manual copy of `scene.js`.**
+- **Location:** `AGENTS.md:286-288`; `fishing.js:7-12`, `:17-26`; `scene.js:5-6`, `:11-12`.
+- **Evidence:**
+  - `fishing.js` uses single-letter aliases (`rnd`, `flr`, `mn`, `mx`, `b`, `mk`).
+  - Its palette is packed into hex strings of 309 to 340 characters per line, and 5 lines exceed 200 characters.
+  - It is tab-indented while the other scripts use two spaces.
+  - The link to `scene.js` is only a comment: "A colour changed in scene.js must be changed here too".
+  - I checked the day water ramp by eye and it matches; I did not compare the dusk and night values.
+- **Why it matters:** A colour changed in one file produces a pond/valley mismatch with no test to catch it. The code is also hard to explain at the defence, and the docs say the opposite of what the code looks like.
+- **Fix:** Put the palette in one shared `palette.js` (`window.PALETTE`) loaded before both scripts. The cheaper option is a 10-line console check that compares the two copies. Either way, re-indent `fishing.js` and use full names instead of the aliases. Don't claim "readable" until then.
+
+**R-04. Deployment hardening: no HSTS, and the docs publish `README.md` and `AGENTS.md`.**
+- **Location:** `.htaccess:45-52`; `README.md:119`; `AGENTS.md:65`.
+- **Evidence:**
+  - There is no `Strict-Transport-Security` header, so the redirect protects only the first request.
+  - The deploy instructions say to upload everything in `site/`, which includes the two `.md` files. They would be served at `/README.md` and `/AGENTS.md`. The working-tree folder `tsis-01-upload/` does not contain them, so the actual upload may be fine, but the instructions and practice disagree.
+  - The messages file lives inside the web root, so its protection depends only on Apache reading `.htaccess`. The rules themselves are correct and layered.
+- **Why it matters:** Each is cheap to fix, and a reviewer will ask about all three.
+- **Fix:**
+  1. Add `Header always set Strict-Transport-Security "max-age=31536000"`, without `includeSubDomains` since you don't control `infinityfreeapp.com`.
+  2. Exclude `*.md` from the upload or deny them in `.htaccess`.
+  3. Keep proof of the 403 on `/data/messages.jsonl` and of the `http://` to `https://` redirect in report §9.2.
+
+**R-05. The privacy statement omits hosting logs, retention and how a deletion request is matched.**
+- **Location:** `contact.html:117-145`; `translations.js` keys `privacy.*`; `contact.php:14`.
+- **Evidence:**
+  - It doesn't say that InfinityFree keeps its own access logs with IP addresses.
+  - It doesn't say how long messages are kept.
+  - It doesn't say how a visitor proves a message is theirs. `privacy.delete` says "ask me … through this same form", but the owner must match the request to a stored e-mail.
+  - "Stores no IP address" is true of the site's own code, but a reader could take it as "nobody has your IP".
+- **Why it matters:** The statement is the evidence for the privacy requirement, and an over-strong sentence is worse than a short, precise one.
+- **Fix:** Add two short sentences in all three languages: "The hosting provider may keep ordinary server logs under its own rules. I keep messages for at most 12 months." Reword the deletion sentence to "write again from the same e-mail address". Ali must check the kk and ru wording himself.
+
+**R-06. Client and server validation differ for e-mail and whitespace-only text.**
+- **Location:** `contact.js:22`, `:46`; `contact.php:73-83`, `:110`, `:130`.
+- **Evidence (from reading, not run):**
+  - The JS regex accepts `a..b@example.com` and `.a@example.com`; PHP's `FILTER_VALIDATE_EMAIL` rejects them. The server's 400 is shown correctly, so nothing breaks.
+  - JS `trim()` strips U+00A0 and other Unicode spaces. PHP `trim()` and `clean_text` strip only ASCII. A message of ten U+00A0 characters is rejected by the browser but appears to be saved by the server.
+  - The limits 2/80/120/10/2000 live in four places: the HTML attributes, `contact.js`, `contact.php`, and the hint texts in `translations.js`.
+- **Why it matters:** Low harm, but blank-looking messages are clutter in the file, and the server is the side that must not trust the client.
+- **Fix:** Trim in `contact.php` with `preg_replace('/^[\s\p{Z}\p{Cf}]+|[\s\p{Z}\p{Cf}]+$/u', '', $value)` in both clean functions. Put the limits in one table in `AGENTS.md` and name the four places that must change together.
+
+**R-07. Traceability and documentation drift.**
+- **Location:** `report.md:423-430`; `AGENTS.md:286`, `:322-355`, `:357-377`; `README.md:119`.
+- **Evidence:**
+  - §7.1 lists AC-01 to AC-06 only; AC-07 ("Cast the rod" and reduced motion) is missing.
+  - Every "Done when" box in `AGENTS.md` is still `[ ]`, though the site is deployed.
+  - `scene.js` is 40,247 bytes against a "40 KB" limit, which is over on one reading of "KB" and under on the other.
+  - The seven AC texts exist twice, in the report and in `AGENTS.md`, so a change to one won't reach the other.
+- **Why it matters:** A grader cross-checks these first, and they are quick to fix.
+- **Fix:** Add the AC-07 row with a reduced-motion test. Tick and date the verified boxes in `AGENTS.md`, or turn the list into a pre-release checklist. Write "KiB" and exact numbers. Keep one copy of the AC text and say which is authoritative.
+
+**R-08. No-JavaScript path: text is lost and the error is generic.**
+- **Location:** `contact.php:40-53`; `contact.html:86-87`; `style.css:1193-1210`.
+- **Evidence:** An invalid post redirects to `contact.html?lang=xx&error=1#form-error`. The page then shows one sentence with no field names, and the fields are empty again. Without JavaScript `i18n.js` doesn't run, so the sentence is English only.
+- **Why it matters:** Few visitors browse with JavaScript blocked, and the fallback does work. It is the only place where "error messages appear in the current language" (FR-08) isn't met.
+- **Fix:** Document the limitation in `README.md`. The browser's own `required`, `minlength` and `type=email` checks already catch most cases before a post.
+
+**R-09. Essential controls use a 12 px pixel font on phones.**
+- **Location:** `AGENTS.md:199-202`; `.lang-btn` and `.btn` below 48em in `style.css`.
+- **Evidence:** WCAG sets no minimum size, so this isn't a failure. The font covers every letter used: I checked all 656 glyphs against all text in `translations.js`, including ә ғ қ ң ө ұ ү һ і, and none is missing. But 12 px Press Start 2P with Cyrillic is hard to read, and the Send button text is the main call to action.
+- **Why it matters:** It is a usability point for the manual user test (§7.4), not a defect.
+- **Fix:** Have the test person read the Send button and the language keys on a real phone. If they struggle, use 16 px on `.btn` and keep 12 px only for `KK / RU / EN`.
+
+## Where things are fine
+
+- **Secrets and private data:** A search for passwords, keys, tokens, FTP details, phone numbers, student numbers and e-mail addresses found none.
+  - The only personal links are the public LinkedIn and GitHub profiles and the Gym Booking System demo. There is no link to the demo's source.
+  - `data/` holds only `.htaccess`, and `tsis-01/.gitignore:2` ignores `site/data/*.jsonl`.
+- **Output handling:** There is no `innerHTML`, `insertAdjacent*`, `eval`, `document.write` or `document.cookie`. `contact.php` never echoes input and builds its redirect from the fixed language list.
+- **`contact.php`:** It accepts POST only (405 otherwise) and checks UTF-8. Character counts with `mb_strlen` match `Array.from` in `contact.js`. It uses `LOCK_EX` and `JSON_HEX_TAG | JSON_HEX_AMP`, stores no IP, and uses `strict_types`. The honeypot answers success and saves nothing, as `AGENTS.md` says.
+- **`.htaccess`:**
+  - The HTTPS redirect also checks `X-Forwarded-Proto` and skips localhost.
+  - `data/` and `.jsonl` files are blocked three ways, with Apache 2.2 and 2.4 variants. Dotfiles are denied except `.well-known`.
+  - The CSP is `default-src 'self'` with no inline script or style, and no HTML file has a `style=` attribute.
+  - `ErrorDocument 404` is wired, and the README names the `Options -Indexes` risk.
+- **Requirements coverage (by reading):**
+  - FR-01 to FR-10 are all present.
+  - AC-01: name, study and "Become a Java developer" are in the first Home panel (`index.html:64-67`). I did not measure that they fit without scrolling.
+  - AC-02: `<html lang>` follows the choice and the choice is saved.
+  - AC-03: the burger menu has `aria-expanded`, and closes on Esc and on a click outside.
+  - AC-04: the demo link opens in a new tab with `rel="noopener noreferrer"` and a hidden "(opens in a new tab)".
+  - AC-06: `theme.js` in `<head>` sets the theme before first paint.
+  - AC-07: the reduced-motion path is coded in `fishing.js`.
+  - NFR-07: all three languages live in one file. A key-parity check shows 131 keys, none missing or extra in kk or ru, and no unknown key used in any page.
+- **Accessibility:**
+  - Each page has one `h1`, the skip link comes first, and landmarks are named.
+  - Controls are real buttons and links. Labels, hints and errors are linked with `aria-describedby`, and errors set `aria-invalid` and move focus to the first invalid field.
+  - Language keys carry `lang`, and their accessible names start with the visible text.
+  - The pause key has `aria-pressed` and is hidden under reduced motion. Decorative canvases and icons are `aria-hidden`.
+  - The honeypot has `tabindex="-1"`. Targets are at least 36×40 px. The focus ring is 3 px, with a different colour in the footer.
+- **Contrast (calculated from the CSS tokens, not the scene behind the signs):**
+
+  | Pair | Light | Dark |
+  | --- | --- | --- |
+  | Body text | 15.4:1 | 12.9:1 |
+  | Muted text | 9.0:1 | 9.3:1 |
+  | Links | 8.1:1 | 9.2:1 (5.5:1 on the hover fill) |
+  | Errors | 7.0:1 | 8.3:1 |
+  | White on the primary button | 5.1:1 | not computed |
+  | Focus ring vs surface | 8.5:1 | 5.9:1 |
+
+  All are above 4.5:1 for text and 3:1 for the ring.
+- **Reduced motion:** Every `animation` and `transition` I found is inside `prefers-reduced-motion: no-preference`. There is no `!important` and no `animation-play-state`. The pause key provides the WCAG 2.2.2 mechanism.
+- **Documentation:** `AGENTS.md` and `README.md` describe the files, load order, events and checks accurately, as far as I could compare them with the code.
+
+## Not verified
+
+- AC-01 at 320×568, 375×667 and 1280×800 in kk, ru and en, especially with long Cyrillic headings in the pixel font.
+- Lighthouse Accessibility and Performance scores, the W3C validator, the 1 MB page limit, and real `contact.php` behaviour on PHP 8. R-06's whitespace case needs one real post to confirm.
+- The deployed site: the 403 on `/data/messages.jsonl`, the HTTPS redirect, the cookie list, and whether the Gym Booking System demo still works (AC-04).
+- Screen-reader behaviour for R-02.
+- Whether the Kazakh and Russian texts are acceptable. That is Ali's own check, per `AGENTS.md:164`.
 ```
 
 ### My evaluation
 
 <!-- Write below this line -->
+

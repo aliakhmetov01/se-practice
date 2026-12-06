@@ -529,8 +529,19 @@ What the assistant received, instead of a vague prompt.
 The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
 security, accessibility and maintainability.
 
+A separate Claude Code session on claude-sonnet-5-5, started on 6 Dec 2026 from my session, read-only
+on the repository (it changed no file). The text below is everything it received, as it received it
+(the app adds the "Background" and "Shared notes" lines). Its complete answer is Exchange 6 in
+`ai-evidence.md`.
+
 ```text
-(paste here)
+Background (from the session that started this one):
+This is a university assignment (TSIS 01, "AI-Driven Software Engineering", KBTU): a personal website for Ali Akhmetov, static HTML/CSS/vanilla JS plus one PHP form handler, in Kazakh, Russian and English, deployed on InfinityFree at https://aliakhmetov-portfolio.infinityfreeapp.com. The report needs an independent agentic code review whose exact prompt is recorded, and the student then decides which findings to accept, correct or reject. The review must be read-only on the repository: the only file you may write is the report file named in the prompt. Branch `tsis-01` is checked out; do not switch branches, commit or push.
+
+Task:
+You are reviewing a student's personal website before its release. Read everything in `tsis-01/site/` (the five pages, `assets/css`, `assets/js`, `contact.php`, `.htaccess`, `data/.htaccess`), the instructions in `tsis-01/site/AGENTS.md`, and the requirements in `tsis-01/report.md` sections 2.2 and 2.3 (FR, NFR, user stories, AC-01 to AC-07). Review the site against four things: (1) the requirements and acceptance criteria; (2) security and privacy: no secrets, no private data, input validation in `contact.js` and `contact.php`, the `.htaccess` rules; (3) accessibility (WCAG 2.2 AA): keyboard use, focus, labels, contrast, reduced motion; (4) maintainability: readability, dead code, documentation that matches the code. Do not change, create or delete any file in the repository. Report at most 10 findings, the most important first. For each finding give: an ID (R-01, R-02, ...), the requirement, story, criterion or file it is about, the exact location (file and line), the evidence, why it matters, and a concrete suggested fix. Say plainly where something is fine. Write your full report to `C:/Users/alyok/AppData/Local/Temp/claude/s/688440376457/scratchpad/review/agent-review.md` (outside the repository; create the folder if needed) and give the same report as your final answer.
+
+Shared notes folder for this group of sessions (outside the repo; read siblings' notes there, leave hand-over notes or large findings there instead of pasting them into messages): C:\Users\alyok\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_1a91541a-21af-43a2-8757-c650566b4a01
 ```
 
 ### 8.3 Suggestions and decisions
@@ -539,11 +550,15 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | R-04: no `Strict-Transport-Security` header, and the deploy steps say to upload `README.md` and `AGENTS.md` to the public root (NFR-05) | accepted | HTTPS is required (NFR-05) and the redirect alone protects only the first request; the two `.md` files are for developers, not visitors. I checked: `.htaccess` had no HSTS line, and the upload folder already left the `.md` files out, but the instructions did not say so | `.htaccess`: `Header always set Strict-Transport-Security "max-age=31536000"` (no `includeSubDomains`, the domain is not mine); `README.md` step 3 and `AGENTS.md` Deploy now say "except `README.md` and `AGENTS.md`". Regression 35/35 after the change |
+| 2 | R-06: the server trims only ASCII spaces, so a message made of Unicode spaces (U+00A0, U+200B) would be saved although the browser rejects it (FR-08, NFR-05) | accepted | The server must not trust the browser. I read `contact.php`: `clean_line` and `clean_text` used PHP `trim()`, which removes only ASCII whitespace | `contact.php`: new `trim_unicode()` (`/^[\s\p{Z}\p{Cf}]+|[\s\p{Z}\p{Cf}]+$/u`) used by both clean functions |
+| 3 | R-07: §7.1 had no AC-07 row (traceability) | accepted | Every criterion must be traced to a test. The rest of R-07 (KB or KiB in `AGENTS.md`, the unticked "Done when" list) I left as it is: the list is the checklist for the next release | §7.1 row AC-07 → T-11, T-18, PASS |
+| 4 | R-01: once `data/messages.jsonl` passes 5 MB the form refuses every message, so a bot loop could switch off the contact form (NFR-05, AC-05) | corrected | The problem is real: I read `save_line()`, which returned false past 5 MB, so every visitor got the server error. I did not take the suggested time-trap field, `Origin` check and hashed-IP rate limit: they add stored data and would need a new privacy text. I kept only the idea of moving on to a new file | `contact.php`: `current_data_file()` writes to `messages.jsonl`, then `messages-2.jsonl`, `messages-3.jsonl` … (5 MB each, at most 50 files), so spam costs space but never blocks real visitors; `README.md` says to check the size of `data/`. All `*.jsonl` stay closed by `.htaccess` and ignored by git |
+| 5 | R-02: the "Thank you" status is written while the form is still `aria-busy`, so a screen reader might not announce it (AC-05) | rejected | Not needed for this release: the reviewer itself marks it "plausible, not confirmed"; the Send button changes to "Sending…" and back and the status text is visible on the page | `contact.js:150`, `:172`; reviewer's own note "a test with NVDA would settle it" |
+| 6 | R-03: `fishing.js` is hard to read (one-letter names, tabs, packed palette strings) and its palette is a hand copy of `scene.js` (NFR-07) | rejected | Rewriting a 1,100-line animation file the day before the defence risks breaking the catch sequence; the copy is documented in both files and the colours match today | `fishing.js:17-26`, `scene.js:11-12` |
+| 7 | R-05: the privacy statement does not mention the host's own logs or how long messages are kept (FR-09) | rejected | The statement describes what this site's code collects and stores, which is complete; new sentences would mean new Kazakh and Russian text to check before the defence | `translations.js` keys `privacy.*` |
+| 8 | R-08: without JavaScript a form error is one English sentence and the typed text is lost (FR-08) | rejected | A rare case: the browser's own `required`, `minlength` and `type=email` checks stop most wrong posts before they reach the server, and the fallback still works | `contact.php` redirect `?error=1`, `contact.html` `.flash` |
+| 9 | R-09: buttons and language keys use a 12 px pixel font on phones (NFR-03) | rejected | WCAG sets no minimum font size; 12 px is used only where 16 px does not fit, as part of the pixel style, and readability on a phone is checked in the user test (§7.4) | `AGENTS.md` CSS rules; `style.css` `.btn`, `.lang-btn` below 48em |
 
 ---
 

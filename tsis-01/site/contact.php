@@ -8,6 +8,7 @@
  * - Honeypot: if the hidden "website" field is filled, it answers success and saves nothing.
  * - Invalid input: HTTP 400 {"ok":false,"errors":{"field":"code"}}.
  * - Valid input: appends one JSON line (time, lang, name, email, message) to data/messages.jsonl
+ *   (past 5 MB to messages-2.jsonl, then -3, ... up to 50 files)
  *   with LOCK_EX and answers {"ok":true}; if the write fails: HTTP 500 {"ok":false,"errors":{"form":"server"}}.
  * - fetch() sends "Accept: application/json"; a plain HTML form (no JavaScript) is redirected back
  *   to contact.html?sent=1 or ?error=1 instead.
@@ -24,7 +25,10 @@ const EMAIL_MAX = 120;
 const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 2000;
 const DATA_FILE = __DIR__ . '/data/messages.jsonl';
-const DATA_FILE_MAX_BYTES = 5 * 1024 * 1024; // stop accepting messages if the file grows past 5 MB
+// When a file grows past 5 MB, new messages go to the next file (messages-2.jsonl, messages-3.jsonl,
+// ...), so a flood of spam never blocks real visitors. Only after 50 full files does saving stop.
+const DATA_FILE_MAX_BYTES = 5 * 1024 * 1024;
+const DATA_FILE_MAX_COUNT = 50;
 
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
@@ -69,17 +73,26 @@ function posted(string $name): string
     return is_string($value) && is_utf8($value) ? $value : '';
 }
 
+/**
+ * Trims Unicode spaces (U+00A0 ...) as JavaScript's trim() does, and also invisible format
+ * characters (U+200B ...), so a text made only of such characters counts as empty (finding R-06).
+ */
+function trim_unicode(string $value): string
+{
+    return (string) preg_replace('/^[\s\p{Z}\p{Cf}]+|[\s\p{Z}\p{Cf}]+$/u', '', $value);
+}
+
 /** One-line fields (name, e-mail): no control characters, no line breaks. */
 function clean_line(string $value): string
 {
-    return trim((string) preg_replace('/[\x00-\x1F\x7F]/u', '', $value));
+    return trim_unicode((string) preg_replace('/[\x00-\x1F\x7F]/u', '', $value));
 }
 
 /** The message: unified line breaks, other control characters removed. Stored as plain text. */
 function clean_text(string $value): string
 {
     $value = str_replace(["\r\n", "\r"], "\n", $value);
-    return trim((string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value));
+    return trim_unicode((string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value));
 }
 
 function save_line(string $line): bool
@@ -88,11 +101,24 @@ function save_line(string $line): bool
     if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) {
         return false;
     }
-    clearstatcache(true, DATA_FILE);
-    if (is_file(DATA_FILE) && filesize(DATA_FILE) > DATA_FILE_MAX_BYTES) {
+    $file = current_data_file();
+    if ($file === '') {
         return false;
     }
-    return @file_put_contents(DATA_FILE, $line . "\n", FILE_APPEND | LOCK_EX) !== false;
+    return @file_put_contents($file, $line . "\n", FILE_APPEND | LOCK_EX) !== false;
+}
+
+/** The first messages file that is still under the size limit, or '' when all are full. */
+function current_data_file(): string
+{
+    for ($n = 1; $n <= DATA_FILE_MAX_COUNT; $n++) {
+        $file = $n === 1 ? DATA_FILE : substr(DATA_FILE, 0, -strlen('.jsonl')) . '-' . $n . '.jsonl';
+        clearstatcache(true, $file);
+        if (!is_file($file) || filesize($file) <= DATA_FILE_MAX_BYTES) {
+            return $file;
+        }
+    }
+    return '';
 }
 
 $postedLang = $_POST['lang'] ?? '';

@@ -116,7 +116,8 @@ Russian text must be checked by Ali (a native speaker) before it goes live. The 
 1. Create the free hosting account and the subdomain (without a student ID in the name).
 2. Open the control panel's **Online File Manager** (or connect with an FTP client using the FTP
    details from the control panel; never write them into this repository).
-3. Upload the **contents** of `site/` into `htdocs/`, keeping the folders: `index.html` must end up
+3. Upload the **contents** of `site/` into `htdocs/`, **except `README.md` and `AGENTS.md`** (they are for
+   developers, not visitors), keeping the folders: `index.html` must end up
    directly in `htdocs/`. Make sure the dotfiles `.htaccess` and `data/.htaccess` are uploaded too
    (some FTP clients hide them).
 4. Delete InfinityFree's default `htdocs/index2.html` if it is there.
@@ -142,7 +143,9 @@ If the host ever answers "500 Internal Server Error" for every page, the most li
   open or download `messages.jsonl`. Each line is one message. Treat the text as plain text from a
   stranger: do not paste it into a web page.
 - To delete a message (privacy statement): remove its line from the file and save.
-- The handler stops saving (and answers with a server error) if the file grows past 5 MB.
+- When `messages.jsonl` grows past 5 MB, new messages go to `messages-2.jsonl`, then `messages-3.jsonl`,
+  and so on, so a flood of spam never blocks real visitors; only after 50 full files does the handler
+  stop saving (and answer with a server error). Check the size of `data/` now and then.
 - Never commit `data/messages.jsonl` (not even test messages from `php -S`): it holds visitors'
   names and e-mail addresses. Only `data/.htaccess` belongs in the repository.
 

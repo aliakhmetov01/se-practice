@@ -62,7 +62,7 @@ There is nothing to install or build.
 - **Lighthouse:** Chrome DevTools → Lighthouse → Mobile → Performance, Accessibility, Best
   practices, SEO. Required: Accessibility ≥ 90, Performance ≥ 85 (mobile), on every page, in both
   themes for contrast, with the canvases running.
-- **Deploy:** upload the contents of `site/` into `htdocs/` on InfinityFree (Online File Manager
+- **Deploy:** upload the contents of `site/` (without `README.md` and `AGENTS.md`) into `htdocs/` on InfinityFree (Online File Manager
   or FTP), including `.htaccess` and `data/.htaccess`; turn on the free SSL certificate; check that
   `http://` redirects to `https://`, `/no-such-page` shows the 404 page and
   `/data/messages.jsonl` answers 403. Details in `README.md`.
