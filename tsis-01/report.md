@@ -106,7 +106,7 @@ At least one criterion per story, in Given / When / Then:
 | Privacy statement | FR-09, NFR-04 | must | 2 | done |
 | 404 page | FR-10 | should | 2 | done |
 | "Cast the rod" animation | FR-05, US-07 | could | 2 | done |
-| Accessibility and performance fixes from Lighthouse and the review | NFR-03, NFR-06 | must | 2 | in progress |
+| Accessibility and performance fixes from Lighthouse and the review | NFR-03, NFR-06 | must | 2 | done |
 | Redesign "Riverside Valley" (added in iteration 2 at my request): a living pixel valley behind every page (flowing river, twinkling stars at night, a sunset or sunrise on the theme switch), a full catch-the-paper sequence on Home, a pause key for animations | FR-05, US-07, NFR-03, NFR-06 | could | 2 | done |
 
 ### 2.5 Checkpoints
@@ -119,8 +119,8 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-04 | cb4d5ed | none | The baseline, FR-01–FR-10, NFR-01–NFR-07, US-01–US-07 with AC-01–AC-07, the backlog in two iterations, and the content and privacy plan (§3). No code yet |
 | CP2 Design | 2026-12-04 | b1fdb68 | none | §1 setup (platform, model, stack); §4: sitemap, desktop and mobile wireframes, a sequence and a component diagram in Mermaid, the architecture with the language-switching mechanism, three design decisions, the reused font. Requirements unchanged |
 | CP3 Prototype | 2026-12-04 | 09a09dc | none | FR-07, US-04 and AC-04 changed before any code: the site links only the live demo of Gym Booking System and describes the course labs in words, because both repositories show student IDs (2152813). The first AI output in `site/`, committed unchanged (09a09dc); §5.1 |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP4 Quality | 2026-12-06 | 218c79b | none | Tests T-01–T-19 recorded with the regression script in Chrome and Edge, the translation and deployed-site checks (§7.1–§7.3, §7.5, 1de55ae); the agentic review (§8.2–§8.3): R-04 (HSTS) and R-06 (Unicode spaces) accepted, R-01 corrected (a new message file every 5 MB instead of refusing messages), the other six rejected with reasons |
+| CP5 Launch | 2026-12-06 | 586999f | none | The site live at the public URL (§9.1): every page and language, HTTPS, HSTS and `contact.php` checked after the review fixes (463172b); a classmate's test with a real message (§7.4, T-20, d8fab56); Lighthouse on Home 91 / 100 / 100 / 100 (fde4cf1); `contact.js` simplified with identical behaviour (586999f), the last change to `site/` |
 
 ---
 
@@ -571,7 +571,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | https://aliakhmetov-portfolio.infinityfreeapp.com |
-| Final commit | |
+| Final commit | 586999f (the last change to `site/`; later commits only add documentation) |
 | Release tag | `tsis-01-release` |
 | Launch date | 2026-12-06 |
 | Hosting limitations | InfinityFree free plan: no `mail()`, so messages are saved to `data/messages.jsonl` and read through the File Manager; the host runs a JavaScript browser check and sets a `__test` cookie, so clients without JavaScript (curl, some link previews) see a check page instead of the site; closed files redirect to InfinityFree's own 403 page instead of a plain 403; no control over compression; daily traffic limits of the free plan |
@@ -595,7 +595,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | The last run of `python tests/check_tsis.py` passes every check |
 
 ---
 
@@ -609,4 +609,10 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
-
+My first prompt was long and thorough: it listed every requirement, the visual design and all the personal facts about me so the context was clear from the start. Even the first output (09a09dc) already had four complete pages, support for three languages, a working theme switch and a contact form. That initial build established a solid baseline quickly, giving me a real foundation to inspect and refine rather than starting from a blank page.
+Then I asked for a much more beautiful design with more visual effects, and the site evolved into the "Riverside Valley": a living pixel valley with a moving river, twinkling stars and a full catch-the-paper animation on Home. Instead of generic templates or flat blocks, the atmosphere turned into an interactive scene where subtle motion and pixel details bring the page to life while keeping the navigation and content intact.
+Still, I did not trust the output just because it looked good on the surface. The site was checked by an automated regression script with 35 checks across both Chrome and Edge, as well as by a live check of the public URL. One test, "default lang en", failed only because my computer system locale is in Russian, so the issue was in how the test assumed the default language rather than in the site itself.
+Alongside automated and live checks, an agentic code review found nine potential problems across the project. I carefully evaluated each finding instead of blindly changing everything: I fixed R-04 (HSTS), R-06 (Unicode spaces) and R-01 (the 5 MB message limit), and deliberately rejected the other findings with clear technical reasons. After those adjustments, a classmate tested the live deployment and sent a real message through the contact form without any errors.
+The contact.js refactoring showed me that recorded tests make changing code safe: the same 20 scenarios passed before and after.
+Despite the progress, there are clear limitations I keep in mind. The hosting environment has no mail() support, so I read incoming messages directly inside the file manager rather than receiving email notifications. In addition, fishing.js has grown bulky and hard to read, making maintenance slower than it should be.
+Because of that, my next concrete improvement is to rewrite fishing.js into clear, smaller, single-purpose functions. Breaking that logic down will make debugging easier, keep the catch-the-paper animation smooth and predictable, and make future edits far cleaner without breaking the "Riverside Valley" experience already live on the web.

@@ -366,6 +366,7 @@ I really liked his work; the website design is exactly what I wanted. Also, the 
 ### My evaluation
 
 <!-- Write below this line -->
+The agent tested the live site at phone width in all three languages: all 12 pages opened, there was no horizontal scrolling, the language switch kept the same page, and the empty e-mail error appeared. Nothing needed fixing, and there were no JavaScript errors or failed downloads.
 
 ---
 
@@ -433,6 +434,7 @@ LCP-элемент — текст приветствия на главной (`P
 ### My evaluation
 
 <!-- Write below this line -->
+Lighthouse showed Performance 91 on the homepage instead of 100. The agent said it didn't really matter, so everything was working fine for now.
 
 ---
 
@@ -496,6 +498,7 @@ LCP-элемент — текст приветствия на главной (`P
 ### My evaluation
 
 <!-- Write below this line -->
+The agent found duplicate and confusing code in contact.js and simplified it, now everything works fine. It also proved that nothing broke: the 20-scenario form test gave the same result before and after, and the regression tests passed 35/35 in Chrome and Edge.
 
 ---
 
