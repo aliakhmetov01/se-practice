@@ -1,0 +1,40 @@
+/*
+ * scene.css: the pixel valley behind every page (see AGENTS.md, File layout and Motion). scene.js
+ * draws it on .scene > canvas.scene__cv and then adds .is-live. Until then (and without JavaScript)
+ * .scene shows a hard-stop picture of the same valley in the exact palette colours of scene.js:
+ * 6 sky bands to 55 %, the ridge to 60 %, hills to 66 %, the meadow to 83 % and the river to 100 %.
+ * No animations here: all motion is in scene.js, which stops for prefers-reduced-motion and the
+ * pause key. No text is ever drawn on the scene.
+ */
+
+.scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(#5bb8f0 0 9.17%, #74c6f4 0 18.33%, #8fd3f7 0 27.5%, #a9def9 0 36.67%, #c3e9fb 0 45.83%, #dcf3fc 0 55%, #8fb3d9 0 60%, #74bf6c 0 66%, #5fae52 0 83%, #4a9fdc 0);
+}
+
+[data-theme="dark"] .scene {
+  background: linear-gradient(#050b20 0 9.17%, #08112c 0 18.33%, #0b1738 0 27.5%, #0f1f46 0 36.67%, #142a55 0 45.83%, #1b3766 0 55%, #15294f 0 60%, #10284a 0 66%, #0e3040 0 83%, #122a56 0);
+}
+
+.scene.is-live {
+  background: none;
+}
+
+.scene__cv {
+  display: block;
+  image-rendering: pixelated;
+}
+
+@media (forced-colors: active) {
+  .scene {
+    display: none;
+  }
+}

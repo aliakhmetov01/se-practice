@@ -1,0 +1,67 @@
+# .htaccess: Apache rules for the site root (InfinityFree htdocs/). NFR-04, NFR-05, FR-10.
+
+# Show index.html for "/" and serve every text file as UTF-8 (Kazakh and Russian letters).
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .md .txt .svg
+
+# No folder listings (if the host ever answers 500 because of this line, remove it).
+Options -Indexes
+
+# The translated "Not found" page. It uses /assets/... paths, so it works at any depth.
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. HTTPS only. InfinityFree sits behind a proxy, so check X-Forwarded-Proto as well.
+  #    localhost is skipped, so a local Apache (XAMPP) still works over http.
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2. The saved messages are never served: data/ and any .jsonl file answer 403.
+  RewriteRule ^data(/|$) - [F,L]
+  RewriteRule \.jsonl$ - [F,L,NC]
+
+  # 3. No dotfiles or dot-folders (.htaccess, .git, .env ...), except .well-known for certificates.
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+</IfModule>
+
+# Dotfiles and .jsonl files are denied even without mod_rewrite.
+<IfModule mod_authz_core.c>
+  <FilesMatch "(^\.|\.jsonl$)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(^\.|\.jsonl$)">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  # Browsers remember for a year to open this site over HTTPS only (no includeSubDomains: the
+  # domain infinityfreeapp.com is not mine). Browsers ignore it on plain http answers.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Only files from this site; no external requests at all.
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+</IfModule>
+
+# Let browsers keep the font (it never changes) for a long time; styles and scripts only for an
+# hour, so an update shows up quickly (performance, NFR-06).
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType application/x-font-ttf "access plus 1 year"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType text/javascript "access plus 1 hour"
+  ExpiresByType image/svg+xml "access plus 1 day"
+</IfModule>

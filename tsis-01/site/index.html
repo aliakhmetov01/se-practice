@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Akhmetov — Information Systems student at KBTU</title>
+  <meta name="description" content="Personal website of Ali Akhmetov, a 2nd-year Information Systems student at KBTU in Almaty who wants to become a Java developer.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/scene.css">
+  <link rel="stylesheet" href="assets/css/pond.css">
+  <!-- theme.js is not deferred on purpose: it sets the theme and the motion choice before the first paint (no flash).
+       It comes after the stylesheets, so the page-transition opt-in in style.css is known before the page can show. -->
+  <script src="assets/js/theme.js"></script>
+  <!-- blocking="render": nothing is painted before the texts are in the visitor's language -->
+  <script src="assets/js/translations.js" defer blocking="render"></script>
+  <script src="assets/js/i18n.js" defer blocking="render"></script>
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/scene.js" defer></script>
+  <script src="assets/js/fishing.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <div class="scene" aria-hidden="true"><canvas class="scene__cv" width="1" height="1"></canvas></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-bar">
+        <a class="logo" href="index.html"><svg class="px-icon px-icon--fish logo__icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="px-w" d="M2 7h1v1H2z"/><path class="px-a" d="M5 5h6v1H5zM3 6h10v1H3zM14 6h1v1H14zM4 7h11v1H4zM2 8h13v1H2zM3 9h10v1H3zM14 9h1v1H14zM5 10h6v1H5z"/><path class="px-ink" d="M5 4h6v1H5zM3 5h2v1H3zM11 5h2v1H11zM14 5h2v1H14zM2 6h1v1H2zM13 6h1v1H13zM15 6h1v1H15zM1 7h1v1H1zM3 7h1v1H3zM15 7h1v1H15zM1 8h1v1H1zM15 8h1v1H15zM2 9h1v1H2zM13 9h1v1H13zM15 9h1v1H15zM3 10h2v1H3zM11 10h2v1H11zM14 10h2v1H14zM5 11h6v1H5z"/></svg><span class="logo__text">ALI<span class="logo__dot">.dev</span></span><span class="visually-hidden" data-i18n="logo.home">, home page</span></a>
+        <div class="controls js-only">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button class="lang-btn" type="button" data-lang="kk" lang="kk" aria-pressed="false">KK<span class="visually-hidden"> Қазақша</span></button>
+            <button class="lang-btn" type="button" data-lang="ru" lang="ru" aria-pressed="false">RU<span class="visually-hidden"> Русский</span></button>
+            <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="true">EN<span class="visually-hidden"> English</span></button>
+          </div>
+          <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="px-icon px-icon--moon theme-btn__moon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="px-a" d="M4 2h4v1H4zM2 3h4v1H2zM11 3h1v1H11zM2 4h3v1H2zM10 4h3v1H10zM1 5h3v1H1zM11 5h1v1H11zM1 6h3v1H1zM1 7h3v1H1zM1 8h3v1H1zM1 9h3v1H1zM1 10h3v1H1zM13 10h1v1H13zM2 11h3v1H2zM2 12h4v1H2zM4 13h4v1H4z"/><path class="px-ink" d="M4 1h6v1H4zM2 2h2v1H2zM8 2h2v1H8zM1 3h1v1H1zM6 3h2v1H6zM1 4h1v1H1zM5 4h1v1H5zM0 5h1v1H0zM4 5h1v1H4zM0 6h1v1H0zM4 6h1v1H4zM0 7h1v1H0zM4 7h1v1H4zM0 8h1v1H0zM4 8h1v1H4zM0 9h1v1H0zM4 9h1v1H4zM0 10h1v1H0zM4 10h1v1H4zM1 11h1v1H1zM5 11h1v1H5zM1 12h1v1H1zM6 12h2v1H6zM2 13h2v1H2zM8 13h2v1H8zM4 14h6v1H4z"/></svg>
+            <svg class="px-icon px-icon--sun theme-btn__sun" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="px-a" d="M6 5h4v1H6zM5 6h6v1H5zM5 7h6v1H5zM5 8h6v1H5zM5 9h6v1H5zM6 10h4v1H6z"/><path class="px-b" d="M7 1h2v1H7zM2 2h2v1H2zM7 2h2v1H7zM12 2h2v1H12zM2 3h2v1H2zM12 3h2v1H12zM6 4h4v1H6zM5 5h1v1H5zM10 5h1v1H10zM4 6h1v1H4zM11 6h1v1H11zM0 7h2v1H0zM4 7h1v1H4zM11 7h1v1H11zM14 7h2v1H14zM0 8h2v1H0zM4 8h1v1H4zM11 8h1v1H11zM14 8h2v1H14zM4 9h1v1H4zM11 9h1v1H11zM5 10h1v1H5zM10 10h1v1H10zM6 11h4v1H6zM2 12h2v1H2zM12 12h2v1H12zM2 13h2v1H2zM7 13h2v1H7zM12 13h2v1H12zM7 14h2v1H7z"/></svg>
+          </button>
+          <button class="motion-btn" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause animations" title="Pause animations" data-i18n-attr="aria-label:motion.pause; title:motion.pause"><svg class="px-icon px-icon--pause motion-btn__icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="px-a" d="M4 3h2v10H4zM10 3h2v10H10z"/><path class="px-ink" d="M3 2h4v1H3zM9 2h4v1H9zM3 3h1v10H3zM6 3h1v10H6zM9 3h1v10H9zM12 3h1v10H12zM3 13h4v1H3zM9 13h4v1H9z"/></svg></button>
+        </div>
+        <button class="burger js-only" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+          <svg class="burger__icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="burger__open" fill="currentColor" d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/><path class="burger__close" fill="currentColor" d="M2 2h2v2H2zM4 4h2v2H4zM6 6h4v4H6zM10 4h2v2h-2zM12 2h2v2h-2zM4 10h2v2H4zM2 12h2v2H2zM10 10h2v2h-2zM12 12h2v2h-2z"/></svg>
+          <span class="visually-hidden" data-i18n="menu.toggle">Menu</span>
+        </button>
+      </div>
+      <div class="site-menu" id="site-menu">
+        <nav class="main-nav" aria-label="Main menu" data-i18n-attr="aria-label:nav.label">
+          <ul class="nav-list">
+            <li><a href="index.html" data-i18n="nav.home" aria-current="page">Home</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text panel" data-scene-anchor>
+          <p class="hero__hello" data-i18n="home.hello">Hi! My name is</p>
+          <h1 id="hero-title" class="hero__name" data-i18n="home.name">Ali Akhmetov</h1>
+          <p class="hero__study" data-i18n="home.study">2nd-year Information Systems student at KBTU, Almaty</p>
+          <p class="hero__goal"><span class="badge" data-i18n="home.goalLabel">Goal</span> <span class="hero__goal-text" data-i18n="home.goal">Become a Java developer</span></p>
+          <p class="hero__intro" data-i18n="home.intro">Welcome to my personal website: my studies, my projects and a way to write to me. Cast the rod to catch a fact about me.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="projects.html" data-i18n="home.ctaProjects">Projects</a>
+            <a class="btn btn--secondary" href="contact.html" data-i18n="home.ctaContact">Contact me</a>
+          </div>
+        </div>
+        <section class="pond panel" aria-labelledby="pond-title">
+          <h2 id="pond-title" class="pond__title" data-i18n="fish.title">Fishing for facts</h2>
+          <p class="pond__hint" data-i18n="fish.hint">Each cast pulls a new fact about me out of the water.</p>
+          <div class="pond__frame"><canvas id="pond-canvas" class="pond__canvas" width="160" height="100" role="img" aria-label="Pixel-art river with a fishing rod on a wooden jetty" data-i18n-attr="aria-label:fish.canvasLabel"></canvas></div>
+          <div class="pond__controls"><button id="cast-btn" class="btn btn--primary js-only" type="button"><svg class="px-icon px-icon--hook btn__icon" viewBox="0 0 16 16" width="20" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M10 0h2v1H10zM9 1h1v1H9zM12 1h1v1H12zM9 2h1v1H9zM12 2h1v1H12zM10 3h2v1H10zM10 4h2v1H10zM10 5h2v1H10zM10 6h2v1H10zM10 7h2v1H10zM3 8h1v1H3zM10 8h2v1H10zM3 9h2v1H3zM10 9h2v1H10zM3 10h3v1H3zM10 10h2v1H10zM3 11h2v1H3zM10 11h2v1H10zM3 12h2v1H3zM9 12h2v1H9zM4 13h2v1H4zM8 13h2v1H8zM5 14h4v1H5z"/></svg><span data-i18n="fish.cast">Cast the rod</span></button></div>
+          <p id="fish-status" class="visually-hidden" aria-live="polite"></p>
+          <div class="catch-slot js-only">
+            <div id="fact-card" class="fact-card" hidden>
+              <p class="fact-card__label"><span data-i18n="fish.cardLabel">Fact about me</span> <span id="fact-count" class="fact-card__count"></span></p>
+              <p id="fact-text" class="fact-card__text"></p>
+            </div>
+            <p class="catch-slot__empty" data-i18n="fish.slotEmpty">Your catch will appear here</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-privacy"><a href="contact.html#privacy" data-i18n="footer.privacy">Privacy statement</a></p>
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Ali Akhmetov</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/aliakhmetov01" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/ali-akhmetov-184b9a42a" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

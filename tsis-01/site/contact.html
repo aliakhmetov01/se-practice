@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Ali Akhmetov</title>
+  <meta name="description" content="Write to Ali Akhmetov through the contact form, LinkedIn or GitHub. The privacy statement explains what the form keeps.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/scene.css">
+  <!-- theme.js is not deferred on purpose: it sets the theme and the motion choice before the first paint (no flash).
+       It comes after the stylesheets, so the page-transition opt-in in style.css is known before the page can show. -->
+  <script src="assets/js/theme.js"></script>
+  <!-- blocking="render": nothing is painted before the texts are in the visitor's language -->
+  <script src="assets/js/translations.js" defer blocking="render"></script>
+  <script src="assets/js/i18n.js" defer blocking="render"></script>
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/scene.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <div class="scene" aria-hidden="true"><canvas class="scene__cv" width="1" height="1"></canvas></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-bar">
+        <a class="logo" href="index.html"><svg class="px-icon px-icon--fish logo__icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="px-w" d="M2 7h1v1H2z"/><path class="px-a" d="M5 5h6v1H5zM3 6h10v1H3zM14 6h1v1H14zM4 7h11v1H4zM2 8h13v1H2zM3 9h10v1H3zM14 9h1v1H14zM5 10h6v1H5z"/><path class="px-ink" d="M5 4h6v1H5zM3 5h2v1H3zM11 5h2v1H11zM14 5h2v1H14zM2 6h1v1H2zM13 6h1v1H13zM15 6h1v1H15zM1 7h1v1H1zM3 7h1v1H3zM15 7h1v1H15zM1 8h1v1H1zM15 8h1v1H15zM2 9h1v1H2zM13 9h1v1H13zM15 9h1v1H15zM3 10h2v1H3zM11 10h2v1H11zM14 10h2v1H14zM5 11h6v1H5z"/></svg><span class="logo__text">ALI<span class="logo__dot">.dev</span></span><span class="visually-hidden" data-i18n="logo.home">, home page</span></a>
+        <div class="controls js-only">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button class="lang-btn" type="button" data-lang="kk" lang="kk" aria-pressed="false">KK<span class="visually-hidden"> Қазақша</span></button>
+            <button class="lang-btn" type="button" data-lang="ru" lang="ru" aria-pressed="false">RU<span class="visually-hidden"> Русский</span></button>
+            <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="true">EN<span class="visually-hidden"> English</span></button>
+          </div>
+          <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="px-icon px-icon--moon theme-btn__moon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="px-a" d="M4 2h4v1H4zM2 3h4v1H2zM11 3h1v1H11zM2 4h3v1H2zM10 4h3v1H10zM1 5h3v1H1zM11 5h1v1H11zM1 6h3v1H1zM1 7h3v1H1zM1 8h3v1H1zM1 9h3v1H1zM1 10h3v1H1zM13 10h1v1H13zM2 11h3v1H2zM2 12h4v1H2zM4 13h4v1H4z"/><path class="px-ink" d="M4 1h6v1H4zM2 2h2v1H2zM8 2h2v1H8zM1 3h1v1H1zM6 3h2v1H6zM1 4h1v1H1zM5 4h1v1H5zM0 5h1v1H0zM4 5h1v1H4zM0 6h1v1H0zM4 6h1v1H4zM0 7h1v1H0zM4 7h1v1H4zM0 8h1v1H0zM4 8h1v1H4zM0 9h1v1H0zM4 9h1v1H4zM0 10h1v1H0zM4 10h1v1H4zM1 11h1v1H1zM5 11h1v1H5zM1 12h1v1H1zM6 12h2v1H6zM2 13h2v1H2zM8 13h2v1H8zM4 14h6v1H4z"/></svg>
+            <svg class="px-icon px-icon--sun theme-btn__sun" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="px-a" d="M6 5h4v1H6zM5 6h6v1H5zM5 7h6v1H5zM5 8h6v1H5zM5 9h6v1H5zM6 10h4v1H6z"/><path class="px-b" d="M7 1h2v1H7zM2 2h2v1H2zM7 2h2v1H7zM12 2h2v1H12zM2 3h2v1H2zM12 3h2v1H12zM6 4h4v1H6zM5 5h1v1H5zM10 5h1v1H10zM4 6h1v1H4zM11 6h1v1H11zM0 7h2v1H0zM4 7h1v1H4zM11 7h1v1H11zM14 7h2v1H14zM0 8h2v1H0zM4 8h1v1H4zM11 8h1v1H11zM14 8h2v1H14zM4 9h1v1H4zM11 9h1v1H11zM5 10h1v1H5zM10 10h1v1H10zM6 11h4v1H6zM2 12h2v1H2zM12 12h2v1H12zM2 13h2v1H2zM7 13h2v1H7zM12 13h2v1H12zM7 14h2v1H7z"/></svg>
+          </button>
+          <button class="motion-btn" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause animations" title="Pause animations" data-i18n-attr="aria-label:motion.pause; title:motion.pause"><svg class="px-icon px-icon--pause motion-btn__icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="px-a" d="M4 3h2v10H4zM10 3h2v10H10z"/><path class="px-ink" d="M3 2h4v1H3zM9 2h4v1H9zM3 3h1v10H3zM6 3h1v10H6zM9 3h1v10H9zM12 3h1v10H12zM3 13h4v1H3zM9 13h4v1H9z"/></svg></button>
+        </div>
+        <button class="burger js-only" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+          <svg class="burger__icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><path class="burger__open" fill="currentColor" d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/><path class="burger__close" fill="currentColor" d="M2 2h2v2H2zM4 4h2v2H4zM6 6h4v4H6zM10 4h2v2h-2zM12 2h2v2h-2zM4 10h2v2H4zM2 12h2v2H2zM10 10h2v2h-2zM12 12h2v2h-2z"/></svg>
+          <span class="visually-hidden" data-i18n="menu.toggle">Menu</span>
+        </button>
+      </div>
+      <div class="site-menu" id="site-menu">
+        <nav class="main-nav" aria-label="Main menu" data-i18n-attr="aria-label:nav.label">
+          <ul class="nav-list">
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="container page">
+      <div class="page-head panel" data-scene-anchor>
+        <h1 data-i18n="contact.title">Contact</h1>
+        <p class="page-intro" data-i18n="contact.intro">Write to me through the form, or find me on LinkedIn and GitHub.</p>
+      </div>
+      <div class="contact-grid">
+        <section class="contact-profiles panel" aria-labelledby="profiles-title">
+          <h2 id="profiles-title" data-i18n="contact.profilesTitle">Profiles</h2>
+          <ul class="profile-list">
+            <li>
+              <a class="profile-link" href="https://www.linkedin.com/in/ali-akhmetov-184b9a42a" target="_blank" rel="noopener noreferrer">
+                <span class="slot__icon"><svg class="px-icon px-icon--card" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path class="px-w" d="M1 4h14v1H1zM1 5h2v1H1zM5 5h10v1H5zM1 6h1v1H1zM6 6h1v1H6zM13 6h2v1H13zM1 7h1v1H1zM6 7h9v1H6zM1 8h2v1H1zM5 8h2v1H5zM12 8h3v1H12zM1 9h1v1H1zM6 9h9v1H6zM1 10h1v1H1zM6 10h1v1H6zM11 10h4v1H11zM1 11h14v1H1z"/><path class="px-a" d="M3 6h2v1H3zM3 7h2v1H3zM3 10h2v1H3z"/><path class="px-ink" d="M0 3h16v1H0zM0 4h1v1H0zM15 4h1v1H15zM0 5h1v1H0zM3 5h2v1H3zM15 5h1v1H15zM0 6h1v1H0zM2 6h1v1H2zM5 6h1v1H5zM7 6h6v1H7zM15 6h1v1H15zM0 7h1v1H0zM2 7h1v1H2zM5 7h1v1H5zM15 7h1v1H15zM0 8h1v1H0zM3 8h2v1H3zM7 8h5v1H7zM15 8h1v1H15zM0 9h1v1H0zM2 9h4v1H2zM15 9h1v1H15zM0 10h1v1H0zM2 10h1v1H2zM5 10h1v1H5zM7 10h4v1H7zM15 10h1v1H15zM0 11h1v1H0zM15 11h1v1H15zM0 12h16v1H0z"/></svg></span>
+                <span class="profile-link__body"><span class="profile-link__name">LinkedIn</span><span class="profile-link__desc" data-i18n="contact.linkedinDesc">Professional profile</span></span><span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a class="profile-link" href="https://github.com/aliakhmetov01" target="_blank" rel="noopener noreferrer">
+                <span class="slot__icon"><svg class="px-icon px-icon--code" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path class="px-ink" d="M8 2h2v1H8zM8 3h2v1H8zM3 4h2v1H3zM8 4h2v1H8zM11 4h2v1H11zM2 5h2v1H2zM8 5h2v1H8zM12 5h2v1H12zM1 6h2v1H1zM7 6h2v1H7zM13 6h2v1H13zM0 7h2v1H0zM7 7h2v1H7zM14 7h2v1H14zM0 8h2v1H0zM7 8h2v1H7zM14 8h2v1H14zM1 9h2v1H1zM7 9h2v1H7zM13 9h2v1H13zM2 10h2v1H2zM6 10h2v1H6zM12 10h2v1H12zM3 11h2v1H3zM6 11h2v1H6zM11 11h2v1H11zM6 12h2v1H6zM6 13h2v1H6z"/></svg></span>
+                <span class="profile-link__body"><span class="profile-link__name">GitHub</span><span class="profile-link__desc" data-i18n="contact.githubDesc">Code and repositories</span></span><span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section class="slot form-card" aria-labelledby="form-title">
+          <h2 id="form-title" data-i18n="form.title">Send a message</h2>
+          <p class="form-note" data-i18n="form.required">All fields are required.</p>
+          <p class="flash flash--ok" id="form-sent" data-i18n="form.success">Thank you! Your message has been sent.</p>
+          <p class="flash flash--error" id="form-error" data-i18n="form.errorNoJs">The message was not sent. Please check the fields and try again.</p>
+          <form id="contact-form" class="contact-form" action="contact.php" method="post" accept-charset="utf-8">
+          <div class="field">
+            <label for="cf-name" data-i18n="form.name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="cf-name-hint cf-name-error">
+            <p class="field-hint" id="cf-name-hint" data-i18n="form.nameHint">From 2 to 80 characters</p>
+            <p class="field-error" id="cf-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email" data-i18n="form.email">E-mail</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="cf-email-hint cf-email-error">
+            <p class="field-hint" id="cf-email-hint" data-i18n="form.emailHint">Used only to answer you</p>
+            <p class="field-error" id="cf-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="cf-message" data-i18n="form.message">Message</label>
+            <textarea id="cf-message" name="message" rows="7" required minlength="10" maxlength="2000" aria-describedby="cf-message-hint cf-message-error"></textarea>
+            <p class="field-hint" id="cf-message-hint" data-i18n="form.messageHint">From 10 to 2000 characters</p>
+            <p class="field-error" id="cf-message-error"></p>
+          </div>
+            <div class="hp" aria-hidden="true">
+              <label for="cf-website" data-i18n="form.honeypot">Leave this field empty</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="lang" value="en">
+            <button class="btn btn--primary" type="submit"><span data-i18n="form.send">Send</span></button>
+            <div id="form-status" class="form-status" role="status"></div>
+          </form>
+        </section>
+      </div>
+      <section id="privacy" class="slot privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title" data-i18n="privacy.title">Privacy statement</h2>
+        <dl class="privacy__list">
+          <div>
+            <dt data-i18n="privacy.collectLabel">What the form collects</dt>
+            <dd data-i18n="privacy.collect">Your name, your e-mail address and your message.</dd>
+          </div>
+          <div>
+            <dt data-i18n="privacy.whyLabel">Why</dt>
+            <dd data-i18n="privacy.why">Only to answer you.</dd>
+          </div>
+          <div>
+            <dt data-i18n="privacy.whereLabel">Where it is stored</dt>
+            <dd data-i18n="privacy.where">In a file on this site's hosting that is not public: it cannot be opened from the web.</dd>
+          </div>
+          <div>
+            <dt data-i18n="privacy.shareLabel">Sharing</dt>
+            <dd data-i18n="privacy.share">Your data is not shared with anyone and is not used for marketing.</dd>
+          </div>
+          <div>
+            <dt data-i18n="privacy.storageLabel">Cookies and trackers</dt>
+            <dd data-i18n="privacy.storage">The site's own code sets no cookies and uses no analytics or trackers. The free hosting (InfinityFree) may set one technical cookie, __test, that it uses to check that a browser, not a bot, is visiting. The site keeps only your language, theme and animation choice in localStorage on your own device.</dd>
+          </div>
+          <div>
+            <dt data-i18n="privacy.deleteLabel">Deleting your message</dt>
+            <dd data-i18n="privacy.delete">You can ask me to delete your message through this same form or on LinkedIn.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-privacy"><a href="#privacy" data-i18n="footer.privacy">Privacy statement</a></p>
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Ali Akhmetov</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/aliakhmetov01" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/ali-akhmetov-184b9a42a" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+Deployed-site check, 6 Dec 2026, https://aliakhmetov-portfolio.infinityfreeapp.com
+Tool: headless Chrome driven over the DevTools protocol (scratch script deploy-check.js).
+
+PASS  home loads over HTTPS :: title: Али Ахметов — студент КБТУ, «Информационные системы»
+PASS  http:// redirects to https:// :: 307 http://aliakhmetov-portfolio.infinityfreeapp.com/about.html -> https://aliakhmetov-portfolio.infinityfreeapp.com/about.html ; final https://aliakhmetov-portfolio.infinityfreeapp.com/about.html
+PASS  index.html kk :: status 200, lang=kk, charset=UTF-8, scene live=true, h1="Али Ахметов", failed requests=none, console errors=none
+PASS  index.html ru :: status 200, lang=ru, charset=UTF-8, scene live=true, h1="Али Ахметов", failed requests=none, console errors=none
+PASS  index.html en :: status 200, lang=en, charset=UTF-8, scene live=true, h1="Ali Akhmetov", failed requests=none, console errors=none
+PASS  about.html kk :: status 200, lang=kk, charset=UTF-8, scene live=true, h1="Мен туралы", failed requests=none, console errors=none
+PASS  about.html ru :: status 200, lang=ru, charset=UTF-8, scene live=true, h1="Обо мне", failed requests=none, console errors=none
+PASS  about.html en :: status 200, lang=en, charset=UTF-8, scene live=true, h1="About me", failed requests=none, console errors=none
+PASS  projects.html kk :: status 200, lang=kk, charset=UTF-8, scene live=true, h1="Жобалар", failed requests=none, console errors=none
+PASS  projects.html ru :: status 200, lang=ru, charset=UTF-8, scene live=true, h1="Проекты", failed requests=none, console errors=none
+PASS  projects.html en :: status 200, lang=en, charset=UTF-8, scene live=true, h1="Projects", failed requests=none, console errors=none
+PASS  contact.html kk :: status 200, lang=kk, charset=UTF-8, scene live=true, h1="Байланыс", failed requests=none, console errors=none
+PASS  contact.html ru :: status 200, lang=ru, charset=UTF-8, scene live=true, h1="Контакты", failed requests=none, console errors=none
+PASS  contact.html en :: status 200, lang=en, charset=UTF-8, scene live=true, h1="Contact", failed requests=none, console errors=none
+PASS  Content-Security-Policy header :: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+PASS  X-Content-Type-Options header :: nosniff
+PASS  HTML served as UTF-8 :: text/html; charset=utf-8
+PASS  every asset answers 200 :: 200 /assets/css/style.css (text/css), 200 /assets/js/theme.js (application/javascript), 200 /assets/css/scene.css (text/css), 200 /assets/css/pond.css (text/css), 200 /assets/js/translations.js (application/javascript), 200 /assets/js/i18n.js (application/javascript), 200 /assets/js/menu.js (application/javascript), 200 /assets/js/fishing.js (application/javascript), 200 /assets/js/scene.js (application/javascript), 200 /assets/fonts/PressStart2P-Regular.ttf (application/x-font-ttf)
+FAIL  /data/messages.jsonl is closed :: status 0
+FAIL  /data/ is closed :: status 0
+FAIL  /.htaccess is closed :: status error Failed to fetch
+FAIL  /data/.htaccess is closed :: status error Failed to fetch
+PASS  unknown URL shows the 404 page :: status 404, lang=kk, h1="Бет табылмады", font=system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif
+PASS  localStorage holds only lang/theme/motion :: keys: lang
+INFO  cookies seen by the browser (information) :: __test (aliakhmetov-portfolio.infinityfreeapp.com, httpOnly=false)
+
+Follow-up on the four "closed" checks (opened directly in the browser):
+/data/messages.jsonl -> 302 to https://errors.infinityfree.net/errors/403/ (403 Forbidden): closed
+/data/ -> 302 to https://errors.infinityfree.net/errors/403/ (403 Forbidden): closed
+/.htaccess -> the server sends no data (ERR_EMPTY_RESPONSE): closed
+/data/.htaccess -> the server sends no data (ERR_EMPTY_RESPONSE): closed
+The script expected a plain 403; InfinityFree redirects to its own 403 page instead, so they are closed.
+/contact.php opened with GET -> 405 {"ok":false,"errors":{"form":"method"}}
+
+Navigation on the public URL (click test, headless Chrome 158, 6 Dec 2026):
+32/32 menu clicks reached the right page in Kazakh with no sideways scroll (4 pages x 4 links, desktop 1280x800 signs and phone 390x844 burger); failures: none; exceptions: none
+
+After the review fixes were uploaded (contact.php, .htaccess), 6 Dec 2026:
+/index.html :: 200 :: Strict-Transport-Security: max-age=31536000 :: CSP present
+/contact.php (GET) :: 405 :: {"ok":false,"errors":{"form":"method"}} (the new contact.php parses and runs)
+/contact.html?lang=ru :: 200 :: Strict-Transport-Security: max-age=31536000 :: CSP present

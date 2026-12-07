@@ -1,0 +1,2 @@
+# Messages sent through the contact form (visitors' names and e-mails) must never be committed.
+site/data/*.jsonl
