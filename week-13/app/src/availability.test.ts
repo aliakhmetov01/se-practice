@@ -278,3 +278,28 @@ describe('Week 12: SC5, a check never changes the bookings and gives one consist
     }
   });
 });
+
+describe('Week 13: the message for a request over 120 minutes (C3)', () => {
+  it('C3: 121 minutes is too_long and says the limit, what was entered and what to do', () => {
+    const out = checkAvailabilityForm(form({ start: '11:30', durationMinutes: '121' }));
+    expect(out.isAvailable).toBe(false);
+    expect(out.reasonCode).toBe('too_long');
+    expect(out.message).toMatch(/^121 minutes is too long/);
+    expect(out.message).toContain('at most 120 minutes');
+    expect(out.message).toContain('Choose 120 minutes or less');
+  });
+
+  it('C3: the message names the duration that was entered, not a fixed 121', () => {
+    const out = checkAvailabilityForm(form({ start: '11:30', durationMinutes: '180' }));
+    expect(out.reasonCode).toBe('too_long');
+    expect(out.message).toMatch(/^180 minutes is too long/);
+  });
+
+  it('C2: 120 minutes, the limit, is still available', () => {
+    expect(checkAvailabilityForm(form({ start: '11:30', durationMinutes: '120' }))).toEqual({
+      isAvailable: true,
+      reasonCode: 'available',
+      message: 'Room A-101 is available 11:30-13:30.',
+    });
+  });
+});
