@@ -1,0 +1,73 @@
+diff --git a/week-13/app/src/availability.test.ts b/week-13/app/src/availability.test.ts
+index 90db574..e6c455e 100644
+--- a/week-13/app/src/availability.test.ts
++++ b/week-13/app/src/availability.test.ts
+@@ -63,7 +63,7 @@ describe('Week 12: the shared contract, T1-T8 (README 3.5), through the page for
+     expect(checkAvailabilityForm(form({ start: '11:30', durationMinutes: '121' }))).toEqual({
+       isAvailable: false,
+       reasonCode: 'too_long',
+-      message: 'A booking can last at most 120 minutes.',
++      message: '121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split it into shorter bookings.',
+     });
+   });
+ 
+@@ -278,3 +278,28 @@ describe('Week 12: SC5, a check never changes the bookings and gives one consist
+     }
+   });
+ });
++
++describe('Week 13: the message for a request over 120 minutes (C3)', () => {
++  it('C3: 121 minutes is too_long and says the limit, what was entered and what to do', () => {
++    const out = checkAvailabilityForm(form({ start: '11:30', durationMinutes: '121' }));
++    expect(out.isAvailable).toBe(false);
++    expect(out.reasonCode).toBe('too_long');
++    expect(out.message).toMatch(/^121 minutes is too long/);
++    expect(out.message).toContain('at most 120 minutes');
++    expect(out.message).toContain('Choose 120 minutes or less');
++  });
++
++  it('C3: the message names the duration that was entered, not a fixed 121', () => {
++    const out = checkAvailabilityForm(form({ start: '11:30', durationMinutes: '180' }));
++    expect(out.reasonCode).toBe('too_long');
++    expect(out.message).toMatch(/^180 minutes is too long/);
++  });
++
++  it('C2: 120 minutes, the limit, is still available', () => {
++    expect(checkAvailabilityForm(form({ start: '11:30', durationMinutes: '120' }))).toEqual({
++      isAvailable: true,
++      reasonCode: 'available',
++      message: 'Room A-101 is available 11:30-13:30.',
++    });
++  });
++});
+diff --git a/week-13/app/src/booking.ts b/week-13/app/src/booking.ts
+index 9689fc3..41864df 100644
+--- a/week-13/app/src/booking.ts
++++ b/week-13/app/src/booking.ts
+@@ -69,7 +69,7 @@ export type Decision =
+   | { reasonCode: 'invalid_time'; problem: Exclude<InvalidTimeProblem, 'day_end'> }
+   | { reasonCode: 'invalid_time'; problem: 'day_end'; start: number }
+   | { reasonCode: 'past_time'; now: number }
+-  | { reasonCode: 'too_long' }
++  | { reasonCode: 'too_long'; durationMinutes: number }
+   | { reasonCode: 'room_blocked' }
+   | { reasonCode: 'overlap'; booking: Booking }
+   | { reasonCode: 'available'; start: number; end: number };
+@@ -93,7 +93,7 @@ export function decide({ start, durationMinutes, roomBlocked, now, bookings }: A
+   if (!(start > now)) return { reasonCode: 'past_time', now };
+ 
+   // Rule 3 - too_long: more than 120 minutes (SC2).
+-  if (durationMinutes > MAX_DURATION_MINUTES) return { reasonCode: 'too_long' };
++  if (durationMinutes > MAX_DURATION_MINUTES) return { reasonCode: 'too_long', durationMinutes };
+ 
+   // Rule 4 - room_blocked (SC4).
+   if (roomBlocked) return { reasonCode: 'room_blocked' };
+@@ -127,7 +127,7 @@ export function messageFor(decision: Decision): string {
+     case 'past_time':
+       return `Choose a start time later than now (${formatTime(decision.now)}).`;
+     case 'too_long':
+-      return `A booking can last at most ${MAX_DURATION_MINUTES} minutes.`;
++      return `${decision.durationMinutes} minutes is too long: a booking can last at most ${MAX_DURATION_MINUTES} minutes. Choose ${MAX_DURATION_MINUTES} minutes or less, or split it into shorter bookings.`;
+     case 'room_blocked':
+       return `${ROOM_NAME} is blocked.`;
+     case 'overlap':
