@@ -69,7 +69,7 @@ export type Decision =
   | { reasonCode: 'invalid_time'; problem: Exclude<InvalidTimeProblem, 'day_end'> }
   | { reasonCode: 'invalid_time'; problem: 'day_end'; start: number }
   | { reasonCode: 'past_time'; now: number }
-  | { reasonCode: 'too_long' }
+  | { reasonCode: 'too_long'; durationMinutes: number }
   | { reasonCode: 'room_blocked' }
   | { reasonCode: 'overlap'; booking: Booking }
   | { reasonCode: 'available'; start: number; end: number };
@@ -93,7 +93,7 @@ export function decide({ start, durationMinutes, roomBlocked, now, bookings }: A
   if (!(start > now)) return { reasonCode: 'past_time', now };
 
   // Rule 3 - too_long: more than 120 minutes (SC2).
-  if (durationMinutes > MAX_DURATION_MINUTES) return { reasonCode: 'too_long' };
+  if (durationMinutes > MAX_DURATION_MINUTES) return { reasonCode: 'too_long', durationMinutes };
 
   // Rule 4 - room_blocked (SC4).
   if (roomBlocked) return { reasonCode: 'room_blocked' };
@@ -127,7 +127,7 @@ export function messageFor(decision: Decision): string {
     case 'past_time':
       return `Choose a start time later than now (${formatTime(decision.now)}).`;
     case 'too_long':
-      return `A booking can last at most ${MAX_DURATION_MINUTES} minutes.`;
+      return `${decision.durationMinutes} minutes is too long: a booking can last at most ${MAX_DURATION_MINUTES} minutes. Choose ${MAX_DURATION_MINUTES} minutes or less, or split it into shorter bookings.`;
     case 'room_blocked':
       return `${ROOM_NAME} is blocked.`;
     case 'overlap':

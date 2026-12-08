@@ -63,7 +63,7 @@ describe('Week 12: the shared contract, T1-T8 (README 3.5), through the page for
     expect(checkAvailabilityForm(form({ start: '11:30', durationMinutes: '121' }))).toEqual({
       isAvailable: false,
       reasonCode: 'too_long',
-      message: 'A booking can last at most 120 minutes.',
+      message: '121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split it into shorter bookings.',
     });
   });
 
