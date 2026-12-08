@@ -1,0 +1,17 @@
+# secrets: never committed
+.env
+.env.*
+!.env.example
+
+# dependencies and generated files
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+# editor and OS files
+.idea/
+.vscode/
+.DS_Store
